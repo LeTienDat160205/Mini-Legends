@@ -27,6 +27,15 @@ public class TeamMember : MonoBehaviour
 
     public Team team;
 
+    [Header("Tuong (champion)")]
+    [Tooltip("Tick cho moi tuong (ke ca tuong moi) de duoc tinh diem ha guc va hien trong KillFeed")]
+    [SerializeField] private bool isChampion;
+    [Tooltip("Avatar hien trong thong bao ha guc (KillFeed)")]
+    [SerializeField] private Sprite killFeedAvatar;
+
+    public bool IsChampionUnit => isChampion;
+    public Sprite KillFeedAvatar => killFeedAvatar;
+
     // Nexus / Inhibitor: máu và sát thương nằm ở ARAMCombatStructure (Nexus -> Nexus.cs).
     // TeamMember chỉ làm "cổng" để người chơi/AI nhận ra đây là mục tiêu và chuyển sát thương đi.
     private ARAMCombatStructure structure;

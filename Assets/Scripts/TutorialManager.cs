@@ -13,6 +13,7 @@ using UnityEngine.UI;
 ///  - Bấm OK: panel thu nhỏ sang bên phải, thời gian chạy lại, chờ người chơi làm đúng yêu cầu.
 ///  - Xong yêu cầu: panel to lại ở giữa cho bước kế tiếp.
 /// Các bước: Di chuyển -> (dịch chuyển giữa map + dummy Goblin) -> Đánh thường -> E -> Q -> Minimap -> Shop -> Phá Nexus.
+/// Sau bước Q: cộng vàng cho người chơi để mua đồ ở bước Shop.
 /// ESC bất cứ lúc nào: quay về menu. Phá Nexus: script Nexus có sẵn của ARAM tự kết thúc trận và quay về menu.
 /// </summary>
 [DefaultExecutionOrder(-1000)]
@@ -31,6 +32,10 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private Vector2 dummyOffset = new Vector2(1.6f, 0f);
     [SerializeField] private float moveGoalDistance = 6f;
 
+    [Header("Thuong")]
+    [Tooltip("Số vàng cộng cho người chơi ngay sau khi hoàn thành bước dùng Q")]
+    [SerializeField] private int goldAfterQ = 15000;
+
     [Header("Panel")]
     [SerializeField] private Vector2 centerSize = new Vector2(780f, 440f);
     [SerializeField] private Vector2 dockSize = new Vector2(380f, 210f);
@@ -47,6 +52,7 @@ public class TutorialManager : MonoBehaviour
         public float minDock;
         public Func<bool> done;
         public Action onDone;
+        public Vector2? dockPos; // Vị trí panel khi thu nhỏ ở bước này (để trống = dùng dockOffset mặc định)
     }
 
     // ---- gameplay refs
@@ -68,6 +74,7 @@ public class TutorialManager : MonoBehaviour
     private RectTransform highlightTarget;
     private string[] highlightNames;
     private float panelT; // 0 = thu nhỏ bên phải, 1 = to giữa màn hình
+    private Vector2 currentDock; // vị trí dock đang dùng (mặc định = dockOffset, có thể đổi theo từng bước)
 
     private static readonly Color Gold = new Color(1f, 0.78f, 0.25f, 1f);
     private static readonly Color PanelBg = new Color(0.07f, 0.09f, 0.15f, 0.97f);
@@ -76,6 +83,7 @@ public class TutorialManager : MonoBehaviour
     private void Awake()
     {
         Time.timeScale = 1f;
+        currentDock = dockOffset;
         PickPrefabs();
         ForceBladeAssassinSpawn();
         BuildUi();
@@ -243,7 +251,9 @@ public class TutorialManager : MonoBehaviour
                         qReleased = false;
                     }
                     return false;
-                }
+                },
+                // Hoàn thành bước Q: cộng vàng để người chơi có tiền mua đồ ở bước Shop
+                onDone = () => GrantGold(goldAfterQ)
             },
             new Step {
                 title = "Bản đồ nhỏ (Minimap)",
@@ -261,8 +271,9 @@ public class TutorialManager : MonoBehaviour
             },
             new Step {
                 title = "Cửa hàng - Mua đồ",
-                body = "Nhấp vào một vật phẩm để xem chỉ số, rồi bấm MUA. Cần đủ vàng; vàng có được khi hạ kẻ địch và lính. Túi đồ có số ô giới hạn.\n\nMua thử nếu bạn muốn, rồi ĐÓNG cửa hàng (nút X hoặc phím tắt) để tiếp tục.",
+                body = "Bạn vừa nhận 3000 vàng! Nhấp vào một vật phẩm để xem chỉ số, rồi bấm MUA. Túi đồ có số ô giới hạn.\n\nMua thử nếu bạn muốn, rồi ĐÓNG cửa hàng (nút X hoặc phím tắt) để tiếp tục.",
                 hint = "Đóng cửa hàng khi xem xong.",
+                dockPos = new Vector2(-223f, 419f),
                 done = () => {
                     if (shopPanel == null) return true;
                     if (shopPanel.activeInHierarchy) shopWasOpen = true;
@@ -299,7 +310,8 @@ public class TutorialManager : MonoBehaviour
         yield return AnimatePanel(0f, 1f);
         while (!okClicked && !Input.GetKeyDown(KeyCode.Return) && !Input.GetKeyDown(KeyCode.KeypadEnter)) yield return null;
 
-        // 2) Thu nhỏ sang bên phải, chạy lại thời gian
+        // 2) Thu nhỏ sang bên phải (vị trí riêng của bước nếu có), chạy lại thời gian
+        currentDock = s.dockPos ?? dockOffset;
         yield return AnimatePanel(1f, 0f);
         Pause(false);
         yield return null; // bỏ qua 1 frame để cú click OK không biến thành đòn đánh
@@ -436,6 +448,60 @@ public class TutorialManager : MonoBehaviour
     }
 
     // =====================================================================
+    //  Thưởng vàng
+    // =====================================================================
+    // Cộng vàng cho người chơi (dùng reflection vì chưa biết API cụ thể của Level_Gold)
+    private void GrantGold(int amount)
+    {
+        if (blade == null) return;
+        Level_Gold lg = blade.GetComponentInChildren<Level_Gold>(true);
+        if (lg == null)
+        {
+            Debug.LogWarning("[Tutorial] Không tìm thấy Level_Gold trên người chơi, không cộng được vàng.", this);
+            return;
+        }
+
+        const BindingFlags f = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        Type t = lg.GetType();
+
+        // 1) Thử các hàm cộng vàng phổ biến
+        string[] methodNames = { "AddGold", "GainGold", "GiveGold", "EarnGold", "AddMoney", "AddCoin", "AddCoins" };
+        foreach (MethodInfo m in t.GetMethods(f))
+        {
+            if (Array.IndexOf(methodNames, m.Name) < 0) continue;
+            ParameterInfo[] ps = m.GetParameters();
+            if (ps.Length != 1) continue;
+            object arg = ps[0].ParameterType == typeof(int) ? (object)amount
+                       : ps[0].ParameterType == typeof(float) ? (object)(float)amount : null;
+            if (arg == null) continue;
+            m.Invoke(lg, new[] { arg });
+            return;
+        }
+
+        // 2) Nếu không có hàm, cộng thẳng vào biến/property
+        string[] valueNames = { "gold", "currentGold", "Gold", "money", "coin", "coins" };
+        foreach (string n in valueNames)
+        {
+            FieldInfo fi = t.GetField(n, f);
+            if (fi != null && (fi.FieldType == typeof(int) || fi.FieldType == typeof(float)))
+            {
+                object cur = fi.GetValue(lg);
+                fi.SetValue(lg, fi.FieldType == typeof(int) ? (object)((int)cur + amount) : (float)cur + amount);
+                return;
+            }
+            PropertyInfo pi = t.GetProperty(n, f);
+            if (pi != null && pi.CanRead && pi.CanWrite && (pi.PropertyType == typeof(int) || pi.PropertyType == typeof(float)))
+            {
+                object cur = pi.GetValue(lg);
+                pi.SetValue(lg, pi.PropertyType == typeof(int) ? (object)((int)cur + amount) : (float)cur + amount);
+                return;
+            }
+        }
+
+        Debug.LogWarning("[Tutorial] Level_Gold không có hàm/biến cộng vàng quen thuộc. Gửi Level_Gold.cs để sửa đúng tên.", lg);
+    }
+
+    // =====================================================================
     //  UI
     // =====================================================================
     private void BuildUi()
@@ -541,7 +607,7 @@ public class TutorialManager : MonoBehaviour
         Vector2 aMin = Vector2.Lerp(new Vector2(1f, 0.5f), new Vector2(0.5f, 0.5f), t);
         panel.anchorMin = panel.anchorMax = aMin;
         panel.pivot = aMin;
-        panel.anchoredPosition = Vector2.Lerp(dockOffset, Vector2.zero, t);
+        panel.anchoredPosition = Vector2.Lerp(currentDock, Vector2.zero, t);
         panel.sizeDelta = Vector2.Lerp(dockSize, centerSize, t);
 
         dim.color = new Color(0f, 0f, 0f, 0.6f * t);

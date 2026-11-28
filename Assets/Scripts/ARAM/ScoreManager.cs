@@ -69,8 +69,16 @@ public class ScoreManager : MonoBehaviour
 
     private static bool IsChampion(TeamMember member)
     {
+        // Tuong moi: chi can tick "Is Champion" tren TeamMember cua prefab
+        if (member.IsChampionUnit) return true;
+
+        // Tướng = có script điều khiển (người chơi/AI) HOẶC là một trong 3 tướng có avatar trong KillFeed.
+        // Thêm các script tướng để tướng/dummy không có PlayerMovement/EnemyMovement vẫn được tính.
         return member.GetComponent<PlayerMovement>() != null ||
-               member.GetComponent<EnemyMovement>() != null;
+               member.GetComponent<EnemyMovement>() != null ||
+               member.GetComponent<BladeAssasin>() != null ||
+               member.GetComponent<GoblinScout>() != null ||
+               member.GetComponent<FootSoldier>() != null;
     }
 
     private void AddKill(Team killerTeam)
