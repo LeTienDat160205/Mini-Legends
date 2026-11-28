@@ -25,7 +25,7 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private string dummyNameContains = "Goblin";
 
     [Header("Scene")]
-    [SerializeField] private string menuSceneName = "ModeMenu_Styled";
+    [SerializeField] private string menuSceneName = "ModeMenu_Frozen";
     [SerializeField] private string mapCenterObjectName = "Center_Emblem";
     [SerializeField] private string enemyNexusObjectName = "Nexus_Red";
     [SerializeField] private string endGamePanelName = "EndGamePanel";
@@ -212,8 +212,8 @@ public class TutorialManager : MonoBehaviour
         {
             new Step {
                 title = "Di chuyển",
-                body = "Chào mừng đến với đấu trường! Bạn điều khiển Blade Assassin.\n\nDùng các phím W A S D (hoặc phím mũi tên) để di chuyển nhân vật. Hãy thử đi một đoạn nhé.",
-                hint = "Di chuyển bằng W A S D / phím mũi tên.",
+                body = "Chào mừng đến với đấu trường! Bạn điều khiển Blade Assassin.\n\nDùng các phím W A S D để di chuyển nhân vật. Hãy thử đi một đoạn nhé.",
+                hint = "Di chuyển bằng W A S D.",
                 done = () => {
                     Vector2 p = blade != null ? (Vector2)blade.transform.position : Vector2.zero;
                     if (lastPosSet) { float d = Vector2.Distance(p, lastPos); if (d < 2f) moved += d; }
@@ -257,7 +257,7 @@ public class TutorialManager : MonoBehaviour
             },
             new Step {
                 title = "Bản đồ nhỏ (Minimap)",
-                body = "Bản đồ nhỏ cho bạn thấy toàn bộ đấu trường: vị trí của bạn, đồng đội, kẻ địch, các trụ phòng thủ và Nexus.\n\nHãy liếc nhìn minimap thường xuyên để biết đường đi và nguy hiểm xung quanh.",
+                body = "Bản đồ nhỏ cho bạn thấy toàn bộ đấu trường: vị trí của bạn, đồng đội, kẻ địch, các trụ phòng thủ và Nexus (Nhà chính).\n\nHãy liếc nhìn minimap thường xuyên để biết đường đi và nguy hiểm xung quanh.",
                 hint = "Quan sát khung Minimap được đánh dấu.",
                 highlight = new[] { "MinimapImage", "Minimap" },
                 minDock = 4f

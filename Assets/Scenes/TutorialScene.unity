@@ -1614,14 +1614,14 @@ Transform:
   m_GameObject: {fileID: 77203826}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.44, y: 1.2300001, z: 0}
+  m_LocalPosition: {x: -5.58968, y: 2.7669902, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 763693092}
   - {fileID: 1774021132}
   - {fileID: 1651384191}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 873670405}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &77203829
 MonoBehaviour:
@@ -1738,6 +1738,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 1
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!1 &83820862
 GameObject:
   m_ObjectHideFlags: 0
@@ -4638,6 +4640,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 2
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!1 &213969450
 GameObject:
   m_ObjectHideFlags: 0
@@ -16721,8 +16725,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 571167449}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 58.07, y: 1.56, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 57.92032, y: 3.09699, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -16730,7 +16734,7 @@ Transform:
   - {fileID: 1124218556}
   - {fileID: 2062060926}
   - {fileID: 1557488519}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2026894144}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &571167452
 MonoBehaviour:
@@ -16762,6 +16766,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 2
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!114 &571167454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21832,6 +21838,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 1
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!66 &773382919
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -24495,6 +24503,10 @@ Transform:
   m_Children:
   - {fileID: 773382916}
   - {fileID: 447484749}
+  - {fileID: 1771305596}
+  - {fileID: 1868644738}
+  - {fileID: 1045857491}
+  - {fileID: 77203828}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &886901669
@@ -27531,13 +27543,13 @@ Transform:
   m_GameObject: {fileID: 1045857489}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.67, y: 0.7900001, z: 0}
+  m_LocalPosition: {x: 1.5203199, y: 2.3269901, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 286956169}
   - {fileID: 378289280}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 873670405}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1045857492
 MonoBehaviour:
@@ -27618,6 +27630,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 1
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!114 &1045857496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30331,15 +30345,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1115631973}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 46.09, y: 1.45, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 45.94032, y: 2.98699, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 122310472}
   - {fileID: 902265758}
   - {fileID: 1378626075}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2026894144}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1115631976
 MonoBehaviour:
@@ -30391,6 +30405,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 2
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!114 &1115631979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31987,13 +32003,13 @@ Transform:
   m_GameObject: {fileID: 1194403517}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 75.59, y: 1.2900001, z: 0}
+  m_LocalPosition: {x: 75.440315, y: 2.8269901, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 967551287}
   - {fileID: 1948343288}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2026894144}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1194403520
 MonoBehaviour:
@@ -32069,6 +32085,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 2
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!50 &1194403524
 Rigidbody2D:
   serializedVersion: 5
@@ -58240,8 +58258,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1771305594}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.03, y: 1.79, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 11.88032, y: 3.3269901, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -58249,7 +58267,7 @@ Transform:
   - {fileID: 1235885116}
   - {fileID: 1812088443}
   - {fileID: 611993186}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 873670405}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &1771305597
 Rigidbody2D:
@@ -58308,6 +58326,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 1
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!114 &1771305600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58950,13 +58970,13 @@ Transform:
   m_GameObject: {fileID: 1809500218}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 68.37, y: 0.68999994, z: 0}
+  m_LocalPosition: {x: 68.22032, y: 2.22699, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1445578318}
   - {fileID: 2021386965}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2026894144}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1809500221
 MonoBehaviour:
@@ -59050,6 +59070,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 2
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!1 &1809786492
 GameObject:
   m_ObjectHideFlags: 0
@@ -60380,8 +60402,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1868644735}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 24.04, y: 1.87, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 23.890322, y: 3.40699, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -60389,7 +60411,7 @@ Transform:
   - {fileID: 662091064}
   - {fileID: 1725496777}
   - {fileID: 405896850}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 873670405}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1868644739
 MonoBehaviour:
@@ -60421,6 +60443,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 1
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!114 &1868644741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133076,6 +133100,10 @@ Transform:
   m_Children:
   - {fileID: 210519497}
   - {fileID: 73947421}
+  - {fileID: 571167451}
+  - {fileID: 1115631975}
+  - {fileID: 1194403519}
+  - {fileID: 1809500220}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2028271059
@@ -135200,6 +135228,7 @@ MonoBehaviour:
   endGamePanelName: EndGamePanel
   dummyOffset: {x: 1.6, y: 0}
   moveGoalDistance: 6
+  goldAfterQ: 3000
   centerSize: {x: 780, y: 440}
   dockSize: {x: 380, y: 210}
   dockOffset: {x: -24, y: -60}
@@ -135961,14 +135990,6 @@ SceneRoots:
   - {fileID: 96854524}
   - {fileID: 664742535}
   - {fileID: 1008240899}
-  - {fileID: 1771305596}
-  - {fileID: 1868644738}
-  - {fileID: 571167451}
-  - {fileID: 1115631975}
-  - {fileID: 1194403519}
-  - {fileID: 1809500220}
-  - {fileID: 77203828}
-  - {fileID: 1045857491}
   - {fileID: 662073415}
   - {fileID: 281552094}
   - {fileID: 280423698}
