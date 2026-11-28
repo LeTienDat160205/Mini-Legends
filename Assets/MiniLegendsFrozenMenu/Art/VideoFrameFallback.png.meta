@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e0a4d1fb5124fcb44bc28d11c013fd59
+guid: 0bebec13425ccb7499b68b33ce788865
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -445026824072512474
-    second: ModeMenu_Background_0
+      213: 6921533582238123669
+    second: VideoFrameFallback_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ModeMenu_Background_0
+      name: VideoFrameFallback_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1672
-        height: 941
+        width: 1917
+        height: 1078
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 62c33ab1672f2d9f0800000000000000
-      internalID: -445026824072512474
+      spriteID: 5968d360f1a3e0060800000000000000
+      internalID: 6921533582238123669
       vertices: []
       indices: 
       edges: []
@@ -127,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ModeMenu_Background_0: -445026824072512474
+      VideoFrameFallback_0: 6921533582238123669
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

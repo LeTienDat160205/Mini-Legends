@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d55b5b43df9ed574d9293611c8fd9371, type: 3}
+  m_Name: FrozenMenuDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::FrozenMenuData
+  champions:
+  - champion: {fileID: 11400000, guid: 166ebb43e2d6890449638f5ce54874a5, type: 2}
+    overview: "S\xE1t th\u1EE7 c\u1EADn chi\u1EBFn v\u1EDBi k\u1EF9 n\u0103ng l\u01B0\u1EDBt v\xE0 g\xE2y s\xE1t th\u01B0\u01A1ng di\u1EC7n r\u1ED9ng."
+    basicAttack: "\u0110\xE1nh c\xE1c k\u1EBB \u0111\u1ECBch trong v\xF9ng c\u1EADn chi\u1EBFn."
+    skillQ: "T\u1EA1o v\xF9ng g\xE2y s\xE1t th\u01B0\u01A1ng nhi\u1EC1u l\u1EA7n trong th\u1EDDi gian thi tri\u1EC3n."
+    skillE: "L\u01B0\u1EDBt theo h\u01B0\u1EDBng ch\u1ECDn v\xE0 g\xE2y s\xE1t th\u01B0\u01A1ng tr\xEAn \u0111\u01B0\u1EDDng l\u01B0\u1EDBt."
+    basicAttackMultiplier: 1
+    qMultiplier: 1
+    eMultiplier: 1
+    qCooldown: 5
+    eCooldown: 1
+    idleFrames: []
+    attackFrames: []
+    qFrames: []
+    eFrames: []
+    previewFramesPerSecond: 8
+  - champion: {fileID: 11400000, guid: c5b53f6d1846243449d3903772795517, type: 2}
+    overview: "X\u1EA1 th\u1EE7 s\u1EED d\u1EE5ng \u0111\u1EA1n \u0111\u1EC3 chi\u1EBFn \u0111\u1EA5u t\u1EEB kho\u1EA3ng c\xE1ch an to\xE0n."
+    basicAttack: "B\u1EAFn m\u1ED9t vi\xEAn \u0111\u1EA1n v\xE0o m\u1EE5c ti\xEAu, t\u1ED1c \u0111\u1ED9 ph\u1EE5 thu\u1ED9c AttackSpeed."
+    skillQ: "Big Bullet: b\u1EAFn \u0111\u1EA1n l\u1EDBn, c\xF3 th\u1EC3 t\u1EF1 \u0111u\u1ED5i m\u1EE5c ti\xEAu g\u1EA7n nh\u1EA5t."
+    skillE: "Rapid Fire: b\u1EAFn li\xEAn ti\u1EBFp nhi\u1EC1u vi\xEAn \u0111\u1EA1n theo h\u01B0\u1EDBng ch\u1EC9 \u0111\u1ECBnh."
+    basicAttackMultiplier: 1
+    qMultiplier: 3
+    eMultiplier: 1
+    qCooldown: 5
+    eCooldown: 1
+    idleFrames: []
+    attackFrames: []
+    qFrames: []
+    eFrames: []
+    previewFramesPerSecond: 8
+  - champion: {fileID: 11400000, guid: e110f22c339ec3041967196d58d22db5, type: 2}
+    overview: "\u0110\u1EA5u s\u0129 c\u01A1 \u0111\u1ED9ng, c\xF3 kh\u1EA3 n\u0103ng nh\u1EA3y ti\u1EBFp c\u1EADn m\u1EE5c ti\xEAu."
+    basicAttack: "\u0110\xE1nh m\u1EE5c ti\xEAu trong t\u1EA7m \u0111\xE1nh b\u1EB1ng \u0111\xF2n th\u01B0\u1EDDng."
+    skillQ: "Nh\u1EA3y \u0111\u1EBFn \u0111i\u1EC3m ch\u1EC9 \u0111\u1ECBnh, ki\u1EC3m tra v\u1ECB tr\xED \u0111\xE1p \u0111\u1EC3 tr\xE1nh c\xF4ng tr\xECnh."
+    skillE: "K\u1EF9 n\u0103ng \u0111\u1ECBnh h\u01B0\u1EDBng E (m\xE3 ngu\u1ED3n hi\u1EC7n t\u1EA1i m\u1EDBi c\xF3 animation, ch\u01B0a c\xF3 s\xE1t th\u01B0\u01A1ng)."
+    basicAttackMultiplier: 1
+    qMultiplier: 1
+    eMultiplier: 1
+    qCooldown: 5
+    eCooldown: 1
+    idleFrames: []
+    attackFrames: []
+    qFrames: []
+    eFrames: []
+    previewFramesPerSecond: 8
+  items:
+  - {fileID: 11400000, guid: 02e07e3a5f62b7b4aa96b8801f3bab92, type: 2}
+  - {fileID: 11400000, guid: 2a5f7150ea73ddc40ab416ce1d76f896, type: 2}
+  - {fileID: 11400000, guid: 9da4a1d6c50963047b57e9dfc1d2fa57, type: 2}
+  - {fileID: 11400000, guid: f377cef7ee83dca4cbd4c861b4bd3d8b, type: 2}
+  - {fileID: 11400000, guid: 5a01046006371794488c2b84b37f6960, type: 2}
+  - {fileID: 11400000, guid: d58ba93726ce1a146ae81203ff63d289, type: 2}
+  - {fileID: 11400000, guid: a9bbc6102baeb8943b33d18971598e14, type: 2}
+  - {fileID: 11400000, guid: d2bd5abd926abc94cb9b6f92b53a9e51, type: 2}
+  - {fileID: 11400000, guid: 4c7aaad8fc17b6641acf8acea6219154, type: 2}
+  - {fileID: 11400000, guid: 2a6cbba297043904ea253d560ed47b6e, type: 2}
+  - {fileID: 11400000, guid: b32920ca759aa26428b9e4db9c713ce0, type: 2}
+  - {fileID: 11400000, guid: c82d72b38ed26fb44908abc780d94f25, type: 2}
+  - {fileID: 11400000, guid: 74a6f66174500804f89f3cb02f38f74c, type: 2}
+  - {fileID: 11400000, guid: 758ce3294345f9e46955d72aa557d376, type: 2}
+  - {fileID: 11400000, guid: 71df0109da00b0449bda449a7542761a, type: 2}
+  - {fileID: 11400000, guid: afd35745df29e7c41b2fb70a1e5a4e99, type: 2}
