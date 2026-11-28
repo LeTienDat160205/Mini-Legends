@@ -27567,7 +27567,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ARAMCombatStructure
   team: 0
-  structureType: 1
+  structureType: 0
   maxHealth: 600
   currentHealth: 0
   invulnerableOverride: 0
@@ -58987,7 +58987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ARAMCombatStructure
   team: 1
-  structureType: 1
+  structureType: 0
   maxHealth: 600
   currentHealth: 0
   invulnerableOverride: 0

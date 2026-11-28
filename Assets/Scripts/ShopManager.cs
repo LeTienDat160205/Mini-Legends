@@ -173,6 +173,7 @@ public class ShopManager : MonoBehaviour
         ownedItems.Add(item);
         onItemPurchased?.Invoke(item);
         ItemPurchased?.Invoke(item, boughtTier);
+        ApplyItemStats(item, boughtTier);
 
         if (boughtTier < item.MaxTierIndex)
         {
@@ -213,6 +214,26 @@ public class ShopManager : MonoBehaviour
             priceText.text = string.Format(priceFormat, price);
             priceText.color = affordable ? affordableColor : notAffordableColor;
         }
+    }
+
+    // Cộng chỉ số của đồ vào Stat người chơi. Nâng cấp thì chỉ cộng phần chênh so với phẩm trước.
+    // (Giả định mỗi phẩm lưu chỉ số tổng của phẩm đó; nếu là phần cộng thêm riêng thì bỏ khối trừ phẩm trước.)
+    private void ApplyItemStats(ItemData item, int tierIndex)
+    {
+        GameObject player = SpawnArea.SpawnedPlayer;
+        Stat stat = player != null ? player.GetComponent<Stat>() : null;
+        if (stat == null) return;
+
+        ItemTier t = item.GetTier(tierIndex);
+        float atk = t.attack, spd = t.attackSpeed, rng = t.attackRange,
+              hp = t.heart, def = t.defend, mv = t.speed;
+        if (tierIndex > 0)
+        {
+            ItemTier p = item.GetTier(tierIndex - 1);
+            atk -= p.attack; spd -= p.attackSpeed; rng -= p.attackRange;
+            hp -= p.heart; def -= p.defend; mv -= p.speed;
+        }
+        stat.AddBonus(atk, spd, rng, hp, def, mv);
     }
 
     public void PlayItemPurchaseSound() => PlayUiSound(itemPurchaseSound);

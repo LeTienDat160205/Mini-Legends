@@ -26,7 +26,17 @@ public class TeamMember : MonoBehaviour
     public void SetAIControlled(bool value) { aiControlled = value; }
 
     public Team team;
-    public float CurrentHeart => currentHeart;
+
+    // Nexus / Inhibitor: máu và sát thương nằm ở ARAMCombatStructure (Nexus -> Nexus.cs).
+    // TeamMember chỉ làm "cổng" để người chơi/AI nhận ra đây là mục tiêu và chuyển sát thương đi.
+    private ARAMCombatStructure structure;
+    private bool forwardsToStructure;
+    private Nexus nexus; // chỉ có giá trị khi đối tượng này là Nexus: thanh máu lấy từ Nexus.cs
+
+    // Với Nexus/Inhibitor: còn sống thì luôn > 0 để người chơi/AI chọn làm mục tiêu
+    public float CurrentHeart => forwardsToStructure
+        ? (structure.isDestroyed ? 0f : 1f)
+        : currentHeart;
 
     public void ApplyLevelUpHeart(float addedMaxHeart)
     {
@@ -47,9 +57,41 @@ public class TeamMember : MonoBehaviour
         goblinScout = GetComponent<GoblinScout>();
         foreach (Collider2D candidate in GetComponents<Collider2D>())
             if (!candidate.isTrigger) { bodyCollider = candidate; break; }
+
+        structure = GetComponent<ARAMCombatStructure>();
+        forwardsToStructure = structure != null &&
+            (structure.structureType == ARAMCombatStructure.StructureType.Nexus ||
+             structure.structureType == ARAMCombatStructure.StructureType.Inhibitor);
+        // Đồng bộ phe từ ARAMCombatStructure, không cần đặt tay trong Inspector
+        if (forwardsToStructure)
+            team = structure.team == ARAMCombatStructure.Team.Blue ? Team.Blue : Team.Red;
+        if (forwardsToStructure && structure.structureType == ARAMCombatStructure.StructureType.Nexus)
+            nexus = GetComponent<Nexus>();
+
         currentHeart = stat != null ? stat.Heart : 0f;
         healthBar = GetComponentInChildren<HealthBar>(true);
         if (healthBar != null) healthBar.SetTarget(transform);
+        RefreshHealthBar();
+    }
+
+    private void OnEnable()
+    {
+        if (nexus != null) nexus.HealthChanged += OnNexusHealthChanged;
+    }
+
+    private void OnDisable()
+    {
+        if (nexus != null) nexus.HealthChanged -= OnNexusHealthChanged;
+    }
+
+    private void Start()
+    {
+        // Nexus.Awake có thể chạy sau TeamMember.Awake, nên cập nhật lại thanh máu ở Start
+        RefreshHealthBar();
+    }
+
+    private void OnNexusHealthChanged(float current, float max)
+    {
         RefreshHealthBar();
     }
 
@@ -60,6 +102,14 @@ public class TeamMember : MonoBehaviour
 
     public void TakeDamage(float damage, GameObject attacker)
     {
+        // Nexus / Inhibitor: chuyển hết sang ARAMCombatStructure
+        // (tự xử lý bất tử, trừ máu, và gọi màn hình EndGame với Nexus).
+        if (forwardsToStructure)
+        {
+            structure.TakeDamage(damage, attacker);
+            return;
+        }
+
         if (damage <= 0f || currentHeart <= 0f) return;
 
         Damaged?.Invoke(damage);
@@ -135,7 +185,12 @@ public class TeamMember : MonoBehaviour
 
     private void RefreshHealthBar()
     {
-        if (healthBar != null)
+        if (healthBar == null) return;
+
+        // Nexus: hiển thị máu của Nexus.cs, không dùng máu từ Stat
+        if (nexus != null)
+            healthBar.UpdateBar(nexus.CurrentHealth, nexus.MaxHealth);
+        else
             healthBar.UpdateBar(currentHeart, stat != null ? stat.Heart : 0f);
     }
 

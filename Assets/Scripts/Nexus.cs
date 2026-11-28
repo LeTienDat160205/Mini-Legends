@@ -32,6 +32,11 @@ public class Nexus : MonoBehaviour
     private bool destroyed;
     private static bool matchEnded;
 
+    // Cho thanh mau (TeamMember/HealthBar) doc mau cua Nexus
+    public float CurrentHealth => currentHealth;
+    public float MaxHealth => maxHealth;
+    public event System.Action<float, float> HealthChanged;
+
     [RuntimeInitializeOnLoadMethod(
         RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetMatchState()
@@ -42,6 +47,7 @@ public class Nexus : MonoBehaviour
     void Awake()
     {
         currentHealth = maxHealth;
+        HealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
     public void TakeDamage(float damage)
@@ -52,6 +58,8 @@ public class Nexus : MonoBehaviour
         currentHealth = Mathf.Max(
             0f, currentHealth - damage
         );
+
+        HealthChanged?.Invoke(currentHealth, maxHealth);
 
         Debug.Log(
             name + " con " + currentHealth + " mau"
