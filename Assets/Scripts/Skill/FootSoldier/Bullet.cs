@@ -11,8 +11,16 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float lifeTime = 3f;
     [SerializeField] private bool destroyOnHit = true;
     [SerializeField] private Vector3 damagePopupOffset = new Vector3(0f, 0.8f, 0f);
+    [SerializeField] private Animator animator;
+
+    private const string FlightState = "BulletFlight";
+    private const string ImpactState = "BulletImpact";
 
     private float damage;
+    private float elapsed;
+    private float flightAt;
+    private bool impactPlaying;
+    private bool flightPlaying;
     private TeamMember owner;
     private Transform target;           // null = bay thẳng theo direction
     private Collider2D targetCollider;  // Collider của mục tiêu, dùng làm điểm nhắm
@@ -20,6 +28,11 @@ public class Bullet : MonoBehaviour
 
     // true = hiện số sát thương khi trúng (FootSoldier gán true cho đạn của Player).
     public bool ShowDamagePopup { get; set; }
+
+    private void Awake()
+    {
+        if (animator == null) animator = GetComponent<Animator>();
+    }
 
     // Điểm nhắm = tâm collider của mục tiêu. Không có collider thì dùng gốc object.
     public static Vector2 GetAimPoint(Transform t)
@@ -39,11 +52,18 @@ public class Bullet : MonoBehaviour
         targetCollider = target != null ? target.GetComponentInChildren<Collider2D>() : null;
 
         transform.right = this.direction;
-        Destroy(gameObject, lifeTime);
+        elapsed = 0f;
+        impactPlaying = false;
+        PlayFlight();
     }
 
     private void Update()
     {
+        if (impactPlaying) return;
+        elapsed += Time.deltaTime;
+        if (elapsed >= lifeTime) { Destroy(gameObject); return; }
+        if (!flightPlaying && elapsed >= flightAt) PlayFlight();
+
         // Nếu mục tiêu đã chết (bị Destroy) thì target == null -> bay tiếp theo hướng cuối cùng.
         if (target != null)
         {
@@ -59,7 +79,7 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (owner == null) return;
+        if (owner == null || impactPlaying) return;
 
         // Structures use their own health / invulnerability progression, not TeamMember.
         ARAMCombatStructure structure = other.GetComponentInParent<ARAMCombatStructure>();
@@ -70,7 +90,7 @@ public class Bullet : MonoBehaviour
             if (target != null && structure.transform != target &&
                 !structure.transform.IsChildOf(target)) return;
             structure.TakeDamage(damage);
-            if (destroyOnHit) Destroy(gameObject);
+            OnValidHit();
             return;
         }
 
@@ -105,7 +125,43 @@ public class Bullet : MonoBehaviour
         if (ShowDamagePopup)
             DamagePopup.Create(popupPosition, damage);
 
-        if (destroyOnHit)
-            Destroy(gameObject);
+        OnValidHit();
+    }
+
+    private void OnValidHit()
+    {
+        if (impactPlaying) return;
+        float impactLength = PlayAnimation(ImpactState);
+        if (!destroyOnHit)
+        {
+            flightPlaying = false;
+            flightAt = elapsed + impactLength;
+            return;
+        }
+
+        impactPlaying = true;
+        foreach (Collider2D collider in GetComponents<Collider2D>())
+            collider.enabled = false;
+        Rigidbody2D body = GetComponent<Rigidbody2D>();
+        if (body != null) body.simulated = false;
+        Destroy(gameObject, impactLength > 0f ? impactLength : 0f);
+    }
+
+    private void PlayFlight()
+    {
+        PlayAnimation(FlightState);
+        flightPlaying = true;
+    }
+
+    private float PlayAnimation(string state)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null ||
+            !animator.HasState(0, Animator.StringToHash("Base Layer." + state))) return 0f;
+
+        animator.Play("Base Layer." + state, 0, 0f);
+        foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            if (clip != null && clip.name == state)
+                return clip.length / Mathf.Max(0.01f, animator.speed);
+        return 0f;
     }
 }

@@ -10,14 +10,14 @@ public class SettingsMenuActions : MonoBehaviour
         Time.timeScale = 1f;
 
         // Quay ve man hinh chon che do
-        if (Application.CanStreamedLevelBeLoaded("ModeMenu_Styled"))
+        if (Application.CanStreamedLevelBeLoaded("ModeMenu_Frozen"))
         {
-            SceneManager.LoadScene("ModeMenu_Styled");
+            SceneManager.LoadScene("ModeMenu_Frozen");
         }
         else
         {
             Debug.LogError(
-                "Chua them ModeMenu_Styled vao Scene List!"
+                "Chua them ModeMenu_Frozen vao Scene List!"
             );
         }
     }

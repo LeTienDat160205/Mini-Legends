@@ -20,6 +20,9 @@ public class CombatDrone : MonoBehaviour
     private float nextAttackTime;
 
     private Component currentTarget;
+    private TeamMember aggressor;
+    private float aggressorUntil;
+    [SerializeField] private float championAggroDuration = 3f;
     private bool warnedMissingBullet;
 
     private readonly Collider2D[] hits = new Collider2D[64];
@@ -117,14 +120,16 @@ public class CombatDrone : MonoBehaviour
 
         int count = shotArea.Overlap(filter, hits);
 
-        Component nearest = null;
-        float minDistance = float.MaxValue;
+        Component nearestMinion = null;
+        Component nearestChampion = null;
+        float minMinionDistance = float.MaxValue;
+        float minChampionDistance = float.MaxValue;
 
         for (int i = 0; i < count; i++)
         {
             Collider2D hit = hits[i];
 
-            if (hit == null || !hit.enabled || hit.isTrigger)
+            if (hit == null || !hit.enabled)
                 continue;
 
             Component candidate = null;
@@ -143,34 +148,46 @@ public class CombatDrone : MonoBehaviour
             }
             else
             {
-                // Nhan ca Player va AI, khong nham cong trinh.
-                TeamMember member = hit.GetComponentInParent<TeamMember>();
-                if (IsEnemyChampion(member))
-                    candidate = member;
+                TeamMember champion = hit.GetComponentInParent<TeamMember>();
+                if (IsEnemyChampion(champion)) candidate = champion;
             }
 
             if (candidate == null)
                 continue;
 
             // Chi chon muc tieu thuc su trong vung ban
-            Vector2 targetPos = candidate.transform.position;
-
-            if (!shotArea.OverlapPoint(targetPos))
-                continue;
+            Vector2 targetPos = hit.bounds.center;
 
             float distance = Vector2.Distance(
                 transform.position,
                 targetPos
             );
 
-            if (distance < minDistance)
+            if (candidate is Minion && distance < minMinionDistance)
             {
-                minDistance = distance;
-                nearest = candidate;
+                minMinionDistance = distance;
+                nearestMinion = candidate;
+            }
+            else if (candidate is TeamMember && distance < minChampionDistance)
+            {
+                minChampionDistance = distance;
+                nearestChampion = candidate;
             }
         }
 
-        return nearest;
+        return nearestMinion != null ? nearestMinion : nearestChampion;
+    }
+
+    public void OnAllyChampionDamaged(TeamMember victim, TeamMember attacker)
+    {
+        if (victim == null || attacker == null || shotArea == null || teamMember == null ||
+            victim.team != teamMember.team || !IsEnemyChampion(attacker) ||
+            !shotArea.OverlapPoint(victim.transform.position) ||
+            !shotArea.OverlapPoint(attacker.transform.position)) return;
+
+        aggressor = attacker;
+        aggressorUntil = Time.time + Mathf.Max(0.1f, championAggroDuration);
+        currentTarget = attacker;
     }
 
     bool IsTargetAlive(Component target)
@@ -217,6 +234,12 @@ public class CombatDrone : MonoBehaviour
 
     public void Attack()
     {
+        if (aggressor != null && (Time.time >= aggressorUntil || !IsEnemyChampion(aggressor) ||
+            shotArea == null || !shotArea.OverlapPoint(aggressor.transform.position)))
+        {
+            if (currentTarget == aggressor) currentTarget = null;
+            aggressor = null;
+        }
         // 1. Kiem tra cooldown
         if (Time.time < nextAttackTime)
             return;
@@ -231,6 +254,12 @@ public class CombatDrone : MonoBehaviour
             Debug.Log(name + " muc tieu da chet");
 
             currentTarget = null;
+        }
+
+        if (aggressor == null && currentTarget is TeamMember)
+        {
+            Component preferred = FindEnemy();
+            if (preferred is Minion) currentTarget = preferred;
         }
 
         // 3. Chi tim ke dich moi khi chua co muc tieu

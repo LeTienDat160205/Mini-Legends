@@ -15,6 +15,9 @@ public class SkillSlot : MonoBehaviour
     [Header("UI References")]
     public Image cooldownOverlay;
     public TextMeshProUGUI cooldownText;
+    [SerializeField] private Image skillImage;
+
+    private GameObject iconPlayer;
 
     private bool isCooldown = false;
     private float currentCooldown = 0f;
@@ -22,6 +25,9 @@ public class SkillSlot : MonoBehaviour
 
     void Start()
     {
+        // The Image on SkillE/SkillQ is the frame. Only replace the child icon.
+        Transform iconTransform = transform.Find(skillType == SkillType.E ? "SkillEImage" : "SkillQImage");
+        if (iconTransform != null) skillImage = iconTransform.GetComponent<Image>();
         // Khởi tạo trạng thái ban đầu cho UI cooldown
         if (cooldownOverlay != null)
             cooldownOverlay.fillAmount = 0f;
@@ -69,6 +75,19 @@ public class SkillSlot : MonoBehaviour
 
     void Update()
     {
+        if (iconPlayer != SpawnArea.SpawnedPlayer && SpawnArea.SpawnedPlayer != null)
+        {
+            iconPlayer = SpawnArea.SpawnedPlayer;
+            Sprite icon = null;
+            BladeAssasin blade = iconPlayer.GetComponent<BladeAssasin>();
+            GoblinScout goblin = iconPlayer.GetComponent<GoblinScout>();
+            FootSoldier soldier = iconPlayer.GetComponent<FootSoldier>();
+            if (blade != null) icon = skillType == SkillType.E ? blade.SkillEIcon : blade.SkillQIcon;
+            else if (goblin != null) icon = skillType == SkillType.E ? goblin.SkillEIcon : goblin.SkillQIcon;
+            else if (soldier != null) icon = skillType == SkillType.E ? soldier.SkillEIcon : soldier.SkillQIcon;
+            if (skillImage != null && icon != null) skillImage.sprite = icon;
+        }
+
         if (isCooldown)
         {
             currentCooldown -= Time.deltaTime;

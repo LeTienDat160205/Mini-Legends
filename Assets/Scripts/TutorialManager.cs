@@ -87,6 +87,7 @@ public class TutorialManager : MonoBehaviour
         PickPrefabs();
         ForceBladeAssassinSpawn();
         BuildUi();
+        PlaceSettingsAboveTutorial();
     }
 
     private void Start()
@@ -103,8 +104,26 @@ public class TutorialManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape)) ExitToMenu();
+        if (!HotkeysSettings.IsMenuOpen && Input.GetKeyDown(KeyCode.Escape)) ExitToMenu();
         UpdateHighlight();
+    }
+
+    private void PlaceSettingsAboveTutorial()
+    {
+        // The tutorial canvas sorts at 500; let the shared HUD settings stay clickable.
+        Transform hud = FindByName("HUD")?.transform;
+        if (hud == null) return;
+        foreach (string childName in new[] { "SettingsButton", "SettingsPanel" })
+        {
+            Transform child = hud.Find(childName);
+            if (child == null) continue;
+            Canvas overlay = child.GetComponent<Canvas>();
+            if (overlay == null) overlay = child.gameObject.AddComponent<Canvas>();
+            overlay.overrideSorting = true;
+            overlay.sortingOrder = 600;
+            if (child.GetComponent<GraphicRaycaster>() == null)
+                child.gameObject.AddComponent<GraphicRaycaster>();
+        }
     }
 
     public void ExitToMenu()

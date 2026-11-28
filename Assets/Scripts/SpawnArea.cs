@@ -33,6 +33,8 @@ public class SpawnArea : MonoBehaviour
         }
         GameObject player = Instantiate(prefab, transform.position, Quaternion.identity);
         SpawnedPlayer = player;
+        if (player.GetComponent<SpriteRenderer>() != null && player.GetComponent<WorldYSort>() == null)
+            player.AddComponent<WorldYSort>();
         TeamMember member = player.GetComponent<TeamMember>();
         if (member != null) member.team = spawnTeam.team;
         if (player.GetComponent<PlayerMovement>() == null)

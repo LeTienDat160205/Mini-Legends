@@ -26,7 +26,7 @@ public class Nexus : MonoBehaviour
     [Header("Quay ve menu")]
     [Tooltip("Thoi gian hien man hinh ket qua truoc khi chuyen scene")]
     [SerializeField, Min(0f)] private float returnDelay = 4f;
-    [SerializeField] private string menuSceneName = "ModeMenu_Styled";
+    [SerializeField] private string menuSceneName = "ModeMenu_Frozen";
 
     private float currentHealth;
     private bool destroyed;

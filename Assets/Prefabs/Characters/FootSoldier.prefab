@@ -549,6 +549,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 0
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!114 &6166548987533298544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -583,6 +585,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1dae8f5cd4420944af59e09c5e8f8cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FootSoldier
+  skillEIcon: {fileID: 6059421972563588134, guid: 3ea84488857526843a74e6fc198111c9, type: 3}
+  skillQIcon: {fileID: 8662357972102343491, guid: b2b3caf11e0db62439abfafb52a9cf3d, type: 3}
   acceptPlayerInput: 1
   rangeIndicator: {fileID: 8570122606485473468}
   stat: {fileID: 814629941815599195}

@@ -26,6 +26,33 @@ public class ARAM3v3MatchManager : MonoBehaviour
 
     private bool spawned;
 
+    private void Awake()
+    {
+        // Bridge and base walls must share the depth layer with champions.
+        // Their visible lower edge is the occlusion line, even when the map
+        // boundary allows a champion's feet to pass a little behind the art.
+        foreach (SpriteRenderer renderer in FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            bool bridgeWall = renderer.sortingLayerName == "WallTop" ||
+                              renderer.sortingLayerName == "WallBottom";
+            bool baseWall = renderer.name.Contains("_Top_") ||
+                            renderer.name.Contains("_Bottom_") ||
+                            renderer.name.Contains("Pillar");
+            if (baseWall)
+            {
+                baseWall = false;
+                for (Transform parent = renderer.transform.parent; parent != null; parent = parent.parent)
+                {
+                    if (parent.name != "GeneratedBaseWalls") continue;
+                    baseWall = true;
+                    break;
+                }
+            }
+            if ((bridgeWall || baseWall) && renderer.GetComponent<WorldYSort>() == null)
+                renderer.gameObject.AddComponent<WorldYSort>();
+        }
+    }
+
     private IEnumerator Start()
     {
         if (!spawnOnStart) yield break;
@@ -242,6 +269,8 @@ public class ARAM3v3MatchManager : MonoBehaviour
 
     private static void ConfigureActor(GameObject actor, Team team, bool human, Transform[] route)
     {
+        if (actor.GetComponent<SpriteRenderer>() != null && actor.GetComponent<WorldYSort>() == null)
+            actor.AddComponent<WorldYSort>();
         TeamMember member = actor.GetComponent<TeamMember>();
         member.team = team;
         member.SetAIControlled(!human); // Requires TeamMember from Stage1 SceneIntegrated ZIP.

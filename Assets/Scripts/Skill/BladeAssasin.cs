@@ -4,6 +4,12 @@ using UnityEngine;
 
 public class BladeAssasin : MonoBehaviour
 {
+    [Header("HUD Skill Icons")]
+    [SerializeField] private Sprite skillEIcon;
+    [SerializeField] private Sprite skillQIcon;
+    public Sprite SkillEIcon => skillEIcon;
+    public Sprite SkillQIcon => skillQIcon;
+
     [Header("AI / Input")]
     [SerializeField] private bool acceptPlayerInput = true;
     public void SetPlayerInput(bool value) { acceptPlayerInput = value; }
@@ -65,6 +71,17 @@ public class BladeAssasin : MonoBehaviour
     [SerializeField] private float qDamageInterval = 0.2f;
     [SerializeField] private float qDamageMultiplier = 1f;
     [SerializeField] private LayerMask qTargetLayers = ~0;
+    [Header("Skill Effects")]
+    [SerializeField] private Vector3 skillEffectOffset;
+    [SerializeField] private float dashEffectWidth = 1f;
+    private GameObject activeQEffect;
+    private GameObject qFrontEffect;
+    private SpriteMask qBackMask;
+    private SpriteMask qFrontMask;
+    private static Sprite splitMaskSprite;
+    private static readonly int SkillEEffect = Animator.StringToHash("SkillE");
+    private static readonly int SkillQEffect = Animator.StringToHash("SkillQ");
+    private static readonly int SkillQImpactEffect = Animator.StringToHash("SkillQImpact");
 
     [Header("Damage Popup")]
     [SerializeField] private Vector3 damagePopupOffset = new Vector3(0f, 1f, 0f);
@@ -149,6 +166,9 @@ public class BladeAssasin : MonoBehaviour
         dashMinionsHit.Clear();
         if (eDashHitBox != null) eDashHitBox.SetActive(false);
         if (qRangeIndicator != null) qRangeIndicator.SetActive(false);
+        if (activeQEffect != null) Destroy(activeQEffect);
+        if (qFrontEffect != null) Destroy(qFrontEffect);
+        SetQIndicatorVisible(true);
     }
 
     private void Update()
@@ -352,6 +372,7 @@ public class BladeAssasin : MonoBehaviour
             if (cooldownQ > 0f) { PlaySound(skillUnavailableSound); return; }
             aimingQ = true;
             if (qRangeIndicator != null) qRangeIndicator.SetActive(true);
+            SetQIndicatorVisible(true);
             UpdateQAim();
         }
 
@@ -373,6 +394,7 @@ public class BladeAssasin : MonoBehaviour
             if (direction.sqrMagnitude < 0.001f) direction = Vector2.right;
             direction.Normalize();
             aimingQ = false;
+            SetQIndicatorVisible(false);
             StartCoroutine(PerformQ(direction));
         }
     }
@@ -391,6 +413,13 @@ public class BladeAssasin : MonoBehaviour
         if (qRangeIndicator != null) qRangeIndicator.SetActive(false);
     }
 
+    private void SetQIndicatorVisible(bool visible)
+    {
+        if (qRangeIndicator == null) return;
+        foreach (SpriteRenderer renderer in qRangeIndicator.GetComponentsInChildren<SpriteRenderer>(true))
+            renderer.enabled = visible;
+    }
+
     private IEnumerator PerformQ(Vector2 direction)
     {
         qBusy = true;
@@ -399,6 +428,10 @@ public class BladeAssasin : MonoBehaviour
         PlaySound(skillQSound);
 
         if (qRangeIndicator != null) qRangeIndicator.SetActive(true);
+        SetQIndicatorVisible(false);
+        activeQEffect = SpawnEffect(SkillQEffect, transform.position + skillEffectOffset, 0f);
+        if (activeQEffect != null) activeQEffect.transform.SetParent(transform, true);
+        if (activeQEffect != null) CreateSplitQEffect();
 
         float elapsed = 0f;
         float damageTimer = 0f;
@@ -418,6 +451,11 @@ public class BladeAssasin : MonoBehaviour
 
         DamageQTargets();
         if (qRangeIndicator != null) qRangeIndicator.SetActive(false);
+        SetQIndicatorVisible(true);
+        if (activeQEffect != null) Destroy(activeQEffect);
+        if (qFrontEffect != null) Destroy(qFrontEffect);
+        activeQEffect = null;
+        qFrontEffect = null;
         cooldownQ = stat != null && stat.Data != null ? stat.Data.cooldownQ : 5f;
         TriggerHUDCooldown(SkillSlot.SkillType.Q, cooldownQ);
         qBusy = false;
@@ -443,14 +481,109 @@ public class BladeAssasin : MonoBehaviour
                 if (minion != null)
                 {
                     if (minion.Team != teamMember.team)
+                    {
                         DamageMinion(minion, stat != null ? stat.Attack * qDamageMultiplier : 0f);
+                        SpawnEffect(SkillQImpactEffect, minion.transform.position + skillEffectOffset);
+                    }
                     continue;
                 }
                 TeamMember target = hits[i] != null ? hits[i].GetComponentInParent<TeamMember>() : null;
                 if (target == null || target == teamMember || !teamMember.IsEnemy(target)) continue;
                 DamageEnemy(target, stat != null ? stat.Attack * qDamageMultiplier : 0f);
+                SpawnEffect(SkillQImpactEffect, target.transform.position + skillEffectOffset);
             }
         }
+    }
+
+    private GameObject SpawnEffect(int stateHash, Vector3 position, float duration = -1f)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null || !animator.HasState(0, stateHash)) return null;
+
+        GameObject effect = new GameObject("BladeAssasinSkillEffect");
+        effect.transform.position = position;
+        SpriteRenderer effectSprite = effect.AddComponent<SpriteRenderer>();
+        SpriteRenderer characterSprite = GetComponent<SpriteRenderer>();
+        if (characterSprite != null)
+        {
+            effectSprite.sortingLayerID = characterSprite.sortingLayerID;
+            effectSprite.sortingOrder = characterSprite.sortingOrder + 1;
+        }
+        Animator effectAnimator = effect.AddComponent<Animator>();
+        effectAnimator.runtimeAnimatorController = animator.runtimeAnimatorController;
+        effectAnimator.Play(stateHash, 0, 0f);
+        effectAnimator.Update(0f);
+
+        if (duration < 0f)
+        {
+            duration = 1f;
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+                if (clip != null && Animator.StringToHash(clip.name) == stateHash)
+                {
+                    duration = clip.length;
+                    break;
+                }
+        }
+        if (duration > 0f) Destroy(effect, duration);
+        return effect;
+    }
+
+    private void CreateSplitQEffect()
+    {
+        qFrontEffect = SpawnEffect(SkillQEffect, activeQEffect.transform.position, 0f);
+        if (qFrontEffect == null) return;
+        qFrontEffect.transform.SetParent(transform, true);
+        qBackMask = CreateQMask(activeQEffect.transform, "UpperHalf", 50f);
+        qFrontMask = CreateQMask(qFrontEffect.transform, "LowerHalf", -50f);
+        activeQEffect.GetComponent<SpriteRenderer>().maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+        qFrontEffect.GetComponent<SpriteRenderer>().maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+        UpdateQEffectSorting();
+    }
+
+    private static SpriteMask CreateQMask(Transform parent, string maskName, float verticalOffset)
+    {
+        if (splitMaskSprite == null)
+        {
+            Texture2D texture = new Texture2D(1, 1);
+            texture.SetPixel(0, 0, Color.white);
+            texture.Apply();
+            splitMaskSprite = Sprite.Create(texture, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f);
+        }
+        GameObject maskObject = new GameObject(maskName);
+        maskObject.transform.SetParent(parent, false);
+        maskObject.transform.localPosition = new Vector3(0f, verticalOffset, 0f);
+        maskObject.transform.localScale = new Vector3(100f, 100f, 1f);
+        SpriteMask mask = maskObject.AddComponent<SpriteMask>();
+        mask.sprite = splitMaskSprite;
+        mask.isCustomRangeActive = true;
+        return mask;
+    }
+
+    private void LateUpdate()
+    {
+        if (activeQEffect != null && qFrontEffect != null) UpdateQEffectSorting();
+    }
+
+    private void UpdateQEffectSorting()
+    {
+        SpriteRenderer character = GetComponent<SpriteRenderer>();
+        if (character == null || qBackMask == null || qFrontMask == null) return;
+        float feetY = character.bounds.min.y;
+        foreach (Collider2D collider in GetComponents<Collider2D>())
+            if (collider.enabled && !collider.isTrigger) { feetY = collider.bounds.min.y; break; }
+        int characterOrder = GetComponent<WorldYSort>() != null ? Mathf.RoundToInt(-feetY * 100f) : character.sortingOrder;
+        int layer = GetComponent<WorldYSort>() != null ? SortingLayer.NameToID("Structure") : character.sortingLayerID;
+        SetQHalfSorting(activeQEffect.GetComponent<SpriteRenderer>(), qBackMask, layer, characterOrder - 3);
+        SetQHalfSorting(qFrontEffect.GetComponent<SpriteRenderer>(), qFrontMask, layer, characterOrder + 3);
+    }
+
+    private static void SetQHalfSorting(SpriteRenderer renderer, SpriteMask mask, int layer, int order)
+    {
+        renderer.sortingLayerID = layer;
+        renderer.sortingOrder = order;
+        mask.backSortingLayerID = layer;
+        mask.frontSortingLayerID = layer;
+        mask.backSortingOrder = order - 1;
+        mask.frontSortingOrder = order + 1;
     }
 
     private void LoopQAnimation()
@@ -507,6 +640,16 @@ public class BladeAssasin : MonoBehaviour
         foreach (Collider2D candidate in GetComponents<Collider2D>())
             if (!candidate.isTrigger) { movementCollider = candidate; break; }
         float elapsed = 0f;
+        Vector2 dashStart = body != null ? body.position : (Vector2)transform.position;
+        GameObject dashEffect = SpawnEffect(SkillEEffect, (Vector3)dashStart + skillEffectOffset);
+        float effectSpriteWidth = 1f;
+        if (dashEffect != null)
+        {
+            Sprite effectSprite = dashEffect.GetComponent<SpriteRenderer>().sprite;
+            if (effectSprite != null) effectSpriteWidth = Mathf.Max(0.01f, effectSprite.bounds.size.x);
+            dashEffect.transform.rotation = Quaternion.Euler(0f, 0f,
+                Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+        }
 
         while (elapsed < dashDuration)
         {
@@ -516,6 +659,13 @@ public class BladeAssasin : MonoBehaviour
             Vector2 next = (body != null ? body.position : (Vector2)transform.position) + step;
             if (body != null) body.MovePosition(next);
             else transform.position = next;
+            if (dashEffect != null)
+            {
+                dashEffect.transform.position = (Vector3)((dashStart + next) * 0.5f) + skillEffectOffset;
+                dashEffect.transform.localScale = new Vector3(
+                    Mathf.Max(0.01f, Vector2.Distance(dashStart, next) / effectSpriteWidth),
+                    Mathf.Max(0.01f, dashEffectWidth), 1f);
+            }
             HitDashTargets();
             elapsed += delta;
             if (step.sqrMagnitude < 0.000001f) break;
@@ -594,7 +744,7 @@ public class BladeAssasin : MonoBehaviour
     // Gửi lệnh kích hoạt hiệu ứng xoay cooldown sang HUD
     private void TriggerHUDCooldown(SkillSlot.SkillType type, float duration)
     {
-        if (!acceptPlayerInput) return;
+        if (!acceptPlayerInput || SpawnArea.SpawnedPlayer != gameObject) return;
         SkillSlot[] allSlots = FindObjectsByType<SkillSlot>(FindObjectsSortMode.None);
         foreach (var slot in allSlots)
         {

@@ -66,6 +66,8 @@ public class ARAMCombatStructure : MonoBehaviour
         nexus = GetComponent<Nexus>();
         turretTeamMember = GetComponent<TeamMember>();
         visual = GetComponent<SpriteRenderer>();
+        if (visual != null && GetComponent<WorldYSort>() == null)
+            gameObject.AddComponent<WorldYSort>();
 
         if (structureType == StructureType.Turret && turretTeamMember == null)
             Debug.LogError("Turret requires existing TeamMember component for health.", this);

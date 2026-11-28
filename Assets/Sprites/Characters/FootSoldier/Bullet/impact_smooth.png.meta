@@ -1,0 +1,826 @@
+fileFormatVersion: 2
+guid: 75fc43a196cee6249923d3d42dfbb98a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -266572913556429039
+    second: impact_smooth_0
+  - first:
+      213: 2925641608763329721
+    second: impact_smooth_1
+  - first:
+      213: 1690473054023292835
+    second: impact_smooth_2
+  - first:
+      213: -5323280462239710415
+    second: impact_smooth_3
+  - first:
+      213: 2311392435951482898
+    second: impact_smooth_4
+  - first:
+      213: 4695209413364184110
+    second: impact_smooth_5
+  - first:
+      213: -4841156484310369190
+    second: impact_smooth_6
+  - first:
+      213: 1897090721494523706
+    second: impact_smooth_7
+  - first:
+      213: -1230639480062129687
+    second: impact_smooth_8
+  - first:
+      213: -4948514973445017472
+    second: impact_smooth_9
+  - first:
+      213: -8434509188632117003
+    second: impact_smooth_10
+  - first:
+      213: -277384044458324890
+    second: impact_smooth_11
+  - first:
+      213: -7089987972944293142
+    second: impact_smooth_12
+  - first:
+      213: -2604677913267827939
+    second: impact_smooth_13
+  - first:
+      213: -8832219136345428590
+    second: impact_smooth_14
+  - first:
+      213: -6352403231308422872
+    second: impact_smooth_15
+  - first:
+      213: -6984589685946447286
+    second: impact_smooth_16
+  - first:
+      213: -8968594372228220956
+    second: impact_smooth_17
+  - first:
+      213: -749791029235649584
+    second: impact_smooth_18
+  - first:
+      213: 4934963382026393475
+    second: impact_smooth_19
+  - first:
+      213: 6004275731424286648
+    second: impact_smooth_20
+  - first:
+      213: 64577006178612148
+    second: impact_smooth_21
+  - first:
+      213: 3193011566242562179
+    second: impact_smooth_22
+  - first:
+      213: 5001027196874839519
+    second: impact_smooth_23
+  - first:
+      213: -5853272576579139819
+    second: impact_smooth_24
+  - first:
+      213: -7908597060603058409
+    second: impact_smooth_25
+  - first:
+      213: -6157833282244858430
+    second: impact_smooth_26
+  - first:
+      213: 8641320487768565185
+    second: impact_smooth_27
+  - first:
+      213: -4127596774987186155
+    second: impact_smooth_28
+  - first:
+      213: -3936095616787998133
+    second: impact_smooth_29
+  - first:
+      213: 6479172829657066981
+    second: impact_smooth_30
+  - first:
+      213: 5291880948762907782
+    second: impact_smooth_31
+  - first:
+      213: -1574948251093020902
+    second: impact_smooth_32
+  - first:
+      213: -2540778881492079071
+    second: impact_smooth_33
+  - first:
+      213: -8426568891487884566
+    second: impact_smooth_34
+  - first:
+      213: -876773742585835976
+    second: impact_smooth_35
+  - first:
+      213: 373828693328209617
+    second: impact_smooth_36
+  - first:
+      213: 2100804270311822146
+    second: impact_smooth_37
+  - first:
+      213: -8248801159771372646
+    second: impact_smooth_38
+  - first:
+      213: 5617655756653675558
+    second: impact_smooth_39
+  - first:
+      213: 7485355294155001393
+    second: impact_smooth_40
+  - first:
+      213: 7312306855713252840
+    second: impact_smooth_41
+  - first:
+      213: -2227656623594701091
+    second: impact_smooth_42
+  - first:
+      213: 1717220760071367678
+    second: impact_smooth_43
+  - first:
+      213: 624315652711112790
+    second: impact_smooth_44
+  - first:
+      213: 5296804419887264479
+    second: impact_smooth_45
+  - first:
+      213: 9081501841921933926
+    second: impact_smooth_46
+  - first:
+      213: -950048012657937440
+    second: impact_smooth_47
+  - first:
+      213: 7708292202304703584
+    second: impact_smooth_48
+  - first:
+      213: 8498462289694133815
+    second: impact_smooth_49
+  - first:
+      213: -6165982211083207419
+    second: impact_smooth_50
+  - first:
+      213: 8711484109590507490
+    second: impact_smooth_51
+  - first:
+      213: 7866020695132005114
+    second: impact_smooth_52
+  - first:
+      213: 3871868252094727118
+    second: impact_smooth_53
+  - first:
+      213: 6214284907078602271
+    second: impact_smooth_54
+  - first:
+      213: -7417728531529534749
+    second: impact_smooth_55
+  - first:
+      213: 1981026609752404499
+    second: impact_smooth_56
+  - first:
+      213: -2699440572319718975
+    second: impact_smooth_57
+  - first:
+      213: -7663835638608512990
+    second: impact_smooth_58
+  - first:
+      213: -5589260531770608317
+    second: impact_smooth_59
+  - first:
+      213: 3167789905799944981
+    second: impact_smooth_60
+  - first:
+      213: -4467895179921564593
+    second: impact_smooth_61
+  - first:
+      213: -779122351884863590
+    second: impact_smooth_62
+  - first:
+      213: -4247430616257861892
+    second: impact_smooth_63
+  - first:
+      213: 6535928914552845489
+    second: impact_smooth_64
+  - first:
+      213: 8840632893775612360
+    second: impact_smooth_65
+  - first:
+      213: 5472721426008287831
+    second: impact_smooth_66
+  - first:
+      213: 1633613771540788174
+    second: impact_smooth_67
+  - first:
+      213: 865050283765003983
+    second: impact_smooth_68
+  - first:
+      213: -262506765108285315
+    second: impact_smooth_69
+  - first:
+      213: -4660529678786299822
+    second: impact_smooth_70
+  - first:
+      213: -6594709615998436489
+    second: impact_smooth_71
+  - first:
+      213: -4657460159143234948
+    second: impact_smooth_72
+  - first:
+      213: 8026930981480218720
+    second: impact_smooth_73
+  - first:
+      213: -787975876800697061
+    second: impact_smooth_74
+  - first:
+      213: -3899285301506421486
+    second: impact_smooth_75
+  - first:
+      213: 6320957939434517278
+    second: impact_smooth_76
+  - first:
+      213: 2675199458581887246
+    second: impact_smooth_77
+  - first:
+      213: -5293287342743450626
+    second: impact_smooth_78
+  - first:
+      213: -9160278682537039848
+    second: impact_smooth_79
+  - first:
+      213: 6724871400457056588
+    second: impact_smooth_80
+  - first:
+      213: -3536403185137653912
+    second: impact_smooth_81
+  - first:
+      213: 8957918715300399669
+    second: impact_smooth_82
+  - first:
+      213: -6297995494525562308
+    second: impact_smooth_83
+  - first:
+      213: 327009527244291771
+    second: impact_smooth_84
+  - first:
+      213: 4578985482668500131
+    second: impact_smooth_85
+  - first:
+      213: 7095919840411053585
+    second: impact_smooth_86
+  - first:
+      213: -6153094525712404238
+    second: impact_smooth_87
+  - first:
+      213: -5353813226129046110
+    second: impact_smooth_88
+  - first:
+      213: -2931031296228829728
+    second: impact_smooth_89
+  - first:
+      213: 8178269017755889537
+    second: impact_smooth_90
+  - first:
+      213: -3392884213267588237
+    second: impact_smooth_91
+  - first:
+      213: 360091764436911034
+    second: impact_smooth_92
+  - first:
+      213: -6843974012636003053
+    second: impact_smooth_93
+  - first:
+      213: 2486616627063054045
+    second: impact_smooth_94
+  - first:
+      213: 4223402562371475500
+    second: impact_smooth_95
+  - first:
+      213: -7576264995626204475
+    second: impact_smooth_96
+  - first:
+      213: -1267806529008332693
+    second: impact_smooth_97
+  - first:
+      213: -6535330758124760759
+    second: impact_smooth_98
+  - first:
+      213: 8995136860358733563
+    second: impact_smooth_99
+  - first:
+      213: 306360470217704579
+    second: impact_smooth_100
+  - first:
+      213: 2993174038615400360
+    second: impact_smooth_101
+  - first:
+      213: -4195200702730206138
+    second: impact_smooth_102
+  - first:
+      213: 5834571609172651020
+    second: impact_smooth_103
+  - first:
+      213: 455422658890983328
+    second: impact_smooth_104
+  - first:
+      213: 7173322492999951024
+    second: impact_smooth_105
+  - first:
+      213: 644592962860563760
+    second: impact_smooth_106
+  - first:
+      213: -2084374004719685904
+    second: impact_smooth_107
+  - first:
+      213: 4079698583338159403
+    second: impact_smooth_108
+  - first:
+      213: 2154886738340248338
+    second: impact_smooth_109
+  - first:
+      213: 5377681069553260205
+    second: impact_smooth_110
+  - first:
+      213: 875839957693734826
+    second: impact_smooth_111
+  - first:
+      213: 9108631740276372148
+    second: impact_smooth_112
+  - first:
+      213: -8409331914912727240
+    second: impact_smooth_113
+  - first:
+      213: -7431163927062551459
+    second: impact_smooth_114
+  - first:
+      213: -7597535016833816884
+    second: impact_smooth_115
+  - first:
+      213: 5774154265291841879
+    second: impact_smooth_116
+  - first:
+      213: 7119350879762699810
+    second: impact_smooth_117
+  - first:
+      213: -755220671740377968
+    second: impact_smooth_118
+  - first:
+      213: -7681582690084137121
+    second: impact_smooth_119
+  - first:
+      213: 8481888069974709358
+    second: impact_smooth_120
+  - first:
+      213: -8519445275171524866
+    second: impact_smooth_121
+  - first:
+      213: -7393649407781287682
+    second: impact_smooth_122
+  - first:
+      213: 8419177630481042558
+    second: impact_smooth_123
+  - first:
+      213: -8608742650124499769
+    second: impact_smooth_124
+  - first:
+      213: 556669020015208115
+    second: impact_smooth_125
+  - first:
+      213: 2125959920481579092
+    second: impact_smooth_126
+  - first:
+      213: -7924957208467562416
+    second: impact_smooth_127
+  - first:
+      213: -238845625267479050
+    second: impact_smooth_128
+  - first:
+      213: -3420627549851430446
+    second: impact_smooth_129
+  - first:
+      213: 2164060596369147404
+    second: impact_smooth_130
+  - first:
+      213: -6218049807917579870
+    second: impact_smooth_131
+  - first:
+      213: 7868164463907079650
+    second: impact_smooth_132
+  - first:
+      213: 2313363054107266081
+    second: impact_smooth_133
+  - first:
+      213: 2720577673626643323
+    second: impact_smooth_134
+  - first:
+      213: -1645300159329463029
+    second: impact_smooth_135
+  - first:
+      213: -6218224661133534034
+    second: impact_smooth_136
+  - first:
+      213: 341220485217273522
+    second: impact_smooth_137
+  - first:
+      213: -4593199392981504186
+    second: impact_smooth_138
+  - first:
+      213: -1142123311799516968
+    second: impact_smooth_139
+  - first:
+      213: -267219005185161346
+    second: impact_smooth_140
+  - first:
+      213: -6470755990600717370
+    second: impact_smooth_141
+  - first:
+      213: 6408472898629118465
+    second: impact_smooth_142
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: impact_smooth_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1176ab4f851fc4cf0800000000000000
+      internalID: -266572913556429039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impact_smooth_1
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bcc07eda87f99820800000000000000
+      internalID: 2925641608763329721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impact_smooth_2
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a79d6f3944c57710800000000000000
+      internalID: 1690473054023292835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impact_smooth_3
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133cc60af98ef16b0800000000000000
+      internalID: -5323280462239710415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impact_smooth_4
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 218b9699c27b31020800000000000000
+      internalID: 2311392435951482898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impact_smooth_5
+      rect:
+        serializedVersion: 2
+        x: 1555
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2474adc51cb82140800000000000000
+      internalID: 4695209413364184110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impact_smooth_6
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5cf99ab3d1c0dcb0800000000000000
+      internalID: -4841156484310369190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impact_smooth_7
+      rect:
+        serializedVersion: 2
+        x: 2177
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3fde51c5f1d35a10800000000000000
+      internalID: 1897090721494523706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impact_smooth_8
+      rect:
+        serializedVersion: 2
+        x: 2488
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e94350c9e3ebeee0800000000000000
+      internalID: -1230639480062129687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impact_smooth_9
+      rect:
+        serializedVersion: 2
+        x: 2799
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 080bb1a99d7535bb0800000000000000
+      internalID: -4948514973445017472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impact_smooth_10
+      rect:
+        serializedVersion: 2
+        x: 3110
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f080d4b49a92fa80800000000000000
+      internalID: -8434509188632117003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impact_smooth_11
+      rect:
+        serializedVersion: 2
+        x: 3421
+        y: 0
+        width: 311
+        height: 304
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66c43b36ea8862cf0800000000000000
+      internalID: -277384044458324890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 058a1a053baa1ca4fa8149fcf843e65d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":311.0,"y":304.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":1,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      impact_smooth_0: -266572913556429039
+      impact_smooth_1: 2925641608763329721
+      impact_smooth_10: -8434509188632117003
+      impact_smooth_11: -277384044458324890
+      impact_smooth_2: 1690473054023292835
+      impact_smooth_3: -5323280462239710415
+      impact_smooth_4: 2311392435951482898
+      impact_smooth_5: 4695209413364184110
+      impact_smooth_6: -4841156484310369190
+      impact_smooth_7: 1897090721494523706
+      impact_smooth_8: -1230639480062129687
+      impact_smooth_9: -4948514973445017472
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -25,6 +25,23 @@ public class PlayerMovement : MonoBehaviour
             foreach (Collider2D candidate in GetComponents<Collider2D>())
                 if (!candidate.isTrigger) { bodyCollider = candidate; break; }
         if (bodyCollider == null)
+        {
+            // Keep the full-height trigger for combat. Only the feet should
+            // collide with buildings, so the head can pass behind their art.
+            CapsuleCollider2D trigger = GetComponent<CapsuleCollider2D>();
+            if (trigger != null)
+            {
+                CapsuleCollider2D solid = gameObject.AddComponent<CapsuleCollider2D>();
+                float footHeight = Mathf.Min(trigger.size.y * 0.28f, 0.35f);
+                solid.size = new Vector2(trigger.size.x * 0.65f, footHeight);
+                solid.offset = trigger.offset +
+                    new Vector2(0f, (footHeight - trigger.size.y) * 0.5f);
+                solid.direction = trigger.direction;
+                solid.isTrigger = false;
+                bodyCollider = solid;
+            }
+        }
+        if (bodyCollider == null)
             Debug.LogError("Player cần collider thân với Is Trigger tắt để bị tường chặn.", this);
         if (animator == null) animator = GetComponent<Animator>();
         if (animator == null) animator = GetComponentInChildren<Animator>();

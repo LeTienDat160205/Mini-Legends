@@ -1,0 +1,1367 @@
+fileFormatVersion: 2
+guid: f677c67a4d8746f4a9670b45b66f9c9e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4848565491979229856
+    second: flight_0
+  - first:
+      213: 616885818963970493
+    second: flight_1
+  - first:
+      213: -6003031233881777331
+    second: flight_2
+  - first:
+      213: -2259281623167342899
+    second: flight_3
+  - first:
+      213: 9028109934856024057
+    second: flight_4
+  - first:
+      213: -7173528979698589438
+    second: flight_5
+  - first:
+      213: -7268142037532489177
+    second: flight_6
+  - first:
+      213: 5198056930830911984
+    second: flight_7
+  - first:
+      213: -4157149908977260902
+    second: flight_8
+  - first:
+      213: -9137423765831154410
+    second: flight_9
+  - first:
+      213: -8049261628557909862
+    second: flight_10
+  - first:
+      213: -6458743305370972711
+    second: flight_11
+  - first:
+      213: 6170698688269778941
+    second: flight_12
+  - first:
+      213: 7387052525985532782
+    second: flight_13
+  - first:
+      213: -5842190051566139817
+    second: flight_14
+  - first:
+      213: -4142363985560682984
+    second: flight_15
+  - first:
+      213: 6469266242394688519
+    second: flight_16
+  - first:
+      213: -4099554029293897356
+    second: flight_17
+  - first:
+      213: -7345719461774471435
+    second: flight_18
+  - first:
+      213: 8930902112854790128
+    second: flight_19
+  - first:
+      213: 8929048182141998798
+    second: flight_20
+  - first:
+      213: -8161936984911049825
+    second: flight_21
+  - first:
+      213: 4927805941580162146
+    second: flight_22
+  - first:
+      213: 3890754983570364565
+    second: flight_23
+  - first:
+      213: 4009233026069644716
+    second: flight_24
+  - first:
+      213: -8407271664295808811
+    second: flight_25
+  - first:
+      213: 5002326318114141605
+    second: flight_26
+  - first:
+      213: -3277573478133989031
+    second: flight_27
+  - first:
+      213: 7415205611879724569
+    second: flight_28
+  - first:
+      213: 6997162670116702847
+    second: flight_29
+  - first:
+      213: -4940882652253401675
+    second: flight_30
+  - first:
+      213: -3986008395667743146
+    second: flight_31
+  - first:
+      213: -6143173204710330064
+    second: flight_32
+  - first:
+      213: 5221781996866264844
+    second: flight_33
+  - first:
+      213: -7936873002799980800
+    second: flight_34
+  - first:
+      213: 8428500507485384659
+    second: flight_35
+  - first:
+      213: 7041709758139942854
+    second: flight_36
+  - first:
+      213: -3302201027238729438
+    second: flight_37
+  - first:
+      213: -966173480436363539
+    second: flight_38
+  - first:
+      213: 2289165878701191466
+    second: flight_39
+  - first:
+      213: -8920288215360274678
+    second: flight_40
+  - first:
+      213: 9077536583450437270
+    second: flight_41
+  - first:
+      213: 7852213762152458214
+    second: flight_42
+  - first:
+      213: 6082304142309835727
+    second: flight_43
+  - first:
+      213: 643892996399490312
+    second: flight_44
+  - first:
+      213: -6980889963400272941
+    second: flight_45
+  - first:
+      213: -8835318244918625797
+    second: flight_46
+  - first:
+      213: 4631275773441764831
+    second: flight_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: flight_0
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 1060
+        width: 51
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa93ab40a0994340800000000000000
+      internalID: 4848565491979229856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_1
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 1062
+        width: 55
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db9c25a426e9f8800800000000000000
+      internalID: 616885818963970493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_2
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 1064
+        width: 52
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4bd6e0f5e2f0bca0800000000000000
+      internalID: -6003031233881777331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_3
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 1065
+        width: 47
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6ea8b755b65a0e0800000000000000
+      internalID: -2259281623167342899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_4
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 1069
+        width: 47
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ffa44c172a4a4d70800000000000000
+      internalID: 9028109934856024057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_5
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 1070
+        width: 43
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20168136661827c90800000000000000
+      internalID: -7173528979698589438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_6
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 923
+        width: 134
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72acacb335f522b90800000000000000
+      internalID: -7268142037532489177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_7
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 926
+        width: 117
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f90f64fc35332840800000000000000
+      internalID: 5198056930830911984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_8
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 928
+        width: 117
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a96ec5dee26de46c0800000000000000
+      internalID: -4157149908977260902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_9
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 928
+        width: 119
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6150c634f79513180800000000000000
+      internalID: -9137423765831154410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_10
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 931
+        width: 111
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a90af9512374b4090800000000000000
+      internalID: -8049261628557909862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_11
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 931
+        width: 106
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd4ee30f2fed56a0800000000000000
+      internalID: -6458743305370972711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_12
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 797
+        width: 174
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfff94263c9b2a550800000000000000
+      internalID: 6170698688269778941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_13
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 799
+        width: 169
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6b05845225148660800000000000000
+      internalID: 7387052525985532782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_14
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 802
+        width: 157
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7564412f91f5ceea0800000000000000
+      internalID: -5842190051566139817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_15
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 803
+        width: 150
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81eb84ef6ed5386c0800000000000000
+      internalID: -4142363985560682984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_16
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 806
+        width: 149
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70c8c5f2f5377c950800000000000000
+      internalID: 6469266242394688519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_17
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 806
+        width: 132
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4797a6aa4557b17c0800000000000000
+      internalID: -4099554029293897356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_18
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 625
+        width: 138
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fe424d9113ce0a90800000000000000
+      internalID: -7345719461774471435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_19
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 624
+        width: 129
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ffce785720f0fb70800000000000000
+      internalID: 8930902112854790128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_20
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 630
+        width: 121
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6dbe6730a5aeb70800000000000000
+      internalID: 8929048182141998798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_21
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 627
+        width: 125
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b01475e89fabe80800000000000000
+      internalID: -8161936984911049825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_22
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 634
+        width: 105
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264e1fd2565136440800000000000000
+      internalID: 4927805941580162146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_23
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 635
+        width: 102
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 598dacf1b0dbef530800000000000000
+      internalID: 3890754983570364565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_24
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 454
+        width: 63
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca545a40238a3a730800000000000000
+      internalID: 4009233026069644716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_25
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 453
+        width: 59
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d0f07707fe535b80800000000000000
+      internalID: -8407271664295808811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_26
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 457
+        width: 54
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a5f7c96845db6540800000000000000
+      internalID: 5002326318114141605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_27
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 460
+        width: 50
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95105967948b382d0800000000000000
+      internalID: -3277573478133989031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_28
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 461
+        width: 45
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 916f290773a18e660800000000000000
+      internalID: 7415205611879724569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_29
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 462
+        width: 41
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a0eeb306aea1160800000000000000
+      internalID: 6997162670116702847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_30
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 323
+        width: 129
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bdcb8bd7657e6bb0800000000000000
+      internalID: -4940882652253401675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_31
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 327
+        width: 121
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65edf70ab7adea8c0800000000000000
+      internalID: -3986008395667743146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_32
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 328
+        width: 122
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 031fa8ba4801fbaa0800000000000000
+      internalID: -6143173204710330064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_33
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 330
+        width: 122
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f5eb95f0f777840800000000000000
+      internalID: 5221781996866264844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_34
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 332
+        width: 113
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f18b82e009ad190800000000000000
+      internalID: -7936873002799980800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_35
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 334
+        width: 104
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dfadd13e8c08f470800000000000000
+      internalID: 8428500507485384659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_36
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 197
+        width: 167
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7455967bd29b160800000000000000
+      internalID: 7041709758139942854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_37
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 199
+        width: 165
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 229618a59a93c22d0800000000000000
+      internalID: -3302201027238729438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_38
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 201
+        width: 159
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee003ba6567792f0800000000000000
+      internalID: -966173480436363539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_39
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 203
+        width: 157
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a21fde7fc30c4cf10800000000000000
+      internalID: 2289165878701191466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_40
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 205
+        width: 146
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ff85d3125c43480800000000000000
+      internalID: -8920288215360274678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_41
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 205
+        width: 131
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6962d248d63e9fd70800000000000000
+      internalID: 9077536583450437270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_42
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 21
+        width: 118
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e7e78950daa8fc60800000000000000
+      internalID: 7852213762152458214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_43
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 23
+        width: 108
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3c34a546fa86450800000000000000
+      internalID: 6082304142309835727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_44
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 24
+        width: 113
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805e0cbc4419fe800800000000000000
+      internalID: 643892996399490312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_45
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 25
+        width: 113
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d3ef6b8095ee1f90800000000000000
+      internalID: -6980889963400272941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_46
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 28
+        width: 102
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9f8162ed4a26580800000000000000
+      internalID: -8835318244918625797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flight_47
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 29
+        width: 98
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdd6ed447c8954040800000000000000
+      internalID: 4631275773441764831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      flight_0: 4848565491979229856
+      flight_1: 616885818963970493
+      flight_10: -8049261628557909862
+      flight_11: -6458743305370972711
+      flight_12: 6170698688269778941
+      flight_13: 7387052525985532782
+      flight_14: -5842190051566139817
+      flight_15: -4142363985560682984
+      flight_16: 6469266242394688519
+      flight_17: -4099554029293897356
+      flight_18: -7345719461774471435
+      flight_19: 8930902112854790128
+      flight_2: -6003031233881777331
+      flight_20: 8929048182141998798
+      flight_21: -8161936984911049825
+      flight_22: 4927805941580162146
+      flight_23: 3890754983570364565
+      flight_24: 4009233026069644716
+      flight_25: -8407271664295808811
+      flight_26: 5002326318114141605
+      flight_27: -3277573478133989031
+      flight_28: 7415205611879724569
+      flight_29: 6997162670116702847
+      flight_3: -2259281623167342899
+      flight_30: -4940882652253401675
+      flight_31: -3986008395667743146
+      flight_32: -6143173204710330064
+      flight_33: 5221781996866264844
+      flight_34: -7936873002799980800
+      flight_35: 8428500507485384659
+      flight_36: 7041709758139942854
+      flight_37: -3302201027238729438
+      flight_38: -966173480436363539
+      flight_39: 2289165878701191466
+      flight_4: 9028109934856024057
+      flight_40: -8920288215360274678
+      flight_41: 9077536583450437270
+      flight_42: 7852213762152458214
+      flight_43: 6082304142309835727
+      flight_44: 643892996399490312
+      flight_45: -6980889963400272941
+      flight_46: -8835318244918625797
+      flight_47: 4631275773441764831
+      flight_5: -7173528979698589438
+      flight_6: -7268142037532489177
+      flight_7: 5198056930830911984
+      flight_8: -4157149908977260902
+      flight_9: -9137423765831154410
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

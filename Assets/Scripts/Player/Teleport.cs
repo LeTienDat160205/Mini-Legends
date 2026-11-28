@@ -20,11 +20,6 @@ public class Teleport : MonoBehaviour
             foreach (Slider slider in GetComponentsInChildren<Slider>(true))
                 if (slider.name == "TeleportProcessBar") { teleportProcessBar = slider; break; }
         }
-        if (teleportProcessBar == null)
-        {
-            foreach (Slider slider in FindObjectsByType<Slider>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-                if (slider.name == "TeleportProcessBar") { teleportProcessBar = slider; break; }
-        }
         ResetBar();
     }
 
@@ -42,12 +37,13 @@ public class Teleport : MonoBehaviour
 
     private void Update()
     {
-        if (castRoutine != null && (Input.GetAxisRaw("Horizontal") != 0f ||
-            Input.GetAxisRaw("Vertical") != 0f ||
+        bool isPlayer = SpawnArea.SpawnedPlayer == gameObject;
+        if (castRoutine != null && ((isPlayer &&
+            (Input.GetAxisRaw("Horizontal") != 0f || Input.GetAxisRaw("Vertical") != 0f)) ||
             (transform.position - castStartPosition).sqrMagnitude > 0.0001f))
             CancelTeleport();
 
-        if (HotkeysSettings.Pressed(HotkeysSettings.Recall))
+        if (isPlayer && HotkeysSettings.Pressed(HotkeysSettings.Recall))
             TeleportToSpawn();
 
     }
@@ -86,7 +82,13 @@ public class Teleport : MonoBehaviour
         if (castRoutine != null || teamMember == null || teamMember.team == Team.Neutral || teamMember.CurrentHeart <= 0f) return;
 
         SpawnArea spawn = SpawnArea.FindFor(teamMember.team);
-        if (spawn != null) { castStartPosition = transform.position; castRoutine = StartCoroutine(CastTeleport(spawn)); return; }
+        if (spawn != null)
+        {
+            if (teleportProcessBar == null) CreateProcessBar();
+            castStartPosition = transform.position;
+            castRoutine = StartCoroutine(CastTeleport(spawn));
+            return;
+        }
 
         Debug.LogWarning($"Không tìm thấy SpawnArea cho team {teamMember.team}.", this);
     }
@@ -127,5 +129,41 @@ public class Teleport : MonoBehaviour
         if (teleportProcessBar == null) return;
         teleportProcessBar.value = 0f;
         teleportProcessBar.gameObject.SetActive(false);
+    }
+
+    private void CreateProcessBar()
+    {
+        GameObject canvasObject = new GameObject("TeleportCanvas", typeof(RectTransform), typeof(Canvas));
+        canvasObject.transform.SetParent(transform, false);
+        Canvas canvas = canvasObject.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.WorldSpace;
+        canvas.sortingOrder = 200;
+        RectTransform canvasRect = canvasObject.GetComponent<RectTransform>();
+        canvasRect.sizeDelta = new Vector2(120f, 14f);
+        canvasRect.localScale = Vector3.one * 0.01f;
+
+        GameObject barObject = new GameObject("TeleportProcessBar", typeof(RectTransform), typeof(Image), typeof(Slider));
+        barObject.transform.SetParent(canvasObject.transform, false);
+        RectTransform barRect = barObject.GetComponent<RectTransform>();
+        barRect.anchorMin = Vector2.zero;
+        barRect.anchorMax = Vector2.one;
+        barRect.offsetMin = Vector2.zero;
+        barRect.offsetMax = Vector2.zero;
+        barObject.GetComponent<Image>().color = new Color(0.08f, 0.1f, 0.16f, 0.9f);
+
+        GameObject fillObject = new GameObject("Fill", typeof(RectTransform), typeof(Image));
+        fillObject.transform.SetParent(barObject.transform, false);
+        RectTransform fillRect = fillObject.GetComponent<RectTransform>();
+        fillRect.anchorMin = Vector2.zero;
+        fillRect.anchorMax = Vector2.one;
+        fillRect.offsetMin = new Vector2(2f, 2f);
+        fillRect.offsetMax = new Vector2(-2f, -2f);
+        fillObject.GetComponent<Image>().color = new Color(0.3f, 0.75f, 1f, 1f);
+
+        teleportProcessBar = barObject.GetComponent<Slider>();
+        teleportProcessBar.fillRect = fillRect;
+        teleportProcessBar.minValue = 0f;
+        teleportProcessBar.maxValue = 1f;
+        teleportProcessBar.value = 0f;
     }
 }

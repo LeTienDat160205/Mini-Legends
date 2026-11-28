@@ -580,6 +580,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68f38c7567a22314ab225afa4772fd94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoblinScout
+  skillEIcon: {fileID: 3846904993220449365, guid: 742b57f6fcc48304e915660def70aac4, type: 3}
+  skillQIcon: {fileID: -8998419576093027688, guid: d7f644b7df701324dab0356ec8f9c65e, type: 3}
   acceptPlayerInput: 1
   rangeIndicator: {fileID: 1784978376254069358}
   stat: {fileID: 6540315544949209489}
@@ -631,6 +633,8 @@ MonoBehaviour:
   respawnDelay: 5
   aiControlled: 0
   team: 1
+  isChampion: 0
+  killFeedAvatar: {fileID: 0}
 --- !u!70 &3465308377782583474
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

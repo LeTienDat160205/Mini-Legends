@@ -121,6 +121,19 @@ public class TeamMember : MonoBehaviour
 
         if (damage <= 0f || currentHeart <= 0f) return;
 
+        if (attacker != null && (isChampion || playerMovement != null || enemyMovement != null))
+        {
+            TeamMember attackingChampion = attacker.GetComponentInParent<TeamMember>();
+            if (attackingChampion != null && attackingChampion != this &&
+                attackingChampion.team != team &&
+                (attackingChampion.IsChampionUnit || attackingChampion.GetComponent<PlayerMovement>() != null ||
+                 attackingChampion.GetComponent<EnemyMovement>() != null))
+            {
+                foreach (CombatDrone turret in FindObjectsByType<CombatDrone>(FindObjectsSortMode.None))
+                    turret.OnAllyChampionDamaged(this, attackingChampion);
+            }
+        }
+
         Damaged?.Invoke(damage);
         currentHeart = Mathf.Max(0f, currentHeart - damage);
         RefreshHealthBar();

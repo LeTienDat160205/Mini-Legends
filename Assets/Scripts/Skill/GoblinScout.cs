@@ -4,6 +4,12 @@ using UnityEngine;
 
 public class GoblinScout : MonoBehaviour
 {
+    [Header("HUD Skill Icons")]
+    [SerializeField] private Sprite skillEIcon;
+    [SerializeField] private Sprite skillQIcon;
+    public Sprite SkillEIcon => skillEIcon;
+    public Sprite SkillQIcon => skillQIcon;
+
     [Header("AI / Input")]
     [SerializeField] private bool acceptPlayerInput = true;
     public void SetPlayerInput(bool value) => acceptPlayerInput = value;
@@ -938,7 +944,7 @@ public class GoblinScout : MonoBehaviour
 
     private void TriggerHUDCooldown(SkillSlot.SkillType type, float duration)
     {
-        if (!acceptPlayerInput) return;
+        if (!acceptPlayerInput || SpawnArea.SpawnedPlayer != gameObject) return;
         SkillSlot[] allSlots = FindObjectsByType<SkillSlot>(FindObjectsSortMode.None);
         foreach (var slot in allSlots)
         {
