@@ -39,7 +39,8 @@ public class Bullet : MonoBehaviour
     {
         if (t == null) return Vector2.zero;
 
-        Collider2D c = t.GetComponentInChildren<Collider2D>();
+        ARAMCombatStructure structure = t.GetComponent<ARAMCombatStructure>();
+        Collider2D c = structure != null ? structure.BodyCollider : t.GetComponentInChildren<Collider2D>();
         return c != null ? (Vector2)c.bounds.center : (Vector2)t.position;
     }
 
@@ -49,7 +50,9 @@ public class Bullet : MonoBehaviour
         this.damage = damage;
         this.direction = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
         this.target = target;
-        targetCollider = target != null ? target.GetComponentInChildren<Collider2D>() : null;
+        ARAMCombatStructure structure = target != null ? target.GetComponent<ARAMCombatStructure>() : null;
+        targetCollider = structure != null ? structure.BodyCollider :
+            (target != null ? target.GetComponentInChildren<Collider2D>() : null);
 
         transform.right = this.direction;
         elapsed = 0f;
@@ -85,6 +88,7 @@ public class Bullet : MonoBehaviour
         ARAMCombatStructure structure = other.GetComponentInParent<ARAMCombatStructure>();
         if (structure != null)
         {
+            if (other != structure.BodyCollider) return;
             if (structure.isDestroyed || structure.isInvulnerable ||
                 structure.team == (owner.team == Team.Blue ? ARAMCombatStructure.Team.Blue : ARAMCombatStructure.Team.Red)) return;
             if (target != null && structure.transform != target &&

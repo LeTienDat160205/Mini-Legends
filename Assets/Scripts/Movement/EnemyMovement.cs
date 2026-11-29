@@ -260,7 +260,7 @@ public class EnemyMovement : MonoBehaviour
     private void FightStructure(ARAMCombatStructure target)
     {
         // Collider closest point is more accurate than tower's transform center.
-        Collider2D collider = target.GetComponentInChildren<Collider2D>();
+        Collider2D collider = target.BodyCollider;
         Vector2 aim = collider != null ? collider.ClosestPoint(transform.position) : (Vector2)target.transform.position;
         Vector2 diff = aim - (Vector2)transform.position;
         // Công trình có collider rắn nên không thể áp sát như đánh người: nới thêm tầm để AI không đứng
@@ -340,7 +340,7 @@ public class EnemyMovement : MonoBehaviour
                 structure.isInvulnerable || structure.team == (ownTeam.team == Team.Blue ? ARAMCombatStructure.Team.Blue : ARAMCombatStructure.Team.Red) ||
                 structure.structureType == ARAMCombatStructure.StructureType.HealthRelic ||
                 IsIgnored(structure)) continue;
-            Collider2D c = structure.GetComponentInChildren<Collider2D>();
+            Collider2D c = structure.BodyCollider;
             Vector2 point = c != null ? c.ClosestPoint(transform.position) : (Vector2)structure.transform.position;
             float d = Vector2.Distance(transform.position, point);
             if (d < nearest) { nearest = d; currentStructure = structure; }

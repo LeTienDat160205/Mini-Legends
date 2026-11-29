@@ -55,6 +55,15 @@ public class TeamMember : MonoBehaviour
         RefreshHealthBar();
     }
 
+    public void Heal(float amount)
+    {
+        if (amount <= 0f || currentHeart <= 0f || forwardsToStructure || stat == null) return;
+        float healedHeart = Mathf.Min(stat.Heart, currentHeart + amount);
+        if (healedHeart <= currentHeart) return;
+        currentHeart = healedHeart;
+        RefreshHealthBar();
+    }
+
     private void Awake()
     {
         stat = GetComponent<Stat>();

@@ -353,7 +353,9 @@ public class GoblinScout : MonoBehaviour
     {
         if (stat == null || teamMember == null || teamMember.CurrentHeart <= 0f ||
             cooldownTimer > 0f || IsUsingSkill || target == null) return false;
-        Collider2D collider = target.GetComponentInChildren<Collider2D>();
+        Collider2D collider = target.GetComponent<ARAMCombatStructure>() != null
+            ? target.GetComponent<ARAMCombatStructure>().BodyCollider
+            : target.GetComponentInChildren<Collider2D>();
         Vector2 aim = collider != null ? collider.ClosestPoint(transform.position) : (Vector2)target.position;
         return Vector2.Distance(transform.position, aim) <= stat.AttackRange;
     }
@@ -798,6 +800,8 @@ public class GoblinScout : MonoBehaviour
     private void TryDamageTarget(GameObject targetObject, float damage)
     {
         if (targetObject == null || teamMember == null) return;
+        ARAMCombatStructure structure = targetObject.GetComponentInParent<ARAMCombatStructure>();
+        if (structure != null && targetObject.GetComponent<Collider2D>() != structure.BodyCollider) return;
 
         Minion minion = targetObject.GetComponentInParent<Minion>();
         if (minion != null)

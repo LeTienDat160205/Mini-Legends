@@ -102,7 +102,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8401997624202351154}
   - component: {fileID: 5528377897891946742}
-  m_Layer: 6
+  m_Layer: 12
   m_Name: VisibleShotArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -410,7 +410,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4781041805997452028}
   - component: {fileID: 6325167445429596544}
-  m_Layer: 6
+  m_Layer: 12
   m_Name: ShotArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}

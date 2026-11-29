@@ -60,6 +60,18 @@ public class ARAMCombatStructure : MonoBehaviour
     public float CurrentHealth => structureType == StructureType.Turret && turretTeamMember != null
         ? turretTeamMember.CurrentHeart : currentHealth;
 
+    public Collider2D BodyCollider
+    {
+        get
+        {
+            foreach (Collider2D collider in GetComponents<Collider2D>())
+                if (collider.enabled && !collider.isTrigger) return collider;
+            foreach (Collider2D collider in GetComponentsInChildren<Collider2D>())
+                if (collider.enabled && !collider.isTrigger) return collider;
+            return null;
+        }
+    }
+
     private void Awake()
     {
         currentHealth = Mathf.Max(1f, maxHealth);

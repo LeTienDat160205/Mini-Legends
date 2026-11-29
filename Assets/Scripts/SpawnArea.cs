@@ -9,6 +9,34 @@ public class SpawnArea : MonoBehaviour
     private static void ResetSpawnedPlayer() { SpawnedPlayer = null; }
     [SerializeField] private GameObject fallbackPlayerPrefab;
     [SerializeField] private CinemachineCamera cmCamera;
+    [SerializeField, Min(0f)] private float healPercentPerSecond = 0.1f;
+    private SpriteRenderer healingVisual;
+
+    private void Awake()
+    {
+        healingVisual = GetComponent<SpriteRenderer>();
+    }
+
+    private void FixedUpdate()
+    {
+        if (healingVisual == null || healingVisual.sprite == null || healPercentPerSecond <= 0f) return;
+        TeamMember spawnTeam = GetComponent<TeamMember>();
+        if (spawnTeam == null) return;
+
+        foreach (TeamMember champion in FindObjectsByType<TeamMember>(FindObjectsSortMode.None))
+        {
+            if ((champion.GetComponent<PlayerMovement>() == null && champion.GetComponent<EnemyMovement>() == null) ||
+                champion.team != spawnTeam.team || champion.CurrentHeart <= 0f) continue;
+            Vector3 feet = champion.transform.position;
+            Collider2D body = champion.GetComponent<Collider2D>();
+            if (body != null && body.enabled) feet.y = body.bounds.min.y;
+            Bounds area = healingVisual.bounds;
+            if (feet.x < area.min.x || feet.x > area.max.x ||
+                feet.y < area.min.y || feet.y > area.max.y) continue;
+            Stat stat = champion.GetComponent<Stat>();
+            if (stat != null) champion.Heal(stat.Heart * healPercentPerSecond * Time.fixedDeltaTime);
+        }
+    }
 
     private void Start()
     {

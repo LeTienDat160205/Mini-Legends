@@ -232,7 +232,7 @@ public class BladeAssasin : MonoBehaviour
         if (target == null || target.isDestroyed || target.isInvulnerable || teamMember == null ||
             target.team == (teamMember.team == Team.Blue ? ARAMCombatStructure.Team.Blue : ARAMCombatStructure.Team.Red) || teamMember.CurrentHeart <= 0f || stat == null ||
             aimingE || dashBusy || aimingQ || qBusy || Time.time < nextAttackTime) return false;
-        Collider2D collider = target.GetComponentInChildren<Collider2D>();
+        Collider2D collider = target.BodyCollider;
         Vector2 aim = collider != null ? collider.ClosestPoint(transform.position) : (Vector2)target.transform.position;
         if (Vector2.Distance(transform.position, aim) > stat.AttackRange) return false;
         float speed = stat.AttackSpeed > 0f ? stat.AttackSpeed : 1f;
@@ -267,6 +267,8 @@ public class BladeAssasin : MonoBehaviour
         foreach (Collider2D hit in hits)
         {
             if (hit == null) continue;
+            ARAMCombatStructure hitStructure = hit.GetComponentInParent<ARAMCombatStructure>();
+            if (hitStructure != null && hit != hitStructure.BodyCollider) continue;
             Vector2 closest = hit.ClosestPoint(center) - center;
             if (closest.x * closest.x / (radii.x * radii.x) +
                 closest.y * closest.y / (radii.y * radii.y) > 1f) continue;
@@ -477,6 +479,8 @@ public class BladeAssasin : MonoBehaviour
             int count = areaCollider.Overlap(filter, hits);
             for (int i = 0; i < count; i++)
             {
+                ARAMCombatStructure hitStructure = hits[i] != null ? hits[i].GetComponentInParent<ARAMCombatStructure>() : null;
+                if (hitStructure != null && hits[i] != hitStructure.BodyCollider) continue;
                 Minion minion = hits[i] != null ? hits[i].GetComponentInParent<Minion>() : null;
                 if (minion != null)
                 {
@@ -695,6 +699,8 @@ public class BladeAssasin : MonoBehaviour
             int count = hitBoxCollider.Overlap(filter, hits);
             for (int i = 0; i < count; i++)
             {
+                ARAMCombatStructure hitStructure = hits[i] != null ? hits[i].GetComponentInParent<ARAMCombatStructure>() : null;
+                if (hitStructure != null && hits[i] != hitStructure.BodyCollider) continue;
                 Minion minion = hits[i] != null ? hits[i].GetComponentInParent<Minion>() : null;
                 if (minion != null)
                 {

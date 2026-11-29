@@ -47,6 +47,13 @@ public class CombatDrone : MonoBehaviour
             shotArea = transform.Find("ShotArea")
                 ?.GetComponent<CircleCollider2D>();
 
+        int shotAreaLayer = LayerMask.NameToLayer("ShotArea");
+        if (shotAreaLayer >= 0)
+        {
+            if (visibleShotArea != null) visibleShotArea.gameObject.layer = shotAreaLayer;
+            if (shotArea != null) shotArea.gameObject.layer = shotAreaLayer;
+        }
+
         if (shotAreaVisual == null)
             shotAreaVisual = transform
                 .Find("ShotArea/ShotAreaVisual")
