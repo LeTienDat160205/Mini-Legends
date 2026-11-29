@@ -12,6 +12,21 @@ public class FrozenMenuUI : MonoBehaviour
 {
     [Header("Scene")]
     public string championSelectScene = "SelectionSceneAuto";
+    [Header("Tutorial navigation")]
+    [Tooltip("Exact scene name registered in Build Profiles > Scene List")]
+    public string tutorialScene = "TutorialScene";
+#if UNITY_EDITOR
+    [Header("Drag TutorialScene here (Editor only)")]
+    [SerializeField] private UnityEditor.SceneAsset tutorialSceneAsset;
+
+    private void OnValidate()
+    {
+        if (tutorialSceneAsset == null) return;
+        string path = UnityEditor.AssetDatabase.GetAssetPath(tutorialSceneAsset);
+        if (!string.IsNullOrEmpty(path))
+            tutorialScene = System.IO.Path.GetFileNameWithoutExtension(path);
+    }
+#endif
     public FrozenMenuData database;
     [Header("Video background (optional)")]
     public VideoClip backgroundVideo;
@@ -42,11 +57,105 @@ public class FrozenMenuUI : MonoBehaviour
     private static readonly Color Navy = RGB("#071628");
     private static Color RGB(string h) { ColorUtility.TryParseHtmlString(h, out Color c); return c; }
 
+
+    [Serializable]
+    public class PlayTabLayoutSettings
+    {
+        [Header("Icon")]
+        public Sprite normalIcon;
+        public Sprite hoverIcon;
+        public bool showIconContainer = false;
+        public bool showIconContainerOutline = false;
+        public Color iconContainerColor = new Color(0.018f, 0.068f, 0.117f, 0.0f);
+        public Vector2 iconContainerPosition = new Vector2(628f, 78f);
+        public Vector2 iconContainerSize = new Vector2(240f, 175f);
+        public Vector2 iconPosition = new Vector2(30f, 10f);
+        public Vector2 iconSize = new Vector2(180f, 150f);
+        public bool showModeCaption = false;
+        public string modeCount = "3v3";
+        public string modeName = "ARAM";
+        public int modeCaptionFontSize = 27;
+
+        [Header("Two mode cards — Page0 only")]
+        public Sprite aramNormalIcon;
+        public Sprite aramHoverIcon;
+        public Sprite tutorialNormalIcon;
+        public Sprite tutorialHoverIcon;
+        public Vector2 cardIconSize = new Vector2(265f, 245f);
+        public Vector2 leftCardOffset = Vector2.zero;
+        public Vector2 rightCardOffset = Vector2.zero;
+        [TextArea(2, 5)] public string aramHoverDescription =
+            "3v3 ARAM • Một đường giao tranh\n1 người chơi và 5 AI. Phá hủy Nexus địch để giành chiến thắng.";
+        [TextArea(2, 5)] public string tutorialHoverDescription =
+            "Khám phá cách di chuyển, đánh thường và sử dụng kỹ năng Q/E\ntrước khi bước vào chiến trường ARAM.";
+        [Range(1f, 15f)] public float hoverFadeSpeed = 7f;
+
+        [Header("Decorations")]
+        public bool showTopRule = true;
+        public bool showTitleRule = true;
+
+        [Header("Title and text")]
+        public string title = "3V3 ARAM";
+        public Vector2 titlePosition = new Vector2(350f, 332f);
+        public Vector2 titleSize = new Vector2(795f, 105f);
+        public string description = "Một đường giao tranh • 3 tướng mỗi đội\n1 người chơi cùng 5 AI trên cây cầu băng giá";
+        public Vector2 descriptionPosition = new Vector2(305f, 475f);
+        public Vector2 descriptionSize = new Vector2(885f, 94f);
+        public string hint = "Chọn tướng, phối hợp đồng đội và phá hủy nhà chính đối phương.";
+        public Vector2 hintPosition = new Vector2(295f, 575f);
+        public Vector2 hintSize = new Vector2(905f, 54f);
+
+        [Header("Buttons")]
+        public Vector2 startButtonPosition = new Vector2(324f, 690f);
+        public Vector2 tutorialButtonPosition = new Vector2(786f, 690f);
+        public Vector2 buttonSize = new Vector2(384f, 112f);
+    }
+
+    [Header("Play tab layout (editable in Inspector)")]
+    public PlayTabLayoutSettings playLayout = new PlayTabLayoutSettings();
+
+    [Header("Page 1/2/3 emblem images (Inspector)")]
+    [SerializeField] private Sprite championPageIcon;
+    [SerializeField] private Sprite itemPageIcon;
+    [SerializeField] private Sprite historyPageIcon;
+    [SerializeField] private Vector2 pageIconPosition = new Vector2(1360f, 0f);
+    [SerializeField] private Vector2 pageIconSize = new Vector2(86f, 86f);
+
+    public enum RarityRank { Poor, Common, Uncommon, Rare, Epic, Legendary, Mythic }
+
+    [Header("Equipment tier rarity (Inspector)")]
+    [Tooltip("Index 0 = phẩm 0, index 1 = phẩm 1, ...")]
+    [SerializeField] private RarityRank[] rarityByTier = {
+        RarityRank.Common, RarityRank.Uncommon, RarityRank.Rare,
+        RarityRank.Epic, RarityRank.Legendary, RarityRank.Mythic, RarityRank.Mythic
+    };
+
+    private static readonly string[] RarityFolders =
+        { "poor", "common", "uncommon", "rare", "epic", "legendary", "mythic" };
+
+    [Header("Page UI editing")]
+    [Tooltip("Chỉ bật nếu bạn muốn tự gán biểu tượng trang trí cho Page 1, 2, 3. Mặc định tắt để không có icon lạc ở góc phải.")]
+    [SerializeField] private bool showPageCornerIcons = false;
+
+    [Header("Champion portrait border removal")]
+    [Tooltip("Viền bạc nằm trong Sprite chân dung gốc. Bật để crop bốn cạnh, không thay đổi file Sprite.")]
+    [SerializeField] private bool cropPortraitFrame = true;
+    [Range(0f, .24f)] [SerializeField] private float portraitCrop = .14f;
+
+    private bool pagesBound;
+    private bool page1Ready;
+    private bool page2Ready;
+    private bool page3Ready;
+    private FrozenMenuData.ChampionEntry currentHero;
+
     private void Awake()
     {
         if (root == null) BuildUI();
         Bind();
+        EnsurePageEmblems();
+        EnsurePlayExtras();
         SetupVideo();
+        BindEditablePages();
         ShowTab(0);
     }
 
@@ -147,6 +256,7 @@ public class FrozenMenuUI : MonoBehaviour
             panes[i] = page.AddComponent<CanvasGroup>();
         }
         BuildPlay(panes[0].transform);
+        EnsurePageEmblems();
         // Other three pages populate when selected, using data from ScriptableObjects.
     }
 
@@ -178,33 +288,386 @@ public class FrozenMenuUI : MonoBehaviour
             Button b = begin.GetComponent<Button>();
             if (b != null) { b.onClick.RemoveAllListeners(); b.onClick.AddListener(StartMatch); }
         }
+        Transform tutorialButton = root.Find("MainContent/Page0/TutorialButton");
+        if (tutorialButton != null)
+        {
+            Button b = tutorialButton.GetComponent<Button>();
+            if (b != null) { b.onClick.RemoveAllListeners(); b.onClick.AddListener(OpenTutorial); }
+        }
     }
 
+    // Scene-independent layout: also used to rebuild only the existing Play tab.
+    // All coordinates are relative to MainContent (1495 x 916 at 1920 x 1080).
+    // PAGE0 ONLY: Two mode cards. Page1, Page2 and Page3 stay untouched.
     private void BuildPlay(Transform parent)
     {
-        Panel(parent, 220, 185, 1070, 550, .78f);
-        Label("PlayHeading", parent, "3V3 ARAM", 96, White, 298, 216, 920, 123, TextAlignmentOptions.Center, FontStyles.Bold);
-        Label("PlayDesc", parent, "Một đường giao tranh  •  3 tướng mỗi đội  •  1 Player + 5 AI", 28, White, 250, 357, 1020, 70, TextAlignmentOptions.Center);
-        Label("PlayHint", parent, "Băng giá phủ kín cây cầu. Chọn tướng và tiến vào trận chiến!", 26, Gold, 278, 446, 955, 52, TextAlignmentOptions.Center);
-        Button begin = MakeButton("BeginButton", parent, "BẮT ĐẦU", 37, 492, 568, 508, 112);
-        begin.onClick.AddListener(StartMatch);
+        PlayTabLayoutSettings cfg = playLayout ?? new PlayTabLayoutSettings();
+        Image frame = Panel(parent, 170f, 28f, 1155f, 852f, .83f);
+        frame.gameObject.name = "PlayFrame";
+        frame.color = new Color(.012f, .063f, .113f, .84f);
+
+        if (cfg.showTopRule)
+        {
+            Image line = Rect("TopIceRule", parent, 225f, 48f, 1045f, 3f).gameObject.AddComponent<Image>();
+            line.color = new Color(Ice.r, Ice.g, Ice.b, .55f);
+            line.raycastTarget = false;
+        }
+
+        Image separator = Rect("ModeDivider", parent, 747f, 122f, 2f, 680f).gameObject.AddComponent<Image>();
+        separator.color = new Color(Ice.r, Ice.g, Ice.b, .32f);
+        separator.raycastTarget = false;
+
+        Sprite aramNormal = cfg.aramNormalIcon != null ? cfg.aramNormalIcon : Resources.Load<Sprite>("FrozenModeARAMNormal");
+        Sprite aramHover = cfg.aramHoverIcon != null ? cfg.aramHoverIcon : Resources.Load<Sprite>("FrozenModeARAMHover");
+        Sprite tutorialNormal = cfg.tutorialNormalIcon != null ? cfg.tutorialNormalIcon : Resources.Load<Sprite>("FrozenModeTutorialNormal");
+        Sprite tutorialHover = cfg.tutorialHoverIcon != null ? cfg.tutorialHoverIcon : Resources.Load<Sprite>("FrozenModeTutorialHover");
+
+        BuildModeCard(parent, "ARAMModeCard", "ARAM 3V3", "BeginButton",
+            205f + cfg.leftCardOffset.x, 100f + cfg.leftCardOffset.y,
+            aramNormal, aramHover, cfg.aramHoverDescription, cfg.cardIconSize,
+            cfg.hoverFadeSpeed, StartMatch);
+        BuildModeCard(parent, "TutorialModeCard", "HƯỚNG DẪN", "TutorialButton",
+            765f + cfg.rightCardOffset.x, 100f + cfg.rightCardOffset.y,
+            tutorialNormal, tutorialHover, cfg.tutorialHoverDescription, cfg.cardIconSize,
+            cfg.hoverFadeSpeed, OpenTutorial);
+    }
+
+    private void BuildModeCard(Transform parent, string cardName, string modeName,
+        string buttonName, float x, float y, Sprite normalIcon, Sprite hoverIcon,
+        string description, Vector2 iconSize, float fadeSpeed, Action onStart)
+    {
+        const float cardWidth = 525f;
+        const float cardHeight = 716f;
+        Image card = Panel(parent, x, y, cardWidth, cardHeight, .36f);
+        card.gameObject.name = cardName;
+        card.color = new Color(.01f, .045f, .086f, .33f);
+        Transform cardRoot = card.transform;
+
+        // Sprite is the only visible part of the icon; no extra square background.
+        float iconW = Mathf.Clamp(iconSize.x, 70f, 385f);
+        float iconH = Mathf.Clamp(iconSize.y, 70f, 315f);
+        Image emblem = Icon(cardRoot, normalIcon != null ? normalIcon : hoverIcon,
+            (cardWidth - iconW) * .5f, 25f, iconW, iconH);
+        emblem.gameObject.name = "Emblem";
+        emblem.color = Color.white;
+
+        Label("ModeTitle", cardRoot, modeName, 46, Gold, 18f, 306f, 489f, 72f,
+            TextAlignmentOptions.Center, FontStyles.Bold);
+
+        Button begin = MakeButton(buttonName, cardRoot, "BẮT ĐẦU", 33,
+            76f, 435f, 373f, 103f);
+        begin.onClick.AddListener(() => onStart());
+
+        // Show this below the Start button ONLY while that button is hovered.
+        TextMeshProUGUI descriptionText = Label("HoverDescription", cardRoot,
+            description, 23, White, 34f, 568f, 457f, 125f,
+            TextAlignmentOptions.Center);
+        CanvasGroup message = descriptionText.gameObject.AddComponent<CanvasGroup>();
+        message.alpha = 0f;
+        message.interactable = false;
+        message.blocksRaycasts = false;
+
+        FrozenModeCardHover hover = begin.gameObject.AddComponent<FrozenModeCardHover>();
+        hover.Configure(emblem, normalIcon, hoverIcon, message, fadeSpeed);
+    }
+
+    // The scene may already contain an older version of Page0. Replace its
+    // content at runtime WITHOUT touching any other page or the video background.
+    private void EnsurePlayExtras()
+    {
+        if (root == null) root = transform.Find("FrozenCanvas") as RectTransform;
+        Transform page = root != null ? root.Find("MainContent/Page0") : null;
+        if (page == null) return;
+
+        // Disable immediately to prevent an old button from intercepting input.
+        for (int i = page.childCount - 1; i >= 0; i--)
+        {
+            GameObject old = page.GetChild(i).gameObject;
+            old.SetActive(false);
+            if (Application.isPlaying) Destroy(old);
+            else DestroyImmediate(old);
+        }
+        BuildPlay(page);
+    }
+
+    // Optional: run from the component context menu in Edit Mode to save this
+    // new layout directly into ModeMenu_Frozen.unity (no need to recreate scene).
+    [ContextMenu("Apply Play Layout From Inspector")]
+    public void ApplyPlayLayout()
+    {
+        EnsurePlayExtras();
+#if UNITY_EDITOR
+        if (!Application.isPlaying)
+        {
+            UnityEditor.EditorUtility.SetDirty(this);
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
+        }
+#endif
+    }
+
+    private void OpenTutorial()
+    {
+        string target = tutorialScene != null ? tutorialScene.Trim() : "";
+#if UNITY_EDITOR
+        // Inspector drag & drop is editor-only; the scene name remains serialized for builds.
+        if (tutorialSceneAsset != null)
+        {
+            string scenePath = UnityEditor.AssetDatabase.GetAssetPath(tutorialSceneAsset);
+            if (!string.IsNullOrEmpty(scenePath))
+                target = System.IO.Path.GetFileNameWithoutExtension(scenePath);
+        }
+#endif
+        if (string.IsNullOrEmpty(target) || !Application.CanStreamedLevelBeLoaded(target))
+        {
+            Debug.LogError("FrozenMenu: Cannot load Tutorial scene '" + target +
+                "'. Add the scene to File > Build Profiles > Scene List and enable its checkbox.", this);
+            return;
+        }
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(target);
     }
 
     private void ShowTab(int index)
     {
         tab = Mathf.Clamp(index, 0, 3);
-        previewImage = null; previewFrames = null;
-        for (int i = 0; i < panes.Length; i++) if (panes[i] != null) panes[i].gameObject.SetActive(i == tab);
-        fadeIn = panes[tab]; if (fadeIn != null) fadeIn.alpha = 0f;
-        if (tab == 1) PopulateChampions();
-        if (tab == 2) PopulateItems();
-        if (tab == 3) PopulateHistory();
+        if (panes == null || panes.Length < 4) return;
+        previewImage = null;
+        previewFrames = null;
+        for (int i = 0; i < panes.Length; i++)
+            if (panes[i] != null) panes[i].gameObject.SetActive(i == tab);
+        fadeIn = panes[tab];
+        if (fadeIn != null) fadeIn.alpha = 0f;
+
+        // Chỉ tạo trang nếu chưa có. Các object đã lưu trong Scene
+        // không bị xóa khi đổi tab, nên có thể sửa RectTransform trong Inspector.
+        if (tab == 1 && !page1Ready) { PopulateChampions(); page1Ready = true; BindChampionPage(); }
+        else if (tab == 1 && page1Ready)
+        {
+            previewImage = panes[1].transform.Find("PreviewMask/PortraitSprite")?.GetComponent<Image>();
+            if (currentHero != null) SetChampionAbility(currentHero, 3, -1);
+        }
+        if (tab == 2 && !page2Ready) { PopulateItems(); page2Ready = true; BindItemPage(); }
+        if (tab == 3 && !page3Ready) { PopulateHistory(); page3Ready = true; }
+        if (tab == 3 && page3Ready) RefreshMatchHistory();
+    }
+
+    private static void SafeDestroy(GameObject obj)
+    {
+        if (obj == null) return;
+        if (Application.isPlaying) { obj.SetActive(false); Destroy(obj); }
+        else DestroyImmediate(obj);
+    }
+
+    // Dùng 1 lần trong Edit Mode để tạo đầy đủ object Page1/2/3.
+    // CẢNH BÁO: Lệnh này dựng lại cả ba trang, vì vậy các thay đổi
+    // RectTransform đã chỉnh thủ công sau đó sẽ bị ghi đè nếu gọi lại.
+    [ContextMenu("Build Editable Page1 Page2 Page3 (one time)")]
+    public void BuildEditablePages()
+    {
+        if (Application.isPlaying)
+        {
+            Debug.LogWarning("Stop Play Mode before building editable pages.", this);
+            return;
+        }
+        Bind();
+        if (panes == null || panes.Length < 4 || panes[1] == null)
+        {
+            Debug.LogError("FrozenCanvas/MainContent/Page1..3 is missing.", this);
+            return;
+        }
+        PopulateChampions();
+        PopulateItems();
+        PopulateHistory();
+        page1Ready = page2Ready = page3Ready = true;
+        EnsurePageEmblems();
+#if UNITY_EDITOR
+        UnityEditor.EditorUtility.SetDirty(this);
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
+#endif
+        Debug.Log("FrozenMenu: Page1/2/3 built in Scene. Save with Ctrl+S.", this);
+    }
+
+    private void BindEditablePages()
+    {
+        if (panes == null || panes.Length < 4) return;
+        page1Ready = panes[1] != null && panes[1].transform.Find("Heading") != null;
+        page2Ready = panes[2] != null && panes[2].transform.Find("Heading") != null;
+        page3Ready = panes[3] != null && panes[3].transform.Find("Heading") != null;
+        if (page1Ready) BindChampionPage();
+        if (page2Ready) BindItemPage();
+        pagesBound = true;
+    }
+
+    // Persisted in the Scene under MainContent/Page1, Page2 and Page3.
+    // Unlike dynamic list elements these icons remain present in the Hierarchy
+    // when a tab is regenerated.
+    private void EnsurePageEmblems()
+    {
+        if (root == null) root = transform.Find("FrozenCanvas") as RectTransform;
+        if (root == null) return;
+        if (content == null) content = root.Find("MainContent") as RectTransform;
+        if (content == null) return;
+
+        Sprite[] assigned = { championPageIcon, itemPageIcon, historyPageIcon };
+        for (int i = 1; i <= 3; i++)
+        {
+            Transform page = content.Find("Page" + i);
+            if (page == null) continue;
+            Transform existing = page.Find("PageEmblem");
+            if (!showPageCornerIcons)
+            {
+                if (existing != null)
+                {
+                    existing.gameObject.SetActive(false);
+                    SafeDestroy(existing.gameObject);
+                }
+                continue;
+            }
+            RectTransform rt = existing as RectTransform;
+            if (rt == null)
+                rt = Rect("PageEmblem", page, pageIconPosition.x,
+                    pageIconPosition.y, pageIconSize.x, pageIconSize.y);
+            else
+            {
+                rt.anchorMin = new Vector2(0f, 1f);
+                rt.anchorMax = new Vector2(0f, 1f);
+                rt.pivot = new Vector2(0f, 1f);
+                rt.anchoredPosition = new Vector2(pageIconPosition.x, -pageIconPosition.y);
+                rt.sizeDelta = pageIconSize;
+            }
+            Image image = rt.GetComponent<Image>();
+            if (image == null) image = rt.gameObject.AddComponent<Image>();
+            Sprite fallback = null;
+            if (i == 1 && database != null && database.champions != null)
+            {
+                foreach (var entry in database.champions)
+                    if (entry != null && entry.champion != null && entry.champion.portrait != null)
+                    { fallback = entry.champion.portrait; break; }
+            }
+            if (i == 2 && database != null && database.items != null)
+            {
+                foreach (ItemData item in database.items)
+                    if (item != null && item.icon != null) { fallback = item.icon; break; }
+            }
+            if (i == 3) fallback = Resources.Load<Sprite>("FrozenHistoryEmblem");
+            image.sprite = assigned[i - 1] != null ? assigned[i - 1] : fallback;
+            image.enabled = image.sprite != null;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            rt.SetAsLastSibling();
+        }
+    }
+
+    [ContextMenu("Create / Refresh Icons in Page1, Page2, Page3")]
+    public void CreatePageEmblemsInEditor()
+    {
+        EnsurePageEmblems();
+#if UNITY_EDITOR
+        if (!Application.isPlaying)
+        {
+            UnityEditor.EditorUtility.SetDirty(this);
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
+        }
+#endif
+    }
+
+    private RarityRank RarityForTier(int tierIndex)
+    {
+        if (rarityByTier == null || rarityByTier.Length == 0)
+            return (RarityRank)Mathf.Clamp(tierIndex + 1, 0, RarityFolders.Length - 1);
+        return rarityByTier[Mathf.Clamp(tierIndex, 0, rarityByTier.Length - 1)];
+    }
+
+    private static Sprite LoadRarityArt(RarityRank rarity, string part)
+    {
+        string category = RarityFolders[Mathf.Clamp((int)rarity, 0, RarityFolders.Length - 1)];
+        string key = "FrozenRarity/" + category + "/rarity_" + category + "_" + part + "_square_128";
+        Sprite sprite = Resources.Load<Sprite>(key);
+        if (sprite != null) return sprite;
+        Sprite[] sprites = Resources.LoadAll<Sprite>(key);
+        return sprites != null && sprites.Length > 0 ? sprites[0] : null;
+    }
+
+    private void ApplyRarityVisual(Button button, RarityRank rarity, bool selected)
+    {
+        Image background = button.GetComponent<Image>();
+        Sprite backgroundSprite = LoadRarityArt(rarity, "background");
+        Sprite ringSprite = LoadRarityArt(rarity, "ring");
+        Sprite glowSprite = LoadRarityArt(rarity, "glow");
+        if (background != null)
+        {
+            background.sprite = backgroundSprite;
+            background.type = Image.Type.Simple;
+            background.color = backgroundSprite != null ? Color.white : new Color(.03f, .13f, .2f, .92f);
+        }
+        Outline outline = button.GetComponent<Outline>();
+        if (outline != null) outline.enabled = false;
+
+        // The reusable tier cell is an icon-only button. Its rarity sprites remain editable.
+        Transform label = button.transform.Find("Text");
+        if (label != null) label.gameObject.SetActive(false);
+
+        Transform border = button.transform.Find("RarityBorder");
+        if (border == null) border = Rect("RarityBorder", button.transform, 0, 0, 66, 58);
+        RectTransform borderRect = border as RectTransform;
+        if (borderRect != null) Stretch(borderRect);
+        Image borderImage = border.GetComponent<Image>();
+        if (borderImage == null) borderImage = border.gameObject.AddComponent<Image>();
+        borderImage.sprite = ringSprite;
+        borderImage.enabled = ringSprite != null;
+        borderImage.type = Image.Type.Simple;
+        borderImage.raycastTarget = false;
+        borderImage.color = selected ? Color.white : new Color(.83f, .83f, .83f, 1f);
+        border.SetAsLastSibling();
+
+        Transform glow = button.transform.Find("RarityGlow");
+        if (glow == null) glow = Rect("RarityGlow", button.transform, 0, 0, 66, 58);
+        RectTransform glowRect = glow as RectTransform;
+        if (glowRect != null) Stretch(glowRect);
+        Image glowImage = glow.GetComponent<Image>();
+        if (glowImage == null) glowImage = glow.gameObject.AddComponent<Image>();
+        glowImage.sprite = glowSprite;
+        glowImage.enabled = selected && glowSprite != null;
+        glowImage.raycastTarget = false;
+        glowImage.color = new Color(1f, 1f, 1f, .55f);
+        glow.SetAsLastSibling();
+
+        button.transition = Selectable.Transition.None;
+    }
+
+    private static void SetupSingleRowTierGrid(RectTransform tierBar, int tierCount)
+    {
+        const float width = 66f;
+        const float space = 10f;
+        const float pad = 5f;
+        const float viewportWidth = 456f;
+        GridLayoutGroup grid = tierBar.GetComponent<GridLayoutGroup>();
+        if (grid != null)
+        {
+            grid.cellSize = new Vector2(width, 58f);
+            grid.spacing = new Vector2(space, 0f);
+            grid.padding = new RectOffset(5, 5, 7, 7);
+            grid.startAxis = GridLayoutGroup.Axis.Horizontal;
+            grid.constraint = GridLayoutGroup.Constraint.FixedRowCount;
+            grid.constraintCount = 1;
+        }
+        // Six tiles: 6*66 + 5*10 + 2*5 = 456 exactly.
+        tierBar.sizeDelta = new Vector2(Mathf.Max(viewportWidth,
+            tierCount * width + Mathf.Max(0, tierCount - 1) * space + 2 * pad), 72f);
+        tierBar.anchoredPosition = Vector2.zero;
     }
 
     private void ClearDynamic(int paneIndex)
     {
         Transform target = panes[paneIndex].transform;
-        for (int i = target.childCount - 1; i >= 0; i--) Destroy(target.GetChild(i).gameObject);
+        for (int i = target.childCount - 1; i >= 0; i--)
+        {
+            Transform child = target.GetChild(i);
+            if (child.name == "PageEmblem") continue;
+            SafeDestroy(child.gameObject);
+        }
+        Transform emblem = target.Find("PageEmblem");
+        if (emblem != null) emblem.SetAsLastSibling();
     }
 
     // Champion screen layout fix: wide champion cards, uncluttered skills panel.
@@ -242,6 +705,9 @@ public class FrozenMenuUI : MonoBehaviour
                 cardsLeft + column * (cardWidth + cardsGap), 100 + row * 115,
                 cardWidth, 102);
 
+            // Keep button selection frame; the SILVER border is baked into portrait Sprite,
+            // and is removed separately by the cropped-image viewport below.
+
             // MakeButton generates a centered text by default; shift only this
             // label to the right, leaving a dedicated 76px portrait region.
             Transform textNode = b.transform.Find("Text");
@@ -261,13 +727,13 @@ public class FrozenMenuUI : MonoBehaviour
                 }
             }
             if (entry != null && entry.champion != null)
-                Icon(b.transform, entry.champion.portrait, 9, 10, 72, 82);
+                CroppedPortrait("PortraitMask", b.transform, entry.champion.portrait, 9, 10, 72, 82);
             b.onClick.AddListener(() => ShowChampion(database.champions[id]));
         }
 
         // Keep preview and summary visually distinct from the skill selector.
         Panel(parent, 25, 225, 810, 480, .87f);
-        previewImage = Icon(parent, null, 100, 251, 580, 425);
+        previewImage = CroppedPortrait("PreviewMask", parent, null, 215, 251, 425, 425);
         previewImage.preserveAspect = true;
         Panel(parent, 861, 90, 597, 720, .92f);
         Panel(parent, 25, 729, 810, 159, .92f);
@@ -277,49 +743,82 @@ public class FrozenMenuUI : MonoBehaviour
     private void ShowChampion(FrozenMenuData.ChampionEntry entry)
     {
         if (entry == null || entry.champion == null) return;
+        currentHero = entry;
         Transform rootPane = panes[1].transform;
-        ResetNamed(rootPane, "ChampionDetails");
-        Transform panel = Rect("ChampionDetails", rootPane, 0, 0, 1495, 916);
-
-        // Right-hand glass panel starts at x=861. All text is now aligned to a
-        // common left edge (x=890), with clear gaps between sections.
-        Label("Name", panel, entry.champion.displayName.ToUpperInvariant(), 39,
-            Gold, 889, 122, 540, 65, TextAlignmentOptions.Center, FontStyles.Bold);
-        Label("OverviewHeading", panel, "GIỚI THIỆU", 19, Ice,
-            895, 202, 526, 30, TextAlignmentOptions.Left, FontStyles.Bold);
-        Label("Overview", panel,
-            string.IsNullOrWhiteSpace(entry.overview)
-                ? "Thông tin tướng có thể chỉnh trong FrozenMenuDatabase."
-                : entry.overview,
-            22, White, 895, 241, 526, 98, TextAlignmentOptions.TopLeft);
-        Label("AbilityHeading", panel, "CHỌN ĐÒN ĐÁNH / KỸ NĂNG", 19, Ice,
-            895, 345, 526, 30, TextAlignmentOptions.Left, FontStyles.Bold);
-
-        TextMeshProUGUI abilityDetail = Label("AbilityDetail", panel, "", 22,
-            White, 895, 586, 526, 186, TextAlignmentOptions.TopLeft);
-        TextMeshProUGUI notes = Label("StatsDetail", panel, "", 22,
-            White, 52, 758, 758, 112, TextAlignmentOptions.TopLeft);
-
-        // Remove IDLE from selectable abilities. Idle still plays by default
-        // when a champion is selected, until the player clicks another skill.
-        string[] skills = { "ĐÁNH THƯỜNG", "KỸ NĂNG E", "KỸ NĂNG Q" };
-        Button[] skillButtons = new Button[skills.Length];
-        for (int s = 0; s < skills.Length; s++)
+        Transform panel = rootPane.Find("ChampionDetails");
+        if (panel == null)
         {
-            int skillIndex = s;
-            Button b = MakeButton("Skill" + s, panel, skills[s], 20,
-                895, 384 + s * 60, 526, 48);
-            skillButtons[s] = b;
-            b.onClick.AddListener(() =>
-            {
-                ShowAbility(entry, skillIndex, abilityDetail, notes);
-                HighlightSelectedSkill(skillButtons, skillIndex);
-            });
+            panel = Rect("ChampionDetails", rootPane, 0, 0, 1495, 916);
+            Label("Name", panel, "", 39,
+                Gold, 889, 122, 540, 65, TextAlignmentOptions.Center, FontStyles.Bold);
+            Label("OverviewHeading", panel, "GIỚI THIỆU", 19, Ice,
+                895, 202, 526, 30, TextAlignmentOptions.Left, FontStyles.Bold);
+            Label("Overview", panel, "", 22, White,
+                895, 241, 526, 98, TextAlignmentOptions.TopLeft);
+            Label("AbilityHeading", panel, "CHỌN ĐÒN ĐÁNH / KỸ NĂNG", 19, Ice,
+                895, 345, 526, 30, TextAlignmentOptions.Left, FontStyles.Bold);
+            Label("AbilityDetail", panel, "", 22, White,
+                895, 586, 526, 186, TextAlignmentOptions.TopLeft);
+            Label("StatsDetail", panel, "", 22, White,
+                52, 758, 758, 112, TextAlignmentOptions.TopLeft);
+            string[] skills = { "ĐÁNH THƯỜNG", "KỸ NĂNG E", "KỸ NĂNG Q" };
+            for (int s = 0; s < skills.Length; s++)
+                MakeButton("Skill" + s, panel, skills[s], 20, 895, 384 + s * 60, 526, 48);
+            Label("DetailHeading", panel, "MÔ TẢ KỸ NĂNG", 19, Ice,
+                895, 563, 526, 27, TextAlignmentOptions.Left, FontStyles.Bold);
         }
-        Label("DetailHeading", panel, "MÔ TẢ KỸ NĂNG", 19, Ice,
-            895, 563, 526, 27, TextAlignmentOptions.Left, FontStyles.Bold);
-        ShowAbility(entry, 3, abilityDetail, notes);
-        HighlightSelectedSkill(skillButtons, -1);
+
+        TMP_Text name = panel.Find("Name")?.GetComponent<TMP_Text>();
+        TMP_Text overview = panel.Find("Overview")?.GetComponent<TMP_Text>();
+        if (name != null) name.text = entry.champion.displayName.ToUpperInvariant();
+        if (overview != null) overview.text = string.IsNullOrWhiteSpace(entry.overview)
+            ? "Thông tin tướng có thể chỉnh trong FrozenMenuDatabase." : entry.overview;
+        BindSkillButtons();
+        SetChampionAbility(entry, 3, -1);
+    }
+
+    private void BindChampionPage()
+    {
+        if (panes[1] == null || database == null || database.champions == null) return;
+        if (previewImage == null)
+            previewImage = panes[1].transform.Find("PreviewMask/PortraitSprite")?.GetComponent<Image>();
+        for (int i = 0; i < database.champions.Count; i++)
+        {
+            int id = i;
+            Button button = panes[1].transform.Find("Hero" + i)?.GetComponent<Button>();
+            if (button == null) continue;
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() => ShowChampion(database.champions[id]));
+        }
+        if (currentHero == null && database.champions.Count > 0)
+            ShowChampion(database.champions[0]);
+    }
+
+    private void BindSkillButtons()
+    {
+        Transform details = panes[1].transform.Find("ChampionDetails");
+        if (details == null) return;
+        for (int s = 0; s < 3; s++)
+        {
+            int index = s;
+            Button b = details.Find("Skill" + s)?.GetComponent<Button>();
+            if (b == null) continue;
+            b.onClick.RemoveAllListeners();
+            b.onClick.AddListener(() => SetChampionAbility(currentHero, index, index));
+        }
+    }
+
+    private void SetChampionAbility(FrozenMenuData.ChampionEntry hero, int type, int highlight)
+    {
+        if (hero == null || panes[1] == null) return;
+        Transform panel = panes[1].transform.Find("ChampionDetails");
+        if (panel == null) return;
+        TMP_Text desc = panel.Find("AbilityDetail")?.GetComponent<TMP_Text>();
+        TMP_Text stats = panel.Find("StatsDetail")?.GetComponent<TMP_Text>();
+        if (desc != null && stats != null) ShowAbility(hero, type, desc, stats);
+        Button[] bs = new Button[3];
+        for (int i = 0; i < bs.Length; i++) bs[i] = panel.Find("Skill" + i)?.GetComponent<Button>();
+        HighlightSelectedSkill(bs, highlight);
     }
 
     private static void HighlightSelectedSkill(Button[] buttons, int selectedIndex)
@@ -341,8 +840,10 @@ public class FrozenMenuUI : MonoBehaviour
         previewFrame = 0; frameTimer = 0f;
         if (previewImage != null)
         {
-            previewImage.sprite = previewFrames != null && previewFrames.Length > 0 ? previewFrames[0] : hero.champion.portrait;
+            bool hasFrames = previewFrames != null && previewFrames.Length > 0;
+            previewImage.sprite = hasFrames ? previewFrames[0] : hero.champion.portrait;
             previewImage.enabled = previewImage.sprite != null;
+            ApplyPortraitCrop(previewImage.rectTransform, !hasFrames);
         }
         string body = type == 0 ? hero.basicAttack : type == 1 ? hero.skillE : type == 2 ? hero.skillQ : hero.overview;
         desc.text = string.IsNullOrWhiteSpace(body) ? "Chưa có mô tả kỹ năng." : body;
@@ -410,34 +911,34 @@ public class FrozenMenuUI : MonoBehaviour
         itemName.fontSizeMin = 20f;
         itemName.fontSizeMax = 30f;
 
-        // Tier viewport clips only inside its own panel, never outside the right side.
-        RectTransform tierViewport = Rect("TierViewport", parent, 978, 361, 456, 135);
+        // Six rarity tiles on ONE line, no labels. More tiers can scroll horizontally.
+        RectTransform tierViewport = Rect("TierViewport", parent, 978, 361, 456, 72);
         tierViewport.gameObject.AddComponent<RectMask2D>();
         ScrollRect tierScroll = tierViewport.gameObject.AddComponent<ScrollRect>();
-        tierScroll.horizontal = false;
-        tierScroll.vertical = true;
+        tierScroll.horizontal = true;
+        tierScroll.vertical = false;
         tierScroll.movementType = ScrollRect.MovementType.Clamped;
-        tierScroll.scrollSensitivity = 20f;
-        RectTransform tierBar = Rect("TierBar", tierViewport, 0, 0, 456, 135);
+        tierScroll.scrollSensitivity = 18f;
+        RectTransform tierBar = Rect("TierBar", tierViewport, 0, 0, 456, 72);
         tierBar.anchorMin = new Vector2(0f, 1f);
         tierBar.anchorMax = new Vector2(0f, 1f);
         tierBar.pivot = new Vector2(0f, 1f);
         tierBar.anchoredPosition = Vector2.zero;
-        tierBar.sizeDelta = new Vector2(456f, 0f);
+        tierBar.sizeDelta = new Vector2(456f, 72f);
         GridLayoutGroup tierGrid = tierBar.gameObject.AddComponent<GridLayoutGroup>();
-        tierGrid.cellSize = new Vector2(140f, 48f);
-        tierGrid.spacing = new Vector2(9f, 8f);
-        tierGrid.padding = new RectOffset(8, 8, 8, 8);
-        tierGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        tierGrid.constraintCount = 3;
+        tierGrid.cellSize = new Vector2(66f, 58f);
+        tierGrid.spacing = new Vector2(10f, 0f);
+        tierGrid.padding = new RectOffset(5, 5, 7, 7);
+        tierGrid.startCorner = GridLayoutGroup.Corner.UpperLeft;
+        tierGrid.startAxis = GridLayoutGroup.Axis.Horizontal;
+        tierGrid.constraint = GridLayoutGroup.Constraint.FixedRowCount;
+        tierGrid.constraintCount = 1;
         tierGrid.childAlignment = TextAnchor.UpperLeft;
-        ContentSizeFitter tierFit = tierBar.gameObject.AddComponent<ContentSizeFitter>();
-        tierFit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         tierScroll.viewport = tierViewport;
         tierScroll.content = tierBar;
 
         TextMeshProUGUI itemStats = Label("ItemStats", parent, "", 22, White,
-            984, 515, 452, 344, TextAlignmentOptions.TopLeft);
+            984, 471, 452, 388, TextAlignmentOptions.TopLeft);
         TextMeshProUGUI itemLore = Label("ItemLore", parent, "", 22, White,
             42, 753, 858, 132, TextAlignmentOptions.TopLeft);
 
@@ -462,6 +963,83 @@ public class FrozenMenuUI : MonoBehaviour
             SelectItem(firstValid, 0, tierBar, itemIcon, itemName, itemStats, itemLore);
     }
 
+    private void BindItemPage()
+    {
+        if (panes[2] == null || database == null || database.items == null) return;
+        Transform parent = panes[2].transform;
+        RectTransform tierBar = parent.Find("TierViewport/TierBar") as RectTransform;
+        Image itemIcon = parent.Find("Icon")?.GetComponent<Image>();
+        TMP_Text itemName = parent.Find("ItemName")?.GetComponent<TMP_Text>();
+        TMP_Text itemStats = parent.Find("ItemStats")?.GetComponent<TMP_Text>();
+        TMP_Text itemLore = parent.Find("ItemLore")?.GetComponent<TMP_Text>();
+        Transform cells = parent.Find("ItemsScroll/Viewport/Items");
+        if (tierBar == null || itemIcon == null || itemName == null || itemStats == null || itemLore == null || cells == null) return;
+        ApplyExistingTierLayout(parent, tierBar);
+        int cardIndex = 0;
+        ItemData first = null;
+        foreach (ItemData item in database.items)
+        {
+            if (item == null) continue;
+            if (first == null) first = item;
+            Button b = cells.Find("Item" + cardIndex)?.GetComponent<Button>();
+            if (b != null)
+            {
+                ItemData captured = item;
+                b.onClick.RemoveAllListeners();
+                b.onClick.AddListener(() => SelectItem(captured, 0, tierBar, itemIcon, itemName, itemStats, itemLore));
+            }
+            cardIndex++;
+        }
+        if (first != null) SelectItem(first, 0, tierBar, itemIcon, itemName, itemStats, itemLore);
+    }
+
+    private void ApplyExistingTierLayout(Transform page, RectTransform tierBar)
+    {
+        // Upgrade already-saved editable Page2, no rebuild and no loss of custom item cards.
+        RectTransform viewport = page.Find("TierViewport") as RectTransform;
+        if (viewport != null)
+        {
+            viewport.sizeDelta = new Vector2(456f, 72f);
+            ScrollRect scroll = viewport.GetComponent<ScrollRect>();
+            if (scroll != null)
+            {
+                scroll.horizontal = true;
+                scroll.vertical = false;
+                scroll.viewport = viewport;
+                scroll.content = tierBar;
+            }
+        }
+        RectTransform stats = page.Find("ItemStats") as RectTransform;
+        if (stats != null)
+        {
+            // Move statistics up so there is no empty 2nd row below the rarity buttons.
+            stats.anchoredPosition = new Vector2(984f, -471f);
+            stats.sizeDelta = new Vector2(452f, 388f);
+        }
+        SetupSingleRowTierGrid(tierBar, 6);
+    }
+
+    [ContextMenu("Apply 6 Rarity Tiles in One Row (Page2 only)")]
+    public void ApplySixRarityTilesInEditor()
+    {
+        if (Application.isPlaying) return;
+        if (root == null) root = transform.Find("FrozenCanvas") as RectTransform;
+        Transform page = root != null ? root.Find("MainContent/Page2") : null;
+        RectTransform tierBar = page != null ? page.Find("TierViewport/TierBar") as RectTransform : null;
+        if (tierBar == null)
+        {
+            Debug.LogWarning("Page2 needs to be built first (Build Editable Pages one time).", this);
+            return;
+        }
+        ApplyExistingTierLayout(page, tierBar);
+        Bind();
+        BindItemPage();
+#if UNITY_EDITOR
+        UnityEditor.EditorUtility.SetDirty(this);
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
+#endif
+    }
+
     private void SelectItem(ItemData item, int tierIndex, RectTransform tierBar,
         Image image, TMP_Text name, TMP_Text stats, TMP_Text lore)
     {
@@ -484,28 +1062,26 @@ public class FrozenMenuUI : MonoBehaviour
         stats.text = lines.Count > 0 ? string.Join("\n", lines) : "Không có chỉ số cộng thêm.";
         lore.text = string.IsNullOrWhiteSpace(tier.description) ? "Chưa có mô tả." : tier.description;
 
-        // Clear old tier controls before rebuilding; leaving them active until the
-        // end of frame can cause both sets to overlap on repeated clicks.
-        for (int i = tierBar.childCount - 1; i >= 0; i--)
+        // Reuse tier objects in the Scene: no Destroy(), no reordering of UI hierarchy.
+        SetupSingleRowTierGrid(tierBar, item.TierCount);
+        for (int i = 0; i < tierBar.childCount; i++)
         {
-            GameObject old = tierBar.GetChild(i).gameObject;
-            old.SetActive(false);
-            Destroy(old);
+            Transform child = tierBar.GetChild(i);
+            if (child.name.StartsWith("Tier")) child.gameObject.SetActive(false);
         }
         for (int i = 0; i < item.TierCount; i++)
         {
             int selected = i;
-            Button button = MakeButton("Tier" + i, tierBar, "PHẨM " + i,
-                17, 0, 0, 140, 48);
-            Image buttonImage = button.GetComponent<Image>();
-            if (buttonImage != null)
-                buttonImage.color = i == tierIndex
-                    ? new Color(.11f, .46f, .62f, .95f)
-                    : new Color(.02f, .09f, .16f, .92f);
+            Button button = tierBar.Find("Tier" + i)?.GetComponent<Button>();
+            if (button == null)
+                button = MakeButton("Tier" + i, tierBar, "", 17, 0, 0, 66, 58);
+            button.gameObject.SetActive(true);
+            ApplyRarityVisual(button, RarityForTier(i), i == tierIndex);
+            button.onClick.RemoveAllListeners();
             button.onClick.AddListener(() => SelectItem(item, selected, tierBar, image, name, stats, lore));
         }
         ScrollRect scroll = tierBar.parent.GetComponent<ScrollRect>();
-        if (scroll != null) scroll.verticalNormalizedPosition = 1f;
+        if (scroll != null && item.TierCount <= 6) scroll.horizontalNormalizedPosition = 0f;
     }
     private static void AddStat(List<string> target, string key, float value) { if (Mathf.Abs(value) > .0001f) target.Add($"{key}: +{value:0.##}"); }
 
@@ -515,19 +1091,33 @@ public class FrozenMenuUI : MonoBehaviour
         Transform parent = panes[3].transform;
         Label("Heading", parent, "LỊCH SỬ ĐẤU", 52, Gold, 35, 0, 1280, 75, TextAlignmentOptions.Left, FontStyles.Bold);
         Panel(parent, 45, 90, 1390, 780, .9f);
+        Rect("HistoryRows", parent, 0, 0, 1495, 916);
+        RefreshMatchHistory();
+    }
+
+    private void RefreshMatchHistory()
+    {
+        if (panes[3] == null) return;
+        Transform parent = panes[3].transform;
+        Transform rows = parent.Find("HistoryRows");
+        if (rows == null) return;
+        for (int i = rows.childCount - 1; i >= 0; i--) SafeDestroy(rows.GetChild(i).gameObject);
         List<ARAMMatchHistory.MatchEntry> history = ARAMMatchHistory.Read();
         if (history.Count == 0)
         {
-            Label("Empty", parent, "Chưa có trận đấu nào được lưu.\nHãy kết nối ARAMMatchHistory.Record(...) trong Nexus.cs.", 29, White, 85, 165, 1300, 135); return;
+            Label("Empty", rows, "Chưa có trận đấu nào được lưu.\nHãy kết nối ARAMMatchHistory.Record(...) trong Nexus.cs.",
+                29, White, 85, 165, 1300, 135);
+            return;
         }
         int cap = Mathf.Min(history.Count, 12);
         for (int i = 0; i < cap; i++)
         {
             var e = history[i];
-            Panel(parent, 66, 126 + i * 58, 1339, 52, .85f);
-            Label("Result", parent, (e.victory ? "CHIẾN THẮNG" : "THẤT BẠI") + "    •    " + e.champion + "    •    " + e.mode + "    •    " + e.utcTime +
-                  "    •    " + (e.durationSeconds / 60) + "p " + (e.durationSeconds % 60) + "s", 22, e.victory ? Ice : Gold,
-                  82, 127 + i * 58, 1290, 50);
+            Panel(rows, 66, 126 + i * 58, 1339, 52, .85f);
+            Label("Result_" + i, rows,
+                (e.victory ? "CHIẾN THẮNG" : "THẤT BẠI") + "    •    " + e.champion + "    •    " + e.mode + "    •    " + e.utcTime +
+                "    •    " + (e.durationSeconds / 60) + "p " + (e.durationSeconds % 60) + "s",
+                22, e.victory ? Ice : Gold, 82, 127 + i * 58, 1290, 50);
         }
     }
 
@@ -539,6 +1129,35 @@ public class FrozenMenuUI : MonoBehaviour
         }
         Time.timeScale = 1f;
         SceneManager.LoadScene(championSelectScene);
+    }
+
+    private Image CroppedPortrait(string name, Transform parent, Sprite sprite,
+        float x, float y, float w, float h)
+    {
+        RectTransform mask = Rect(name, parent, x, y, w, h);
+        mask.gameObject.AddComponent<RectMask2D>();
+        Image img = Icon(mask, sprite, 0f, 0f, w, h);
+        img.gameObject.name = "PortraitSprite";
+        ApplyPortraitCrop(img.rectTransform, true);
+        return img;
+    }
+
+    private void ApplyPortraitCrop(RectTransform img, bool shouldCrop)
+    {
+        if (img == null || img.parent == null) return;
+        RectTransform parent = img.parent as RectTransform;
+        float fraction = cropPortraitFrame && shouldCrop ? portraitCrop : 0f;
+        float mult = 1f / Mathf.Max(.5f, 1f - 2f * fraction);
+        float w = parent.rect.width;
+        float h = parent.rect.height;
+        if (w <= 0 || h <= 0) { w = parent.sizeDelta.x; h = parent.sizeDelta.y; }
+        img.anchorMin = new Vector2(.5f, .5f);
+        img.anchorMax = new Vector2(.5f, .5f);
+        img.pivot = new Vector2(.5f, .5f);
+        img.anchoredPosition = Vector2.zero;
+        img.sizeDelta = new Vector2(w * mult, h * mult);
+        Image image = img.GetComponent<Image>();
+        if (image != null) image.preserveAspect = false;
     }
 
     private static void ResetNamed(Transform parent, string name)
