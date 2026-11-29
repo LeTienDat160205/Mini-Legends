@@ -8,6 +8,8 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class ARAMCombatStructure : MonoBehaviour
 {
+    public event System.Action<float, float> HealthChanged;
+    public static event System.Action<ARAMCombatStructure> InhibitorDestroyed;
     public enum Team { Blue, Red }
     public enum StructureType { Turret, Inhibitor, Nexus, HealthRelic }
 
@@ -111,6 +113,7 @@ public class ARAMCombatStructure : MonoBehaviour
             case StructureType.Inhibitor:
                 currentHealth = Mathf.Max(0f, currentHealth - damage);
                 if (currentHealth <= 0f) DestroyInhibitor();
+                HealthChanged?.Invoke(currentHealth, maxHealth);
                 break;
         }
     }
@@ -132,5 +135,6 @@ public class ARAMCombatStructure : MonoBehaviour
         // Hide minimap marker separately instead of disabling the entire GameObject.
         MinimapEntity icon = GetComponent<MinimapEntity>();
         if (icon != null) icon.enabled = false;
+        InhibitorDestroyed?.Invoke(this);
     }
 }

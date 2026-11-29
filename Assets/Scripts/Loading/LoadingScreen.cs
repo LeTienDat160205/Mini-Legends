@@ -20,6 +20,12 @@ public class LoadingScreen : MonoBehaviour
 
     private void ShowPickedChampion()
     {
+        if (ChampSelectResult.BlueTeam != null && ChampSelectResult.RedTeam != null)
+        {
+            ShowTeam(blueAvatarFrames, ChampSelectResult.BlueTeam);
+            ShowTeam(redAvatarFrames, ChampSelectResult.RedTeam);
+            return;
+        }
         ChampionData picked = ChampSelectResult.PickedChampion;
         if (picked == null || picked.portrait == null) return;
 
@@ -30,6 +36,23 @@ public class LoadingScreen : MonoBehaviour
         frames[index].sprite = picked.portrait;
         frames[index].preserveAspect = true;
         frames[index].enabled = true;
+        TMP_Text name = frames[index].transform.parent.GetComponentInChildren<TMP_Text>(true);
+        if (name != null) name.text = picked.displayName;
+    }
+
+    private static void ShowTeam(Image[] frames, ChampionData[] roster)
+    {
+        if (frames == null) return;
+        for (int i = 0; i < frames.Length; i++)
+        {
+            if (frames[i] == null) continue;
+            ChampionData champion = roster != null && i < roster.Length ? roster[i] : null;
+            frames[i].sprite = champion != null ? champion.portrait : null;
+            frames[i].preserveAspect = true;
+            frames[i].enabled = champion != null && champion.portrait != null;
+            TMP_Text name = frames[i].transform.parent.GetComponentInChildren<TMP_Text>(true);
+            if (name != null) name.text = champion != null ? champion.displayName : "";
+        }
     }
 
     IEnumerator LoadMatchAsync()

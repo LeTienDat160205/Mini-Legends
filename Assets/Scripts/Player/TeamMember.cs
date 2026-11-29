@@ -99,11 +99,15 @@ public class TeamMember : MonoBehaviour
     private void OnEnable()
     {
         if (nexus != null) nexus.HealthChanged += OnNexusHealthChanged;
+        if (forwardsToStructure && structure != null &&
+            structure.structureType == ARAMCombatStructure.StructureType.Inhibitor)
+            structure.HealthChanged += OnInhibitorHealthChanged;
     }
 
     private void OnDisable()
     {
         if (nexus != null) nexus.HealthChanged -= OnNexusHealthChanged;
+        if (structure != null) structure.HealthChanged -= OnInhibitorHealthChanged;
     }
 
     private void Start()
@@ -113,6 +117,11 @@ public class TeamMember : MonoBehaviour
     }
 
     private void OnNexusHealthChanged(float current, float max)
+    {
+        RefreshHealthBar();
+    }
+
+    private void OnInhibitorHealthChanged(float current, float max)
     {
         RefreshHealthBar();
     }
@@ -144,6 +153,8 @@ public class TeamMember : MonoBehaviour
             {
                 foreach (CombatDrone turret in FindObjectsByType<CombatDrone>(FindObjectsSortMode.None))
                     turret.OnAllyChampionDamaged(this, attackingChampion);
+                foreach (Inhibitor inhibitor in FindObjectsByType<Inhibitor>(FindObjectsSortMode.None))
+                    inhibitor.OnAllyChampionDamaged(this, attackingChampion);
             }
         }
 
@@ -227,6 +238,9 @@ public class TeamMember : MonoBehaviour
         // Nexus: hiển thị máu của Nexus.cs, không dùng máu từ Stat
         if (nexus != null)
             healthBar.UpdateBar(nexus.CurrentHealth, nexus.MaxHealth);
+        else if (forwardsToStructure && structure != null &&
+                 structure.structureType == ARAMCombatStructure.StructureType.Inhibitor)
+            healthBar.UpdateBar(structure.CurrentHealth, structure.maxHealth);
         else
             healthBar.UpdateBar(currentHeart, stat != null ? stat.Heart : 0f);
     }

@@ -716,11 +716,37 @@ public class GoblinScout : MonoBehaviour
         qTargetPosition = transform.position;
     }
 
+    private Vector2 GetSafeQDestination(Vector2 start, Vector2 target)
+    {
+        if (playerCollider == null || structureLayer.value == 0) return target;
+
+        Vector2 displacement = target - start;
+        float distance = displacement.magnitude;
+        if (distance < 0.001f) return target;
+
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.SetLayerMask(structureLayer);
+        filter.useTriggers = false;
+        Physics2D.SyncTransforms();
+
+        RaycastHit2D[] hits = new RaycastHit2D[32];
+        int count = playerCollider.Cast(displacement / distance, filter, hits, distance);
+        float safeDistance = distance;
+        for (int i = 0; i < count; i++)
+        {
+            if (hits[i].collider == null || hits[i].collider.transform.root == transform.root)
+                continue;
+            safeDistance = Mathf.Min(safeDistance, Mathf.Max(0f, hits[i].distance - 0.05f));
+        }
+
+        return start + displacement / distance * safeDistance;
+    }
+
     private IEnumerator JumpToTarget()
     {
         castingQ = true;
         Vector2 startPosition = transform.position;
-        Vector2 endPosition = qTargetPosition;
+        Vector2 endPosition = GetSafeQDestination(startPosition, qTargetPosition);
         float elapsed = 0f;
 
         IgnoreMinionCollisions();

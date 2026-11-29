@@ -228,17 +228,21 @@ public class FootSoldier : MonoBehaviour
     {
         if (victim == null || victim.isDestroyed || victim.isInvulnerable || teamMember == null ||
             victim.team == (teamMember.team == Team.Blue ? ARAMCombatStructure.Team.Blue : ARAMCombatStructure.Team.Red)) return false;
-        return TryAttack(victim.transform);
+        Collider2D body = victim.BodyCollider;
+        Vector2 aim = body != null ? body.ClosestPoint(transform.position) : (Vector2)victim.transform.position;
+        float range = stat != null ? stat.AttackRange : 1f;
+        if (Vector2.Distance(transform.position, aim) > range) return false;
+        return TryAttack(victim.transform, true);
     }
 
-    private bool TryAttack(Transform target)
+    private bool TryAttack(Transform target, bool structureInRange = false)
     {
         if (aimingE || eBusy || aimingQ || qBusy || Time.time < nextAttackTime ||
             bulletPrefab == null || teamMember == null || teamMember.CurrentHeart <= 0f) return false;
         if (target == null) return false;
 
         float range = GetIndicatorRadius(rangeIndicator, stat != null ? stat.AttackRange : 1f);
-        if (!IsInRange(target, range)) return false;
+        if (!structureInRange && !IsInRange(target, range)) return false;
 
         // Hướng animation + bắn đạn về phía mục tiêu.
         Vector2 direction = Bullet.GetAimPoint(target) - (Vector2)transform.position;

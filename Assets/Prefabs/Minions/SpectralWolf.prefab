@@ -455,6 +455,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Minion
   team: 1
   detectionRadius: 3
+  prioritizeChampions: 1
   attackRange: 1.2
   moveSpeed: 1.5
   damage: 10

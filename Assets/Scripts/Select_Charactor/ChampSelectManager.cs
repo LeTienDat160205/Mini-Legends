@@ -14,6 +14,7 @@ public class ChampSelectManager : MonoBehaviour
     [SerializeField] private string gameSceneName = "GameScene";
     [SerializeField] private PlayerSlot mySlot;   // Ô của người chơi (cột trái), hiện tướng đang chọn
     [Header("Audio")]
+    [SerializeField] private PlayerSlot[] allySlots = new PlayerSlot[2];
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioClip selectionMusic;
 
@@ -53,6 +54,13 @@ public class ChampSelectManager : MonoBehaviour
         selected = card;
         selected.SetSelected(true);
         if (mySlot != null) mySlot.ShowChampion(card.Data);
+        ChampionData[] remaining = GetRemainingChampions(card.Data);
+        for (int i = 0; i < allySlots.Length; i++)
+        {
+            if (allySlots[i] == null) continue;
+            allySlots[i].ShowChampion(i < remaining.Length ? remaining[i] : null);
+            allySlots[i].SetStatus(i < remaining.Length ? "Picking..." : "Waiting...");
+        }
         lockInButton.interactable = true;
     }
 
@@ -61,8 +69,39 @@ public class ChampSelectManager : MonoBehaviour
         if (selected == null) return;
 
         if (mySlot != null) mySlot.SetStatus("Locked in");
-        ChampSelectResult.SetPicked(selected.Data, Team.Blue, 0);
+        ChampSelectResult.SetPicked(selected.Data, Team.Blue, 1);
+        ChampionData[] remaining = GetRemainingChampions(selected.Data);
+        List<ChampionData> allies = new List<ChampionData>();
+        if (remaining.Length > 0) allies.Add(remaining[0]);
+        allies.Add(selected.Data);
+        if (remaining.Length > 1) allies.Add(remaining[1]);
+        List<ChampionData> enemies = new List<ChampionData>();
+        foreach (ChampionData champion in allChampions)
+        {
+            if (champion == null || champion.playerPrefab == null) continue;
+            enemies.Add(champion);
+        }
+        // Freeze the enemy order before loading so the portraits match the spawned bots.
+        for (int i = enemies.Count - 1; i > 0; i--)
+        {
+            int j = Random.Range(0, i + 1);
+            ChampionData temp = enemies[i];
+            enemies[i] = enemies[j];
+            enemies[j] = temp;
+        }
+        ChampSelectResult.SetRoster(allies.ToArray(), enemies.ToArray());
+        foreach (PlayerSlot ally in allySlots)
+            if (ally != null) ally.SetStatus("Locked in");
         SceneManager.LoadScene(gameSceneName);
+    }
+
+    private ChampionData[] GetRemainingChampions(ChampionData picked)
+    {
+        List<ChampionData> remaining = new List<ChampionData>();
+        foreach (ChampionData champion in allChampions)
+            if (champion != null && champion != picked && champion.playerPrefab != null)
+                remaining.Add(champion);
+        return remaining.ToArray();
     }
 
     private void ApplyFilter(string keyword)

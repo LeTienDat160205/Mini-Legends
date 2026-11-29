@@ -13,6 +13,7 @@ public class MinionSpawn : MonoBehaviour
     [Tooltip("Leave empty to spawn at this MinionSpawn GameObject position.")]
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private Team team = Team.Blue;
+    [SerializeField] private GameObject spectralWolfPrefab;
 
     [Header("Wave Balance")]
     [SerializeField, Min(1)] private int minionsPerWave = 3;
@@ -27,6 +28,28 @@ public class MinionSpawn : MonoBehaviour
     [SerializeField, Min(0f)] private float extraClearance = 0.15f;
     [SerializeField, Min(0f)] private float maxSpawnWait = 3f;
     [SerializeField, Min(1)] private int searchRings = 8;
+
+    private void OnEnable()
+    {
+        ARAMCombatStructure.InhibitorDestroyed += OnInhibitorDestroyed;
+    }
+
+    private void OnDisable()
+    {
+        ARAMCombatStructure.InhibitorDestroyed -= OnInhibitorDestroyed;
+    }
+
+    private void OnInhibitorDestroyed(ARAMCombatStructure inhibitor)
+    {
+        if (inhibitor == null || spectralWolfPrefab == null) return;
+        Team destroyedTeam = inhibitor.team == ARAMCombatStructure.Team.Blue ? Team.Blue : Team.Red;
+        if (destroyedTeam == team) StartCoroutine(SpawnImmediateSpectralWolves());
+    }
+
+    private IEnumerator SpawnImmediateSpectralWolves()
+    {
+        yield return SpawnUnits(3, true, true);
+    }
 
     private IEnumerator Start()
     {
@@ -50,13 +73,26 @@ public class MinionSpawn : MonoBehaviour
             yield break;
         }
 
+        bool empowered = false;
+        foreach (ARAMCombatStructure structure in FindObjectsByType<ARAMCombatStructure>(FindObjectsSortMode.None))
+        {
+            if (structure.structureType != ARAMCombatStructure.StructureType.Inhibitor || !structure.isDestroyed) continue;
+            Team destroyedTeam = structure.team == ARAMCombatStructure.Team.Blue ? Team.Blue : Team.Red;
+            if (destroyedTeam == team) { empowered = true; break; }
+        }
+        int waveSize = minionsPerWave + (empowered && spectralWolfPrefab != null ? 3 : 0);
+        yield return SpawnUnits(waveSize, false, empowered);
+    }
+
+    private IEnumerator SpawnUnits(int waveSize, bool spectralOnly, bool empowered)
+    {
         Transform origin = spawnPoint != null ? spawnPoint : transform;
         Vector3 forward = team == Team.Red ? Vector3.left : Vector3.right;
         Vector3 lateral = Vector3.up;
 
-        for (int i = 0; i < minionsPerWave; i++)
+        for (int i = 0; i < waveSize; i++)
         {
-            if (i > 0)
+            if (i > 0 && !spectralOnly)
             {
                 if (i % 3 == 0 && groupDelay > 0f)
                     yield return new WaitForSeconds(groupDelay);
@@ -64,14 +100,15 @@ public class MinionSpawn : MonoBehaviour
                     yield return new WaitForSeconds(perMinionDelay);
             }
 
-            GameObject prefab = minionPrefabs[i % minionPrefabs.Length];
+            GameObject prefab = spectralOnly || (empowered && i >= minionsPerWave)
+                ? spectralWolfPrefab : minionPrefabs[i % minionPrefabs.Length];
             if (prefab == null) continue;
 
-            int row = i / 3;
+            int row = i / 3 + (spectralOnly ? 1 : 0);
             int column = i % 3;
             // Fill a row vertically; additional rows advance toward mid-lane.
             // For 1 or 2 minions, keep the row centered.
-            int thisRowCount = Mathf.Min(3, minionsPerWave - row * 3);
+            int thisRowCount = Mathf.Min(3, waveSize - (i / 3) * 3);
             float centeredColumn = column - (thisRowCount - 1) * 0.5f;
             Vector3 desired = origin.position + forward * (row * spacing) + lateral * (centeredColumn * spacing);
 

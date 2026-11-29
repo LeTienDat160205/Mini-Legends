@@ -120,7 +120,20 @@ public class ARAM3v3MatchManager : MonoBehaviour
             if (type != selectedType) alliedRoster.Add(type);
 
         List<int> enemyRoster = new List<int> { 0, 1, 2 };
-        if (randomizeEnemyOrder)
+        ChampionData[] displayedEnemies = playerTeam.team == Team.Blue
+            ? ChampSelectResult.RedTeam : ChampSelectResult.BlueTeam;
+        if (displayedEnemies != null && displayedEnemies.Length == 3)
+        {
+            List<int> selectedOrder = new List<int>(3);
+            foreach (ChampionData data in displayedEnemies)
+            {
+                int type = data != null ? GetChampionType(data.playerPrefab) : -1;
+                if (type >= 0 && !selectedOrder.Contains(type)) selectedOrder.Add(type);
+            }
+            if (selectedOrder.Count == 3) enemyRoster = selectedOrder;
+            else if (randomizeEnemyOrder) Shuffle(enemyRoster);
+        }
+        else if (randomizeEnemyOrder)
             Shuffle(enemyRoster);
 
         Team allyTeam = playerTeam.team;

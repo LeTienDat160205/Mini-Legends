@@ -55,6 +55,10 @@ public class Nexus : MonoBehaviour
         if (damage <= 0f || destroyed || matchEnded)
             return;
 
+        ARAMCombatStructure structure = GetComponent<ARAMCombatStructure>();
+        if (structure != null && structure.isInvulnerable)
+            return;
+
         currentHealth = Mathf.Max(
             0f, currentHealth - damage
         );

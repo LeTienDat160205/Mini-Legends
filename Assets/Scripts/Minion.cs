@@ -5,6 +5,7 @@ public class Minion : MonoBehaviour
     [SerializeField] private Team team = Team.Blue;
     public Team Team => team;
     [SerializeField, Min(0f)] private float detectionRadius = 3f;
+    [SerializeField] private bool prioritizeChampions;
     [SerializeField, Min(0f)] private float attackRange = 1.2f;
     [SerializeField, Min(0f)] private float moveSpeed = 1.5f;
     [SerializeField, Min(0f)] private float damage = 10f;
@@ -84,7 +85,11 @@ public class Minion : MonoBehaviour
         Transform destination = target != null ? target : enemyNexus;
         if (destination == null) { Animate(Vector2.zero); return; }
 
-        Vector2 delta = (Vector2)(destination.position - transform.position);
+        Vector2 destinationPoint = destination.position;
+        ARAMCombatStructure targetStructure = destination.GetComponent<ARAMCombatStructure>();
+        if (targetStructure != null && targetStructure.BodyCollider != null)
+            destinationPoint = targetStructure.BodyCollider.ClosestPoint(transform.position);
+        Vector2 delta = destinationPoint - (Vector2)transform.position;
         float range = stat != null && stat.AttackRange > 0f ? stat.AttackRange : attackRange;
         if (delta.magnitude <= range)
         {
@@ -208,6 +213,8 @@ public class Minion : MonoBehaviour
     {
         Transform nearest = null;
         float nearestDistance = detectionRadius * detectionRadius;
+        Transform nearestChampion = null;
+        float championDistance = nearestDistance;
         foreach (Collider2D hit in Physics2D.OverlapCircleAll(transform.position, detectionRadius))
         {
             Minion minion = hit.GetComponentInParent<Minion>();
@@ -221,9 +228,18 @@ public class Minion : MonoBehaviour
             if (candidate == null || !candidate.isActiveAndEnabled || candidate.CurrentHeart <= 0f ||
                 candidate.team == team || candidate.gameObject == gameObject) continue;
             float distance = ((Vector2)(candidate.transform.position - transform.position)).sqrMagnitude;
+            if (prioritizeChampions &&
+                (candidate.IsChampionUnit ||
+                 candidate.GetComponent<PlayerMovement>() != null ||
+                 candidate.GetComponent<EnemyMovement>() != null) &&
+                distance < championDistance)
+            {
+                nearestChampion = candidate.transform;
+                championDistance = distance;
+            }
             if (distance < nearestDistance) { nearest = candidate.transform; nearestDistance = distance; }
         }
-        return nearest;
+        return nearestChampion != null ? nearestChampion : nearest;
     }
 
     private void Animate(Vector2 direction)

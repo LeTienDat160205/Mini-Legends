@@ -4256,6 +4256,9 @@ MonoBehaviour:
   searchInput: {fileID: 984474929}
   gameSceneName: LoadingScene
   mySlot: {fileID: 1473169894}
+  allySlots:
+  - {fileID: 2071131312}
+  - {fileID: 1131133921}
   musicSource: {fileID: 1365147315}
   selectionMusic: {fileID: 0}
 --- !u!4 &1352767528

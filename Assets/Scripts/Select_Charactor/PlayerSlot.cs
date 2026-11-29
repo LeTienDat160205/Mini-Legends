@@ -25,9 +25,11 @@ public class PlayerSlot : MonoBehaviour
     // Hiện tướng đang chọn lên avatar.
     public void ShowChampion(ChampionData data)
     {
-        if (data == null || portrait == null) return;
-
-        portrait.sprite = data.portrait;
-        portrait.enabled = data.portrait != null;
+        if (portrait != null)
+        {
+            portrait.sprite = data != null ? data.portrait : null;
+            portrait.enabled = data != null && data.portrait != null;
+        }
+        if (nameText != null) nameText.text = data != null ? data.displayName : "";
     }
 }

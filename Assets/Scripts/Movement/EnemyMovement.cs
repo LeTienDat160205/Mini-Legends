@@ -313,7 +313,7 @@ public class EnemyMovement : MonoBehaviour
                 if (!m.isActiveAndEnabled || !m.gameObject.activeInHierarchy || m.Team == ownTeam.team ||
                     IsIgnored(m)) continue;
                 float d = Vector2.Distance(transform.position, Bullet.GetAimPoint(m.transform));
-                if (d > range) continue;
+                if (d > range || HasAttackableStructureBetween(m.transform.position)) continue;
                 float score = d * minionPriorityFactor;
                 if (score < bestScore) { bestScore = score; currentMinion = m; currentChampion = null; }
                 continue;
@@ -326,7 +326,7 @@ public class EnemyMovement : MonoBehaviour
             if (c.GetComponent<FootSoldier>() == null && c.GetComponent<GoblinScout>() == null &&
                 c.GetComponent<BladeAssasin>() == null) continue;
             float distance = Vector2.Distance(transform.position, Bullet.GetAimPoint(c.transform));
-            if (distance > range) continue;
+            if (distance > range || HasAttackableStructureBetween(c.transform.position)) continue;
             if (distance < bestScore) { bestScore = distance; currentChampion = c; currentMinion = null; }
         }
 
@@ -347,6 +347,20 @@ public class EnemyMovement : MonoBehaviour
         }
         if (showDebugTarget)
             Debug.Log($"[AI Target] {name}: {(currentStructure != null ? currentStructure.name : "Patrol")}", this);
+    }
+
+    private bool HasAttackableStructureBetween(Vector2 targetPosition)
+    {
+        foreach (RaycastHit2D hit in Physics2D.LinecastAll(transform.position, targetPosition))
+        {
+            if (hit.collider == null || hit.collider.isTrigger) continue;
+            ARAMCombatStructure structure = hit.collider.GetComponentInParent<ARAMCombatStructure>();
+            if (structure != null && structure.isActiveAndEnabled && !structure.isDestroyed &&
+                !structure.isInvulnerable &&
+                structure.team != (ownTeam.team == Team.Blue ? ARAMCombatStructure.Team.Blue : ARAMCombatStructure.Team.Red))
+                return true;
+        }
+        return false;
     }
 
     private Vector2 GetPatrolDirection()
