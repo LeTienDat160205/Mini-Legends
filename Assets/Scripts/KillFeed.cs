@@ -95,9 +95,12 @@ public class KillFeed : MonoBehaviour
         if (!running) StartCoroutine(RunQueue());
     }
 
-    private Sprite GetAvatar(TeamMember member)
+    // Public de Scoreboard dung lai cung avatar.
+    // Uu tien avatar khai bao tren TeamMember (Kill Feed Avatar) -> tuong moi khong can sua script nay.
+    public Sprite GetAvatar(TeamMember member)
     {
         if (member == null) return null;
+        if (member.KillFeedAvatar != null) return member.KillFeedAvatar;
         if (member.GetComponent<GoblinScout>() != null) return goblinScoutAvatar;
         if (member.GetComponent<BladeAssasin>() != null) return bladeAssasinAvatar;
         if (member.GetComponent<FootSoldier>() != null) return footSoldierAvatar;

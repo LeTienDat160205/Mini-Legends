@@ -2735,6 +2735,7 @@ RectTransform:
   - {fileID: 152840965}
   - {fileID: 1984513246}
   - {fileID: 729911898}
+  - {fileID: 994964793}
   - {fileID: 822497913}
   - {fileID: 189026203}
   - {fileID: 1284467191}
@@ -5360,6 +5361,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnArea
   fallbackPlayerPrefab: {fileID: 0}
   cmCamera: {fileID: 662073414}
+  healPercentPerSecond: 0.1
 --- !u!114 &210519499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18314,6 +18316,7 @@ MonoBehaviour:
   shotAreaVisual: {fileID: 1436599153}
   bulletPrefab: {fileID: 3957885554455605832, guid: a557a13713b2cc340beeca95e442c195, type: 3}
   firePoint: {fileID: 571153366}
+  championAggroDuration: 3
 --- !u!1 &581886426
 GameObject:
   m_ObjectHideFlags: 0
@@ -23811,6 +23814,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnArea
   fallbackPlayerPrefab: {fileID: 331725731155256778, guid: 920d13153258f904e94d10bf6d230874, type: 3}
   cmCamera: {fileID: 662073414}
+  healPercentPerSecond: 0.1
 --- !u!114 &773382918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28848,6 +28852,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 992409464}
   m_CullTransparentMesh: 1
+--- !u!1 &994964792
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 994964793}
+  - component: {fileID: 994964794}
+  m_Layer: 5
+  m_Name: Scoreboard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &994964793
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994964792}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 96854524}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -300, y: -300}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &994964794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994964792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b3859acdb2074648a61f478f13c4699, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  holdKey: 9
+  goblinScoutAvatar: {fileID: 0}
+  bladeAssasinAvatar: {fileID: 0}
+  footSoldierAvatar: {fileID: 0}
+  font: {fileID: 0}
+  rowHeight: 84
+  rowGap: 6
+  refreshInterval: 0.25
 --- !u!1 &1001555273
 GameObject:
   m_ObjectHideFlags: 0
@@ -33069,6 +33129,7 @@ MonoBehaviour:
   shotAreaVisual: {fileID: 0}
   bulletPrefab: {fileID: 3957885554455605832, guid: a557a13713b2cc340beeca95e442c195, type: 3}
   firePoint: {fileID: 0}
+  championAggroDuration: 3
 --- !u!114 &1115631978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141241,6 +141302,7 @@ MonoBehaviour:
   shotAreaVisual: {fileID: 669550154}
   bulletPrefab: {fileID: 3957885554455605832, guid: a557a13713b2cc340beeca95e442c195, type: 3}
   firePoint: {fileID: 1775968675}
+  championAggroDuration: 3
 --- !u!114 &8000000000000000404
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141261,6 +141323,7 @@ MonoBehaviour:
   shotAreaVisual: {fileID: 344467044}
   bulletPrefab: {fileID: 3957885554455605832, guid: a557a13713b2cc340beeca95e442c195, type: 3}
   firePoint: {fileID: 1076444856}
+  championAggroDuration: 3
 --- !u!114 &8000000000000000405
 MonoBehaviour:
   m_ObjectHideFlags: 0
