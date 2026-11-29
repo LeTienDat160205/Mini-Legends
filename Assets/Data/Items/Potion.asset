@@ -15,14 +15,15 @@ MonoBehaviour:
   displayName: "Thu\u1ED1c h\u1ED3i ph\u1EE5c"
   icon: {fileID: -4060634772010498931, guid: 46784aa7c967b224c87289cb9170b053, type: 3}
   description: "U\u1ED1ng thu\u1ED1c h\u1ED3i m\xE1u, ... B\u1EA1n c\xF2n tr\xF4ng ch\u1EDD g\xEC?"
+  gold: 300
   attack: 0
-  attackSpeed: 0.01
+  attackSpeed: 0
   attackRange: 0
   defend: 0
-  heart: 1
+  heart: 300
   speed: 0
   cooldownReduction: 0
-  canActive: 1
+  canActive: 0
   activeEffect: 1
   activeValue: 20
   activeDuration: 0
@@ -32,11 +33,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -277880591526562636, guid: 9f2d1f99e05308841b75a8bfb8f265d1, type: 3}
     description: 
+    gold: 350
     attack: 0
     attackSpeed: 0
     attackRange: 0
     defend: 0
-    heart: 0
+    heart: 550
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -48,11 +50,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -4452485434174756043, guid: de8f4e11a3cbcef46a53032aa3cba5ee, type: 3}
     description: 
+    gold: 300
     attack: 0
     attackSpeed: 0
     attackRange: 0
     defend: 0
-    heart: 0
+    heart: 800
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -64,11 +67,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -4011796747950079271, guid: 9bf55edb4004195468e4516dc64d0076, type: 3}
     description: 
+    gold: 300
     attack: 0
     attackSpeed: 0
     attackRange: 0
     defend: 0
-    heart: 0
+    heart: 1200
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -80,11 +84,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -6396655293732159959, guid: ceb2feafb9f1a5a4aa65943aa996f389, type: 3}
     description: 
+    gold: 350
     attack: 0
     attackSpeed: 0
     attackRange: 0
-    defend: 0
-    heart: 0
+    defend: 100
+    heart: 1500
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -96,11 +101,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 5710825900261352081, guid: d73db8d4d5027e646987eba29821ac49, type: 3}
     description: 
+    gold: 400
     attack: 0
     attackSpeed: 0
     attackRange: 0
-    defend: 0
-    heart: 0
+    defend: 250
+    heart: 2000
     speed: 0
     cooldownReduction: 0
     canActive: 0

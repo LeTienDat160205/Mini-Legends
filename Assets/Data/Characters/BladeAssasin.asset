@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a4b6c8d0e1f23456789abcdef012345, type: 3}
   m_Name: BladeAssasin
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStatData
-  attack: 10
+  attack: 200
   attackSpeed: 1
   attackRange: 2
-  defend: 5
-  heart: 100
-  speed: 1.5
+  defend: 150
+  heart: 3238
+  speed: 1.6
   cooldownE: 1
   cooldownQ: 5
-  atkPerLevel: 2
-  atkSpdPerLevel: 0.2
-  defPerLevel: 2
-  hpPerLevel: 5
+  atkPerLevel: 15
+  atkSpdPerLevel: 0
+  defPerLevel: 15
+  hpPerLevel: 270

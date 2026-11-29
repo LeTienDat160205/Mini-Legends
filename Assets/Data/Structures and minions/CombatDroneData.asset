@@ -12,11 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a4b6c8d0e1f23456789abcdef012345, type: 3}
   m_Name: CombatDroneData
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStatData
-  attack: 10
+  attack: 800
   attackSpeed: 1
   attackRange: 5
-  defend: 5
-  heart: 2000
+  defend: 0
+  heart: 7200
   speed: 0
   cooldownE: 0
   cooldownQ: 0
+  atkPerLevel: 0
+  atkSpdPerLevel: 0
+  defPerLevel: 0
+  hpPerLevel: 0

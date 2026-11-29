@@ -326,7 +326,10 @@ public class CombatDrone : MonoBehaviour
         // 10. Sat thuong
         float damage = stat != null
             ? stat.Attack
-            : 10f;
+            : 800f;
+        // Towers deal the document's higher damage to champions; both hits bypass defense.
+        if (currentTarget is TeamMember champion && IsEnemyChampion(champion))
+            damage = 1500f;
 
         // 11. Tao dan
         TurretProjectile bullet = Instantiate(

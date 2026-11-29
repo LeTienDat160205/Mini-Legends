@@ -16,6 +16,14 @@ public class ScoreManager : MonoBehaviour
 
     private int blueScore;
     private int redScore;
+    public int BlueScore => blueScore;
+    public int RedScore => redScore;
+    public void RestoreScores(int blue, int red)
+    {
+        blueScore = Mathf.Max(0, blue);
+        redScore = Mathf.Max(0, red);
+        RefreshUI();
+    }
     private Team lastLocalTeam = Team.Neutral;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

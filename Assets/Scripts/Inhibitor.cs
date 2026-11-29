@@ -136,7 +136,10 @@ public class Inhibitor : MonoBehaviour
             animator.SetTrigger("Attack");
         }
         TurretProjectile bullet = Instantiate(bulletPrefab, spawn, Quaternion.identity);
-        bullet.Init(OwnerTeam, currentTarget, stat != null ? stat.Attack : 10f);
+        float damage = stat != null ? stat.Attack : 800f;
+        if (currentTarget is TeamMember champion && IsEnemyChampion(champion))
+            damage = 1500f;
+        bullet.Init(OwnerTeam, currentTarget, damage);
         nextAttackTime = Time.time + 1f / Mathf.Max(0.01f, stat != null ? stat.AttackSpeed : 1f);
     }
 }

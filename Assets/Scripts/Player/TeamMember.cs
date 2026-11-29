@@ -68,6 +68,19 @@ public class TeamMember : MonoBehaviour
         RefreshHealthBar();
     }
 
+    public void RestoreHealth(float value)
+    {
+        if (forwardsToStructure) return;
+        currentHeart = Mathf.Clamp(value, 0f, stat != null ? stat.Heart : value);
+        if (currentHeart <= 0f && (playerMovement != null || enemyMovement != null))
+        {
+            // Resume dead champions at spawn instead of leaving an untracked respawn timer.
+            Respawn();
+            return;
+        }
+        RefreshHealthBar();
+    }
+
     private void Awake()
     {
         stat = GetComponent<Stat>();
@@ -164,6 +177,12 @@ public class TeamMember : MonoBehaviour
 
         if (currentHeart <= 0f)
         {
+            if (structure != null && structure.structureType == ARAMCombatStructure.StructureType.Turret)
+            {
+                bool second = name.Contains("(1)");
+                Level_Gold.GrantStructureReward(team, attacker,
+                    second ? 100 : 80, second ? 250 : 150);
+            }
             if (attacker != null)
                 attacker.GetComponentInParent<Level_Gold>()?.GrantKillReward(gameObject);
 

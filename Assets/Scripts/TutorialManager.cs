@@ -104,7 +104,6 @@ public class TutorialManager : MonoBehaviour
 
     private void Update()
     {
-        if (!HotkeysSettings.IsMenuOpen && Input.GetKeyDown(KeyCode.Escape)) ExitToMenu();
         UpdateHighlight();
     }
 
@@ -591,7 +590,7 @@ public class TutorialManager : MonoBehaviour
         okGroup = okImg.gameObject.AddComponent<CanvasGroup>();
 
         TextMeshProUGUI escHint = MakeText("EscHint", canvasRt, 16, 22, FontStyles.Normal, new Color(1f, 1f, 1f, 0.75f), TextAlignmentOptions.BottomLeft);
-        escHint.text = "ESC: thoát về menu";
+        escHint.text = "ESC: Settings";
         escHint.rectTransform.anchorMin = new Vector2(0f, 0f);
         escHint.rectTransform.anchorMax = new Vector2(0f, 0f);
         escHint.rectTransform.pivot = new Vector2(0f, 0f);

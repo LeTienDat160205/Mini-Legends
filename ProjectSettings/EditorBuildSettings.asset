@@ -8,18 +8,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ModeMenu_Frozen.unity
     guid: fe9c5cbe67b3db640910bd77aa1d062a
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
     path: Assets/Scenes/SelectionSceneAuto.unity
     guid: 771f7ff7800046c498720e0e1fa4b371
   - enabled: 1
-    path: Assets/Scenes/ARAM.unity
-    guid: 91295d1686aecb44c8c3489b22534dc9
-  - enabled: 1
     path: Assets/Scenes/LoadingScene.unity
     guid: 53e8a5533d181aa45affb6ceb38e097b
+  - enabled: 1
+    path: Assets/Scenes/ARAM.unity
+    guid: 91295d1686aecb44c8c3489b22534dc9
   - enabled: 1
     path: Assets/Scenes/TutorialScene.unity
     guid: 5416381cea2c0dc4c8c464bbbd5d9903

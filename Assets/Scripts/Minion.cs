@@ -11,6 +11,18 @@ public class Minion : MonoBehaviour
     [SerializeField, Min(0f)] private float damage = 10f;
     [SerializeField, Min(0.01f)] private float attacksPerSecond = 1f;
     [SerializeField, Min(1f)] private float maxHealth = 100f;
+    public int WaveIndex { get; private set; }
+    public float CurrentHealth => currentHealth;
+    public float WaveAttack => damage;
+    public float WaveDefense => waveDefense;
+    public float MaxHealth => maxHealth;
+    public void RestoreWaveHealth(float health)
+    {
+        currentHealth = Mathf.Clamp(health, 1f, maxHealth);
+        RefreshHealthBar();
+    }
+    private bool useWaveStats;
+    private float waveDefense;
 
     private Rigidbody2D body;
     private Collider2D bodyCollider;
@@ -66,6 +78,22 @@ public class Minion : MonoBehaviour
         FindEnemyNexus();
     }
 
+    public void SetWaveIndex(int index)
+    {
+        ConfigureWaveStats(index, 200f + 5f * index, 10f, 1800f + 150f * index);
+    }
+
+    public void ConfigureWaveStats(int index, float attack, float defense, float health)
+    {
+        WaveIndex = Mathf.Max(0, index);
+        useWaveStats = true;
+        maxHealth = Mathf.Max(1f, health);
+        currentHealth = maxHealth;
+        damage = Mathf.Max(0f, attack);
+        waveDefense = Mathf.Max(0f, defense);
+        RefreshHealthBar();
+    }
+
     private void FindEnemyNexus()
     {
         enemyNexus = null;
@@ -103,7 +131,7 @@ public class Minion : MonoBehaviour
                     animator.SetFloat(AttackY, lastDirection.y);
                     animator.SetTrigger(Attack);
                 }
-                float hitDamage = stat != null ? stat.Attack : damage;
+                float hitDamage = useWaveStats ? damage : stat != null ? stat.Attack : damage;
                 Minion targetMinion = destination.GetComponent<Minion>();
                 TeamMember targetMember = destination.GetComponent<TeamMember>();
                 Nexus targetNexus = destination.GetComponent<Nexus>();
@@ -179,11 +207,23 @@ public class Minion : MonoBehaviour
 
     public void TakeDamage(float amount, GameObject attacker)
     {
+        ApplyDamage(amount, attacker, false);
+    }
+
+    public void TakeTrueDamage(float amount)
+    {
+        ApplyDamage(amount, null, true);
+    }
+
+    private void ApplyDamage(float amount, GameObject attacker, bool ignoreDefense)
+    {
         if (amount <= 0f || currentHealth <= 0f) return;
-        currentHealth = Mathf.Max(0f, currentHealth - amount);
+        currentHealth = Mathf.Max(0f, currentHealth -
+            (useWaveStats && !ignoreDefense ? Mathf.Max(1f, amount - waveDefense) : amount));
         RefreshHealthBar();
         if (currentHealth <= 0f)
         {
+            Level_Gold.GrantMinionExperience(this);
             if (attacker != null)
                 attacker.GetComponentInParent<Level_Gold>()?.GrantKillReward(gameObject);
             if (bodyCollider != null) bodyCollider.enabled = false;

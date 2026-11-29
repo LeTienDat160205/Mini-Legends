@@ -28,6 +28,22 @@ public class FrozenMenuUI : MonoBehaviour
     }
 #endif
     public FrozenMenuData database;
+    [Header("Champion portrait sprites")]
+    [Tooltip("Drag sprites in the same order as Database > Champions. Each sprite is used for that character's PortraitSprite.")]
+    [SerializeField] private List<Sprite> championPortraits = new List<Sprite>();
+
+    private Sprite GetChampionPortrait(int index, ChampionData champion)
+    {
+        if (index >= 0 && index < championPortraits.Count && championPortraits[index] != null)
+            return championPortraits[index];
+        return champion != null ? champion.portrait : null;
+    }
+
+    private int GetChampionIndex(FrozenMenuData.ChampionEntry hero)
+    {
+        return database != null && database.champions != null
+            ? database.champions.IndexOf(hero) : -1;
+    }
     [Header("Video background (optional)")]
     public VideoClip backgroundVideo;
     public Sprite fallbackBackground;
@@ -150,6 +166,17 @@ public class FrozenMenuUI : MonoBehaviour
 
     private void Awake()
     {
+        if (!Application.isEditor && !PlayerPrefs.HasKey("MiniLegends.FirstLaunch.v1"))
+        {
+            if (Application.CanStreamedLevelBeLoaded(tutorialScene))
+            {
+                PlayerPrefs.SetInt("MiniLegends.FirstLaunch.v1", 1);
+                PlayerPrefs.Save();
+                SceneManager.LoadScene(tutorialScene);
+                return;
+            }
+            Debug.LogError("TutorialScene is missing from the build Scene List.");
+        }
         if (root == null) BuildUI();
         Bind();
         EnsurePageEmblems();
@@ -330,6 +357,19 @@ public class FrozenMenuUI : MonoBehaviour
             765f + cfg.rightCardOffset.x, 100f + cfg.rightCardOffset.y,
             tutorialNormal, tutorialHover, cfg.tutorialHoverDescription, cfg.cardIconSize,
             cfg.hoverFadeSpeed, OpenTutorial);
+        if (ARAMMatchSave.HasSave)
+        {
+            Button resume = MakeButton("ResumeMatchButton", parent, "TIẾP TỤC TRẬN", 26,
+                400f, 813f, 355f, 58f);
+            resume.onClick.AddListener(ResumeMatch);
+        }
+    }
+
+    private void ResumeMatch()
+    {
+        if (!ARAMMatchSave.PrepareResume(database)) return;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("ARAM");
     }
 
     private void BuildModeCard(Transform parent, string cardName, string modeName,
@@ -727,7 +767,7 @@ public class FrozenMenuUI : MonoBehaviour
                 }
             }
             if (entry != null && entry.champion != null)
-                CroppedPortrait("PortraitMask", b.transform, entry.champion.portrait, 9, 10, 72, 82);
+                CroppedPortrait("PortraitMask", b.transform, GetChampionPortrait(i, entry.champion), 9, 10, 72, 82);
             b.onClick.AddListener(() => ShowChampion(database.champions[id]));
         }
 
@@ -787,6 +827,13 @@ public class FrozenMenuUI : MonoBehaviour
             int id = i;
             Button button = panes[1].transform.Find("Hero" + i)?.GetComponent<Button>();
             if (button == null) continue;
+            FrozenMenuData.ChampionEntry entry = database.champions[i];
+            Image portrait = button.transform.Find("PortraitMask/PortraitSprite")?.GetComponent<Image>();
+            if (portrait != null)
+            {
+                portrait.sprite = entry != null ? GetChampionPortrait(i, entry.champion) : null;
+                portrait.enabled = portrait.sprite != null;
+            }
             button.onClick.RemoveAllListeners();
             button.onClick.AddListener(() => ShowChampion(database.champions[id]));
         }
@@ -841,9 +888,13 @@ public class FrozenMenuUI : MonoBehaviour
         if (previewImage != null)
         {
             bool hasFrames = previewFrames != null && previewFrames.Length > 0;
-            previewImage.sprite = hasFrames ? previewFrames[0] : hero.champion.portrait;
+            int heroIndex = GetChampionIndex(hero);
+            bool hasCustomPortrait = heroIndex >= 0 && heroIndex < championPortraits.Count && championPortraits[heroIndex] != null;
+            if (hasCustomPortrait) previewFrames = null;
+            previewImage.sprite = hasCustomPortrait ? championPortraits[heroIndex]
+                : hasFrames ? previewFrames[0] : GetChampionPortrait(heroIndex, hero.champion);
             previewImage.enabled = previewImage.sprite != null;
-            ApplyPortraitCrop(previewImage.rectTransform, !hasFrames);
+            ApplyPortraitCrop(previewImage.rectTransform, hasCustomPortrait || !hasFrames);
         }
         string body = type == 0 ? hero.basicAttack : type == 1 ? hero.skillE : type == 2 ? hero.skillQ : hero.overview;
         desc.text = string.IsNullOrWhiteSpace(body) ? "Chưa có mô tả kỹ năng." : body;
@@ -938,9 +989,12 @@ public class FrozenMenuUI : MonoBehaviour
         tierScroll.content = tierBar;
 
         TextMeshProUGUI itemStats = Label("ItemStats", parent, "", 22, White,
-            984, 471, 452, 388, TextAlignmentOptions.TopLeft);
+            984, 471, 452, 236, TextAlignmentOptions.TopLeft);
+        itemStats.enableAutoSizing = true;
+        itemStats.fontSizeMin = 16f;
+        itemStats.fontSizeMax = 22f;
         TextMeshProUGUI itemLore = Label("ItemLore", parent, "", 22, White,
-            42, 753, 858, 132, TextAlignmentOptions.TopLeft);
+            984, 720, 452, 155, TextAlignmentOptions.TopLeft);
 
         ItemData firstValid = null;
         int cardIndex = 0;
@@ -1012,9 +1066,22 @@ public class FrozenMenuUI : MonoBehaviour
         RectTransform stats = page.Find("ItemStats") as RectTransform;
         if (stats != null)
         {
-            // Move statistics up so there is no empty 2nd row below the rarity buttons.
+            // Reserve the lower part of the details panel for the item description.
             stats.anchoredPosition = new Vector2(984f, -471f);
-            stats.sizeDelta = new Vector2(452f, 388f);
+            stats.sizeDelta = new Vector2(452f, 236f);
+            TMP_Text statsText = stats.GetComponent<TMP_Text>();
+            if (statsText != null)
+            {
+                statsText.enableAutoSizing = true;
+                statsText.fontSizeMin = 16f;
+                statsText.fontSizeMax = 22f;
+            }
+        }
+        RectTransform lore = page.Find("ItemLore") as RectTransform;
+        if (lore != null)
+        {
+            lore.anchoredPosition = new Vector2(984f, -720f);
+            lore.sizeDelta = new Vector2(452f, 155f);
         }
         SetupSingleRowTierGrid(tierBar, 6);
     }
@@ -1098,27 +1165,78 @@ public class FrozenMenuUI : MonoBehaviour
     private void RefreshMatchHistory()
     {
         if (panes[3] == null) return;
-        Transform parent = panes[3].transform;
-        Transform rows = parent.Find("HistoryRows");
+        Transform rows = panes[3].transform.Find("HistoryRows");
         if (rows == null) return;
-        for (int i = rows.childCount - 1; i >= 0; i--) SafeDestroy(rows.GetChild(i).gameObject);
+        RectTransform viewport = rows.Find("Viewport") as RectTransform;
+        RectTransform content;
+        if (viewport == null)
+        {
+            // Reuse the saved Page3, adding a scroll area once without rebuilding the scene.
+            for (int i = rows.childCount - 1; i >= 0; i--)
+                SafeDestroy(rows.GetChild(i).gameObject);
+            viewport = Rect("Viewport", rows, 62, 105, 1355, 750);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            content = Rect("Content", viewport, 0, 0, 1355, 750);
+            content.anchorMin = content.anchorMax = content.pivot = new Vector2(0f, 1f);
+            ScrollRect scroll = rows.gameObject.AddComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 35f;
+            scroll.viewport = viewport;
+            scroll.content = content;
+        }
+        else content = viewport.Find("Content") as RectTransform;
+        if (content == null) return;
+        for (int i = content.childCount - 1; i >= 0; i--)
+            SafeDestroy(content.GetChild(i).gameObject);
+
         List<ARAMMatchHistory.MatchEntry> history = ARAMMatchHistory.Read();
         if (history.Count == 0)
         {
-            Label("Empty", rows, "Chưa có trận đấu nào được lưu.\nHãy kết nối ARAMMatchHistory.Record(...) trong Nexus.cs.",
-                29, White, 85, 165, 1300, 135);
+            Label("Empty", content, "Chưa có trận đấu nào được lưu.",
+                29, White, 24, 25, 1290, 100);
             return;
         }
-        int cap = Mathf.Min(history.Count, 12);
-        for (int i = 0; i < cap; i++)
+        const float cardHeight = 265f;
+        const float gap = 12f;
+        content.sizeDelta = new Vector2(1355f, Mathf.Max(750f, history.Count * (cardHeight + gap)));
+        for (int i = 0; i < history.Count; i++)
         {
-            var e = history[i];
-            Panel(rows, 66, 126 + i * 58, 1339, 52, .85f);
-            Label("Result_" + i, rows,
-                (e.victory ? "CHIẾN THẮNG" : "THẤT BẠI") + "    •    " + e.champion + "    •    " + e.mode + "    •    " + e.utcTime +
-                "    •    " + (e.durationSeconds / 60) + "p " + (e.durationSeconds % 60) + "s",
-                22, e.victory ? Ice : Gold, 82, 127 + i * 58, 1290, 50);
+            ARAMMatchHistory.MatchEntry e = history[i];
+            float y = i * (cardHeight + gap);
+            Panel(content, 0, y, 1330, cardHeight, .85f);
+            string result = e.victory ? "CHIẾN THẮNG" : "THẤT BẠI";
+            string score = e.champions != null && e.champions.Count > 0
+                ? $"    Tỷ số: {e.blueScore} - {e.redScore}" : "";
+            Label("Result_" + i, content,
+                $"{result}    {e.mode}    {e.utcTime}    {e.durationSeconds / 60}p {e.durationSeconds % 60}s{score}",
+                23, e.victory ? Ice : Gold, 18, y + 10, 1290, 42, TextAlignmentOptions.Left, FontStyles.Bold);
+            if (e.champions == null || e.champions.Count == 0)
+            {
+                Label("Legacy_" + i, content, e.champion, 20, White, 22, y + 70, 1260, 45);
+                continue;
+            }
+            Label("Blue_" + i, content, "ĐỘI XANH", 19, Ice, 22, y + 52, 620, 32);
+            Label("Red_" + i, content, "ĐỘI ĐỎ", 19, Gold, 675, y + 52, 620, 32);
+            int blue = 0, red = 0;
+            foreach (ARAMMatchHistory.ChampionEntry champion in e.champions)
+            {
+                if (champion == null) continue;
+                bool isBlue = champion.team == "Blue";
+                int row = isBlue ? blue++ : red++;
+                if (row >= 3) continue;
+                string equipment = champion.items != null && champion.items.Count > 0
+                    ? string.Join(", ", champion.items) : "Chưa có trang bị";
+                string title = $"{champion.name}{(champion.localPlayer ? " (Bạn)" : "")}  Lv.{champion.level}  Vàng: {champion.gold}  K/D: {champion.kills}/{champion.deaths}";
+                float x = isBlue ? 22f : 675f;
+                float rowY = y + 84f + row * 59f;
+                Label("Champion_" + i + "_" + (isBlue ? "B" : "R") + row, content,
+                    title + "\nTrang bị: " + equipment, 17, White, x, rowY, 625, 56);
+            }
         }
+        ScrollRect historyScroll = rows.GetComponent<ScrollRect>();
+        if (historyScroll != null) historyScroll.verticalNormalizedPosition = 1f;
     }
 
     private void StartMatch()

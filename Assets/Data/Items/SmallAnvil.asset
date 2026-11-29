@@ -15,10 +15,11 @@ MonoBehaviour:
   displayName: "\u0110e th\u1EE3 r\xE8n"
   icon: {fileID: -205182384627354908, guid: 943255a61a8e5ab479414f4445b425bc, type: 3}
   description: "Nghe n\xF3i th\u1EE3 r\xE8n c\xF2n d\xF9ng n\xF3 l\xE0m v\u0169 kh\xED"
-  attack: 15
-  attackSpeed: 3
-  attackRange: 3
-  defend: 10
+  gold: 350
+  attack: 45
+  attackSpeed: -0.15
+  attackRange: 0
+  defend: 30
   heart: 0
   speed: 0
   cooldownReduction: 0
@@ -32,10 +33,11 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -2547195106846057422, guid: d6e40305714d99b4b9e9c419d21feec0, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 300
+    attack: 60
+    attackSpeed: -0.12
     attackRange: 0
-    defend: 0
+    defend: 40
     heart: 0
     speed: 0
     cooldownReduction: 0
@@ -48,10 +50,11 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -9158683382570474472, guid: 02a8cf09f2af5d345af9531bcd79c726, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 300
+    attack: 80
+    attackSpeed: -0.1
     attackRange: 0
-    defend: 0
+    defend: 40
     heart: 0
     speed: 0
     cooldownReduction: 0
@@ -64,10 +67,11 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 1064742426320365074, guid: 3450bf8c3fefd394aae418f5f7671c7d, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 300
+    attack: 100
+    attackSpeed: -0.08
     attackRange: 0
-    defend: 0
+    defend: 60
     heart: 0
     speed: 0
     cooldownReduction: 0
@@ -80,11 +84,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 3855193858448406751, guid: 435ff0e67f13a3d4cb4fccf94d5fbda5, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 350
+    attack: 120
+    attackSpeed: -0.06
     attackRange: 0
-    defend: 0
-    heart: 0
+    defend: 80
+    heart: 200
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -96,11 +101,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -7933858720741336816, guid: 787bfd241c871da4fb9659c498056687, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 400
+    attack: 120
+    attackSpeed: -0.02
     attackRange: 0
-    defend: 0
-    heart: 0
+    defend: 120
+    heart: 500
     speed: 0
     cooldownReduction: 0
     canActive: 0

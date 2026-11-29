@@ -568,10 +568,9 @@ MonoBehaviour:
   xpForLevelUp: 100
   currentXP: 0
   xpIncreasePerLevel: 50
-  currentGold: 0
-  minionReward: {x: 30, y: 60}
-  championReward: {x: 300, y: 60}
-  towerReward: {x: 150, y: 60}
+  currentGold: 600
+  minionReward: {x: 50, y: 40}
+  championReward: {x: 175, y: 100}
   levelText: {fileID: 0}
 --- !u!114 &4828945144396607617
 MonoBehaviour:

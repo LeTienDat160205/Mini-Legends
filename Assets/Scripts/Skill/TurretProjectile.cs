@@ -100,7 +100,7 @@ public class TurretProjectile : MonoBehaviour
             minion.isActiveAndEnabled &&
             minion.Team != ownerTeam)
         {
-            minion.TakeDamage(damage);
+            minion.TakeTrueDamage(damage);
         }
         else if (member != null &&
                  member.isActiveAndEnabled &&

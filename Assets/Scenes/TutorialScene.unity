@@ -1239,6 +1239,7 @@ GameObject:
   - component: {fileID: 47880218}
   - component: {fileID: 47880217}
   - component: {fileID: 47880216}
+  - component: {fileID: 47880219}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -1321,6 +1322,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!114 &47880219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47880214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6e45fa902e4c40bc778e331fd70124, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  settingsPanel: {fileID: 25647777}
 --- !u!114 &47880217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1958,8 +1972,8 @@ MonoBehaviour:
   - {fileID: 68865358124187244, guid: 34fc5a7d5ca805c4799ec7dac05f7bd6, type: 3}
   spawnPoint: {fileID: 73947421}
   team: 2
-  minionsPerWave: 3
-  waveInterval: 20
+  minionsPerWave: 6
+  waveInterval: 30
   firstWaveDelay: 10
   perMinionDelay: 0.2
   spacing: 2
@@ -2217,7 +2231,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   nexusTeam: 1
-  maxHealth: 1000
+  maxHealth: 10000
   explosionPrefab: {fileID: 0}
   explosionDuration: 2
   endGamePanel: {fileID: 992409464}
@@ -2241,7 +2255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ARAMCombatStructure
   team: 0
   structureType: 2
-  maxHealth: 600
+  maxHealth: 10000
   currentHealth: 0
   invulnerableOverride: 0
   prerequisites:
@@ -2303,7 +2317,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d907448accd6c740b6a43080d898a8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stat
-  data: {fileID: 11400000, guid: 160006aaed615af47bccc33d3c61a1e8, type: 2}
+  data: {fileID: 11400000, guid: 75d08e4ac75b4f58ae2f4d2e66399da6, type: 2}
 --- !u!114 &77203834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15545,8 +15559,8 @@ MonoBehaviour:
   - {fileID: 68865358124187244, guid: 34fc5a7d5ca805c4799ec7dac05f7bd6, type: 3}
   spawnPoint: {fileID: 447484749}
   team: 1
-  minionsPerWave: 3
-  waveInterval: 20
+  minionsPerWave: 6
+  waveInterval: 30
   firstWaveDelay: 10
   perMinionDelay: 0.2
   spacing: 2
@@ -30177,7 +30191,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ARAMCombatStructure
   team: 0
   structureType: 1
-  maxHealth: 600
+  maxHealth: 8000
   currentHealth: 0
   invulnerableOverride: 0
   prerequisites:
@@ -30242,7 +30256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d907448accd6c740b6a43080d898a8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stat
-  data: {fileID: 11400000, guid: 160006aaed615af47bccc33d3c61a1e8, type: 2}
+  data: {fileID: 11400000, guid: 51a56d963c494b43abc8dde523c6420e, type: 2}
 --- !u!114 &1045857497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35040,7 +35054,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Nexus
   nexusTeam: 2
-  maxHealth: 2000
+  maxHealth: 10000
   explosionPrefab: {fileID: 6374305517126196399, guid: 133f6062cfff4ed469b5c0adfc9cb2ee, type: 3}
   explosionDuration: 2
   endGamePanel: {fileID: 992409464}
@@ -35079,7 +35093,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ARAMCombatStructure
   team: 1
   structureType: 2
-  maxHealth: 600
+  maxHealth: 10000
   currentHealth: 0
   invulnerableOverride: 0
   prerequisites:
@@ -35143,7 +35157,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d907448accd6c740b6a43080d898a8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stat
-  data: {fileID: 11400000, guid: 160006aaed615af47bccc33d3c61a1e8, type: 2}
+  data: {fileID: 11400000, guid: 75d08e4ac75b4f58ae2f4d2e66399da6, type: 2}
 --- !u!1 &1196295653
 GameObject:
   m_ObjectHideFlags: 0
@@ -63466,7 +63480,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ARAMCombatStructure
   team: 1
   structureType: 1
-  maxHealth: 600
+  maxHealth: 8000
   currentHealth: 0
   invulnerableOverride: 0
   prerequisites:
@@ -63514,7 +63528,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d907448accd6c740b6a43080d898a8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stat
-  data: {fileID: 11400000, guid: 160006aaed615af47bccc33d3c61a1e8, type: 2}
+  data: {fileID: 11400000, guid: 51a56d963c494b43abc8dde523c6420e, type: 2}
 --- !u!114 &1809500225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141443,7 +141457,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ARAMCombatStructure
   team: 1
   structureType: 0
-  maxHealth: 600
+  maxHealth: 7200
   currentHealth: 0
   invulnerableOverride: 0
   prerequisites: []
@@ -141464,7 +141478,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ARAMCombatStructure
   team: 1
   structureType: 0
-  maxHealth: 600
+  maxHealth: 7200
   currentHealth: 0
   invulnerableOverride: 0
   prerequisites:
@@ -141486,7 +141500,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ARAMCombatStructure
   team: 0
   structureType: 0
-  maxHealth: 600
+  maxHealth: 7200
   currentHealth: 0
   invulnerableOverride: 0
   prerequisites: []
@@ -141507,7 +141521,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ARAMCombatStructure
   team: 0
   structureType: 0
-  maxHealth: 600
+  maxHealth: 7200
   currentHealth: 0
   invulnerableOverride: 0
   prerequisites:

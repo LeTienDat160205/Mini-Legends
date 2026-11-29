@@ -15,9 +15,10 @@ MonoBehaviour:
   displayName: "N\u1ECF th\u1EE3 s\u0103n"
   icon: {fileID: -1907779968709636146, guid: 70bf3a5413ee50d43b680a616365da5e, type: 3}
   description: "Hahaha m\u1ED9t v\u0169 kh\xED t\u1EA7m xa m\u1EA1nh m\u1EBD!!\nH\u1EA3! ng\u01B0\u1EDDi n\xF3i s\xFAng \u01B0? s\xFAng c\xE1i l\xE0 g\xEC??!"
-  attack: 0
-  attackSpeed: 20
-  attackRange: 5
+  gold: 300
+  attack: 15
+  attackSpeed: -0.1
+  attackRange: 0.07
   defend: 0
   heart: 0
   speed: 0
@@ -32,9 +33,10 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 3228081700758287110, guid: 7df21a582ebd1bd4fb4e843d8ec544e4, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
-    attackRange: 0
+    gold: 300
+    attack: 20
+    attackSpeed: -0.08
+    attackRange: 0.1
     defend: 0
     heart: 0
     speed: 0
@@ -48,9 +50,10 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -5570480996285623025, guid: 13c2c8d75f366114890f1e129e0d0d83, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
-    attackRange: 0
+    gold: 300
+    attack: 35
+    attackSpeed: -0.06
+    attackRange: 0.13
     defend: 0
     heart: 0
     speed: 0
@@ -64,9 +67,10 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 4873879492648221342, guid: 116d86d1c6c454742adf6789343c9f05, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
-    attackRange: 0
+    gold: 350
+    attack: 50
+    attackSpeed: -0.06
+    attackRange: 0.15
     defend: 0
     heart: 0
     speed: 0
@@ -80,9 +84,10 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 6656439670392290168, guid: d6496612e2056f14aaaee0adb027f2c6, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
-    attackRange: 0
+    gold: 350
+    attack: 60
+    attackSpeed: -0.05
+    attackRange: 0.17
     defend: 0
     heart: 0
     speed: 0
@@ -96,9 +101,10 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -775594896129293800, guid: 6b343bb246a407e489f1995d71f1feca, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
-    attackRange: 0
+    gold: 450
+    attack: 80
+    attackSpeed: -0.02
+    attackRange: 0.2
     defend: 0
     heart: 0
     speed: 0

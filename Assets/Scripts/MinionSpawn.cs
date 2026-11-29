@@ -16,8 +16,8 @@ public class MinionSpawn : MonoBehaviour
     [SerializeField] private GameObject spectralWolfPrefab;
 
     [Header("Wave Balance")]
-    [SerializeField, Min(1)] private int minionsPerWave = 3;
-    [SerializeField, Min(1f)] private float waveInterval = 20f;
+    [SerializeField, Min(1)] private int minionsPerWave = 6;
+    [SerializeField, Min(1f)] private float waveInterval = 30f;
     [SerializeField, Min(0f)] private float firstWaveDelay = 10f;
     [SerializeField, Min(0f)] private float perMinionDelay = 0.2f;
 
@@ -28,6 +28,68 @@ public class MinionSpawn : MonoBehaviour
     [SerializeField, Min(0f)] private float extraClearance = 0.15f;
     [SerializeField, Min(0f)] private float maxSpawnWait = 3f;
     [SerializeField, Min(1)] private int searchRings = 8;
+    private int waveIndex;
+    private int waveBonusCount;
+    private int wavesAfterTenMinutes;
+    private bool spectralUnlocked;
+    private int spectralBaselineBonus;
+    private float spectralBaseAttack, spectralBaseDefense, spectralBaseHealth;
+    private float nextWaveTime;
+    private float elapsedBeforeRestore;
+    public float ElapsedSeconds => elapsedBeforeRestore + Time.timeSinceLevelLoad;
+    public int WaveIndex => waveIndex;
+    public int WaveBonusCount => waveBonusCount;
+    public int WavesAfterTenMinutes => wavesAfterTenMinutes;
+    public bool SpectralUnlocked => spectralUnlocked;
+    public int SpectralBaselineBonus => spectralBaselineBonus;
+    public float SpectralBaseAttack => spectralBaseAttack;
+    public float SpectralBaseDefense => spectralBaseDefense;
+    public float SpectralBaseHealth => spectralBaseHealth;
+    public float SecondsToNextWave => Mathf.Max(0f, nextWaveTime - Time.time);
+    public GameObject GetMinionPrefab(bool spectral, int index)
+    {
+        if (spectral) return spectralWolfPrefab;
+        return minionPrefabs != null && minionPrefabs.Length > 0
+            ? minionPrefabs[Mathf.Abs(index) % minionPrefabs.Length] : null;
+    }
+    public GameObject FindMinionPrefab(bool spectral, string prefabName)
+    {
+        if (spectral) return spectralWolfPrefab;
+        if (minionPrefabs != null)
+            foreach (GameObject prefab in minionPrefabs)
+                if (prefab != null && prefab.name == prefabName) return prefab;
+        return GetMinionPrefab(false, 0);
+    }
+    public Team SpawnTeam => team;
+    public void RestoreWave(int index, int bonus, int afterTen, bool unlocked, int baseline,
+        float attack, float defense, float health, float remaining, float elapsed)
+    {
+        waveIndex = Mathf.Max(0, index);
+        waveBonusCount = Mathf.Max(0, bonus);
+        wavesAfterTenMinutes = Mathf.Max(0, afterTen);
+        spectralUnlocked = unlocked;
+        spectralBaselineBonus = baseline;
+        spectralBaseAttack = attack;
+        spectralBaseDefense = defense;
+        spectralBaseHealth = health;
+        nextWaveTime = Time.time + Mathf.Max(0f, remaining);
+        elapsedBeforeRestore = Mathf.Max(0f, elapsed - Time.timeSinceLevelLoad);
+    }
+
+    private CharacterStatData WolfData
+    {
+        get
+        {
+            if (minionPrefabs == null) return null;
+            foreach (GameObject prefab in minionPrefabs)
+            {
+                if (prefab == null) continue;
+                Stat stat = prefab.GetComponent<Stat>();
+                if (stat != null && stat.Data != null) return stat.Data;
+            }
+            return null;
+        }
+    }
 
     private void OnEnable()
     {
@@ -43,25 +105,32 @@ public class MinionSpawn : MonoBehaviour
     {
         if (inhibitor == null || spectralWolfPrefab == null) return;
         Team destroyedTeam = inhibitor.team == ARAMCombatStructure.Team.Blue ? Team.Blue : Team.Red;
-        if (destroyedTeam == team) StartCoroutine(SpawnImmediateSpectralWolves());
+        if (destroyedTeam != team || spectralUnlocked) return;
+        CharacterStatData wolf = WolfData;
+        spectralBaselineBonus = waveBonusCount;
+        spectralBaseAttack = 3f * ((wolf != null ? wolf.attack : 200f) + 5f * waveBonusCount);
+        spectralBaseDefense = 3f * (wolf != null ? wolf.defend : 10f);
+        spectralBaseHealth = 3f * ((wolf != null ? wolf.heart : 1800f) + 150f * waveBonusCount);
+        spectralUnlocked = true;
+        StartCoroutine(SpawnImmediateSpectralWolves(waveBonusCount));
     }
 
-    private IEnumerator SpawnImmediateSpectralWolves()
+    private IEnumerator SpawnImmediateSpectralWolves(int bonusAtDestruction)
     {
-        yield return SpawnUnits(3, true, true);
+        yield return SpawnUnits(3, true, true, bonusAtDestruction);
     }
 
     private IEnumerator Start()
     {
-        if (firstWaveDelay > 0f)
-            yield return new WaitForSeconds(firstWaveDelay);
+        if (nextWaveTime <= 0f) nextWaveTime = Time.time + firstWaveDelay;
 
         while (true)
         {
+            while (nextWaveTime > Time.time) yield return null;
             float startTime = Time.time;
             yield return SpawnWave();
             float elapsed = Time.time - startTime;
-            yield return new WaitForSeconds(Mathf.Max(0.1f, waveInterval - elapsed));
+            nextWaveTime = Time.time + Mathf.Max(0.1f, waveInterval - elapsed);
         }
     }
 
@@ -73,18 +142,30 @@ public class MinionSpawn : MonoBehaviour
             yield break;
         }
 
-        bool empowered = false;
+        if (waveIndex > 0)
+        {
+            if (ElapsedSeconds < 600f) waveBonusCount++;
+            else if (++wavesAfterTenMinutes % 2 == 0) waveBonusCount++;
+        }
+
+        bool empowered = spectralUnlocked;
         foreach (ARAMCombatStructure structure in FindObjectsByType<ARAMCombatStructure>(FindObjectsSortMode.None))
         {
             if (structure.structureType != ARAMCombatStructure.StructureType.Inhibitor || !structure.isDestroyed) continue;
             Team destroyedTeam = structure.team == ARAMCombatStructure.Team.Blue ? Team.Blue : Team.Red;
-            if (destroyedTeam == team) { empowered = true; break; }
+            if (destroyedTeam == team)
+            {
+                if (!spectralUnlocked) OnInhibitorDestroyed(structure);
+                empowered = true;
+                break;
+            }
         }
-        int waveSize = minionsPerWave + (empowered && spectralWolfPrefab != null ? 3 : 0);
-        yield return SpawnUnits(waveSize, false, empowered);
+        int waveSize = minionsPerWave + (empowered && spectralWolfPrefab != null ? 1 : 0);
+        yield return SpawnUnits(waveSize, false, empowered, waveBonusCount);
+        waveIndex++;
     }
 
-    private IEnumerator SpawnUnits(int waveSize, bool spectralOnly, bool empowered)
+    private IEnumerator SpawnUnits(int waveSize, bool spectralOnly, bool empowered, int bonusForWave)
     {
         Transform origin = spawnPoint != null ? spawnPoint : transform;
         Vector3 forward = team == Team.Red ? Vector3.left : Vector3.right;
@@ -134,6 +215,20 @@ public class MinionSpawn : MonoBehaviour
             Minion behaviour = minion.GetComponent<Minion>();
             if (behaviour == null) behaviour = minion.AddComponent<Minion>();
             behaviour.Initialize(team);
+            if (spectralOnly || (empowered && i >= minionsPerWave))
+            {
+                int laterBonuses = Mathf.Max(0, bonusForWave - spectralBaselineBonus);
+                behaviour.ConfigureWaveStats(waveIndex, spectralBaseAttack + 5f * laterBonuses,
+                    spectralBaseDefense, spectralBaseHealth + 150f * laterBonuses);
+            }
+            else
+            {
+                CharacterStatData wolf = WolfData;
+                behaviour.ConfigureWaveStats(waveIndex,
+                    (wolf != null ? wolf.attack : 200f) + 5f * bonusForWave,
+                    wolf != null ? wolf.defend : 10f,
+                    (wolf != null ? wolf.heart : 1800f) + 150f * bonusForWave);
+            }
         }
     }
 

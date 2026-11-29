@@ -15,12 +15,13 @@ MonoBehaviour:
   displayName: "C\xFAp s\u1EAFt"
   icon: {fileID: 8520986219834319363, guid: 862fca382b70e694a8cafbf787155817, type: 3}
   description: "M\u1ED9t c\xE2y c\xFAp \u0111\u01A1n gi\u1EA3n \u0111\u01B0\u1EE3c ch\u1EBF t\u1EA1o t\u1EEB hai c\xE2y g\u1EADy v\xE0 ba th\u1ECFi s\u1EAFt"
-  attack: 0
-  attackSpeed: 10
+  gold: 300
+  attack: 10
+  attackSpeed: 0.1
   attackRange: 0
   defend: 0
   heart: 0
-  speed: 20
+  speed: 0
   cooldownReduction: 0
   canActive: 0
   activeEffect: 0
@@ -32,8 +33,9 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 2879970864651500892, guid: cc8180dc435acf34199b0c1f3914f4c6, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 200
+    attack: 15
+    attackSpeed: 0.12
     attackRange: 0
     defend: 0
     heart: 0
@@ -48,8 +50,9 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 7508316207517688833, guid: 494af12ce3518074fa1e0fbae422d198, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 200
+    attack: 20
+    attackSpeed: 0.15
     attackRange: 0
     defend: 0
     heart: 0
@@ -64,8 +67,9 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -8355377843855540766, guid: b8ce6a8fe5bee4f4e852925ac9019bf8, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 300
+    attack: 30
+    attackSpeed: 0.17
     attackRange: 0
     defend: 0
     heart: 0
@@ -80,11 +84,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 7197244886883667049, guid: afcc528690ebcd246b6922bfbfef3da5, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 300
+    attack: 50
+    attackSpeed: 0.2
     attackRange: 0
     defend: 0
-    heart: 0
+    heart: 120
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -96,11 +101,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -8602186437654511881, guid: 248059ab6b435674eb8194b76a042956, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 300
+    attack: 80
+    attackSpeed: 0.25
     attackRange: 0
     defend: 0
-    heart: 0
+    heart: 300
     speed: 0
     cooldownReduction: 0
     canActive: 0

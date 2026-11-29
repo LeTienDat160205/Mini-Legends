@@ -15,18 +15,21 @@ public class Level_Gold : MonoBehaviour
     [Min(0), SerializeField] private int xpIncreasePerLevel = 50;
 
     [Header("Gold")]
-    [Min(0), SerializeField] private int currentGold;
+    [Min(0), SerializeField] private int currentGold = 600;
     public int CurrentGold => currentGold;
 
     [Header("Kill rewards: gold / XP")]
-    [SerializeField] private Vector2Int minionReward = new Vector2Int(30, 60);
-    [SerializeField] private Vector2Int championReward = new Vector2Int(300, 60);
-    [SerializeField] private Vector2Int towerReward = new Vector2Int(150, 60);
+    [SerializeField] private Vector2Int minionReward = new Vector2Int(50, 40);
+    [SerializeField] private Vector2Int championReward = new Vector2Int(175, 100);
+
+    private static readonly int[] XpToNextLevel =
+        { 90, 160, 230, 310, 390, 470, 550, 650, 760, 880, 1010, 1150, 1300, 1460 };
 
     public event Action ProgressChanged;
     public event Action<int> LevelChanged;
 
     private int baseXPForLevelUp;
+    private int killStreak;
     [SerializeField] private TMP_Text levelText;
     private SpriteRenderer effectRenderer;
     private Animator effectAnimator;
@@ -89,6 +92,17 @@ public class Level_Gold : MonoBehaviour
         return true;
     }
 
+    public void RestoreProgress(int level, int xp, int gold)
+    {
+        currentLevel = Mathf.Clamp(level, 1, maxLevel);
+        xpForLevelUp = RequiredXP(currentLevel);
+        currentXP = currentLevel == maxLevel ? 0 : Mathf.Clamp(xp, 0, xpForLevelUp - 1);
+        currentGold = Mathf.Max(0, gold);
+        RefreshLevelText();
+        LevelChanged?.Invoke(currentLevel);
+        ProgressChanged?.Invoke();
+    }
+
     // Called by the defeated unit when its health first reaches zero.
     public void GrantKillReward(GameObject defeated)
     {
@@ -103,9 +117,22 @@ public class Level_Gold : MonoBehaviour
         if (targetMinion != null && owner.team == targetMinion.Team) return;
 
         Vector2Int reward;
-        if (targetMinion != null) reward = minionReward;
-        else if (defeated.CompareTag("Tower") || defeated.name.StartsWith("Turret_")) reward = towerReward;
-        else if (targetMember != null) reward = championReward;
+        if (targetMinion != null)
+        {
+            int gold = minionReward.x + targetMinion.WaveIndex;
+            // Gold requires the last hit; nearby allied champions receive XP separately.
+            reward = new Vector2Int(gold, 0);
+        }
+        else if (targetMember != null &&
+                 (targetMember.IsChampionUnit || defeated.GetComponent<PlayerMovement>() != null ||
+                  defeated.GetComponent<EnemyMovement>() != null))
+        {
+            Level_Gold enemyLevel = defeated.GetComponent<Level_Gold>();
+            int difference = enemyLevel != null ? enemyLevel.currentLevel - currentLevel : 0;
+            reward = new Vector2Int(Mathf.Clamp(championReward.x + difference * 25 + killStreak * 50, 0, 550),
+                championReward.y + (enemyLevel != null ? enemyLevel.currentLevel * 10 : 0));
+            killStreak++;
+        }
         else return;
 
         AddGold(Mathf.Max(0, reward.x));
@@ -113,8 +140,54 @@ public class Level_Gold : MonoBehaviour
         AddXP(Mathf.Max(0, reward.y));
     }
 
+    public static void GrantStructureReward(Team destroyedTeam, GameObject attacker, int gold, int xp)
+    {
+        if (destroyedTeam != Team.Blue && destroyedTeam != Team.Red) return;
+        Team winner = destroyedTeam == Team.Blue ? Team.Red : Team.Blue;
+        TeamMember attackerMember = attacker != null ? attacker.GetComponentInParent<TeamMember>() : null;
+        Minion attackerMinion = attacker != null ? attacker.GetComponentInParent<Minion>() : null;
+        Team attackerTeam = attackerMinion != null ? attackerMinion.Team :
+            attackerMember != null ? attackerMember.team : Team.Neutral;
+        if (attackerTeam != winner) return;
+
+        foreach (Level_Gold ally in FindObjectsByType<Level_Gold>(FindObjectsSortMode.None))
+        {
+            TeamMember member = ally.GetComponent<TeamMember>();
+            if (member == null || member.team != winner) continue;
+            ally.AddGold(gold);
+            ally.AddXP(xp);
+        }
+    }
+
+    public static void GrantMinionExperience(Minion defeated)
+    {
+        if (defeated == null) return;
+        int xp = Mathf.RoundToInt(40f * Mathf.Pow(1.05f,
+            Mathf.FloorToInt(Time.timeSinceLevelLoad / 60f)));
+        foreach (Level_Gold ally in FindObjectsByType<Level_Gold>(FindObjectsSortMode.None))
+        {
+            TeamMember member = ally.GetComponent<TeamMember>();
+            if (member == null || member.team == Team.Neutral || member.team == defeated.Team ||
+                member.CurrentHeart <= 0f ||
+                !(member.IsChampionUnit || ally.GetComponent<PlayerMovement>() != null ||
+                  ally.GetComponent<EnemyMovement>() != null)) continue;
+            if (Vector2.Distance(ally.transform.position, defeated.transform.position) <= 8f)
+                ally.AddXP(xp);
+        }
+    }
+
+    private void OnEnable() => TeamMember.Died += ResetStreakOnDeath;
+    private void OnDisable() => TeamMember.Died -= ResetStreakOnDeath;
+
+    private void ResetStreakOnDeath(TeamMember victim, GameObject attacker)
+    {
+        if (victim != null && victim.gameObject == gameObject) killStreak = 0;
+    }
+
     private int RequiredXP(int level)
     {
+        if (level >= 1 && level <= XpToNextLevel.Length)
+            return XpToNextLevel[level - 1];
         return (int)Math.Min((long)baseXPForLevelUp +
             (long)Mathf.Max(0, xpIncreasePerLevel) * (level - 1), int.MaxValue);
     }

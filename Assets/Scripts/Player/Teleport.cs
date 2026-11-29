@@ -9,6 +9,7 @@ public class Teleport : MonoBehaviour
     [SerializeField] private float castDuration = 5f;
     [SerializeField] private float barOffsetBelowFeet = 0.35f;
     private Coroutine castRoutine;
+    public bool IsCasting => castRoutine != null;
     private Vector3 castStartPosition;
 
     private void Awake()

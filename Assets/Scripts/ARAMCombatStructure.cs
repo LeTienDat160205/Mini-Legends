@@ -18,7 +18,7 @@ public class ARAMCombatStructure : MonoBehaviour
     public StructureType structureType = StructureType.Turret;
 
     [Header("Inhibitor health ONLY (Turret uses TeamMember; Nexus uses Nexus.cs)")]
-    [Min(1f)] public float maxHealth = 600f;
+    [Min(1f)] public float maxHealth = 8000f;
     [SerializeField] private float currentHealth;
 
     [Header("Objective progression")]
@@ -61,6 +61,23 @@ public class ARAMCombatStructure : MonoBehaviour
 
     public float CurrentHealth => structureType == StructureType.Turret && turretTeamMember != null
         ? turretTeamMember.CurrentHeart : currentHealth;
+
+    public void RestoreInhibitor(float health)
+    {
+        if (structureType != StructureType.Inhibitor) return;
+        currentHealth = Mathf.Clamp(health, 0f, maxHealth);
+        destroyed = currentHealth <= 0f;
+        if (destroyed)
+        {
+            if (hideSpriteOnDestroyed && visual != null) visual.enabled = false;
+            if (disableBodyColliderOnDestroyed)
+                foreach (Collider2D collider in GetComponentsInChildren<Collider2D>())
+                    if (!collider.isTrigger) collider.enabled = false;
+            MinimapEntity icon = GetComponent<MinimapEntity>();
+            if (icon != null) icon.enabled = false;
+        }
+        HealthChanged?.Invoke(currentHealth, maxHealth);
+    }
 
     public Collider2D BodyCollider
     {
@@ -112,16 +129,18 @@ public class ARAMCombatStructure : MonoBehaviour
                 break;
             case StructureType.Inhibitor:
                 currentHealth = Mathf.Max(0f, currentHealth - damage);
-                if (currentHealth <= 0f) DestroyInhibitor();
+                if (currentHealth <= 0f) DestroyInhibitor(attacker);
                 HealthChanged?.Invoke(currentHealth, maxHealth);
                 break;
         }
     }
 
-    private void DestroyInhibitor()
+    private void DestroyInhibitor(GameObject attacker)
     {
         if (destroyed) return;
         destroyed = true;
+        Level_Gold.GrantStructureReward(team == Team.Blue ? global::Team.Blue : global::Team.Red,
+            attacker, 120, 300);
         if (destructionEffect != null)
             Instantiate(destructionEffect, transform.position, Quaternion.identity);
         if (hideSpriteOnDestroyed && visual != null) visual.enabled = false;

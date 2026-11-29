@@ -59,6 +59,12 @@ public class ARAM3v3MatchManager : MonoBehaviour
         // SpawnArea.Start spawns player and assigns Cinemachine Follow.
         yield return null;
         SpawnTeams();
+        yield return null;
+        if (spawned)
+        {
+            ARAMMatchSave.StartNewMatchIfNeeded();
+            gameObject.AddComponent<ARAMMatchSave>();
+        }
     }
 
     [ContextMenu("Spawn 3v3 (Play Mode)")]
@@ -306,6 +312,8 @@ public class ARAM3v3MatchManager : MonoBehaviour
             ai.ConfigureWaypoints(route);
             ai.enabled = !human;
         }
+        if (!human && actor.GetComponent<AIEquipment>() == null)
+            actor.AddComponent<AIEquipment>();
     }
 
     private static void Shuffle(List<int> values)

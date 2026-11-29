@@ -48,6 +48,13 @@ public class EnemyMovement : MonoBehaviour
     [Header("Diagnostics")]
     [SerializeField] private bool showGizmos = true;
 
+    [Header("Recall when low on health")]
+    [SerializeField, Range(0.05f, 0.9f)] private float recallHealthThreshold = 0.3f;
+    [SerializeField, Range(0.1f, 1f)] private float returnHealthThreshold = 0.9f;
+    private Teleport teleport;
+    private bool retreating;
+    private float nextRecallAttempt;
+
     private Rigidbody2D rb;
     private AIObstacleSteering2D obstacleSteering;
     private Collider2D bodyCollider;
@@ -93,6 +100,7 @@ public class EnemyMovement : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Kinematic;
         ownTeam = GetComponent<TeamMember>();
         stat = GetComponent<Stat>();
+        teleport = GetComponent<Teleport>();
         animator = GetComponent<Animator>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
         blade = GetComponent<BladeAssasin>();
@@ -112,6 +120,7 @@ public class EnemyMovement : MonoBehaviour
         nextDecisionTime = 0f;
         nextSkillDecisionTime = Time.time + Random.Range(0.1f, 0.6f);
         moveInput = Vector2.zero;
+        retreating = false;
 
         progressAnchor = transform.position;
         progressAnchorTime = Time.time;
@@ -131,6 +140,13 @@ public class EnemyMovement : MonoBehaviour
     private void Update()
     {
         if (ownTeam == null || ownTeam.CurrentHeart <= 0f)
+        {
+            moveInput = Vector2.zero;
+            UpdateAnimator();
+            return;
+        }
+
+        if (HandleRetreat())
         {
             moveInput = Vector2.zero;
             UpdateAnimator();
@@ -283,6 +299,7 @@ public class EnemyMovement : MonoBehaviour
     private void FixedUpdate()
     {
         if (rb == null || ownTeam == null || ownTeam.CurrentHeart <= 0f) return;
+        if (retreating || (teleport != null && teleport.IsCasting)) return;
         if (IsBusyCasting() || (blade != null && blade.IsDashing)) return;
         float speed = stat.Speed > 0.01f ? stat.Speed : defaultSpeed;
         float stepDistance = speed * speedMultiplier * Time.fixedDeltaTime;
@@ -291,6 +308,32 @@ public class EnemyMovement : MonoBehaviour
             : MovementCollision2D.AllowedStep(bodyCollider, moveInput * stepDistance);
         rb.linearVelocity = Vector2.zero;
         rb.MovePosition(rb.position + step);
+    }
+
+    private bool HandleRetreat()
+    {
+        if (stat == null || stat.Heart <= 0f) return false;
+        float healthRatio = ownTeam.CurrentHeart / stat.Heart;
+        if (!retreating && healthRatio <= recallHealthThreshold) retreating = true;
+        if (!retreating) return false;
+
+        SpawnArea spawn = SpawnArea.FindFor(ownTeam.team);
+        bool atBase = spawn != null && Vector2.Distance(transform.position, spawn.transform.position) < 3f;
+        if (atBase && healthRatio >= returnHealthThreshold)
+        {
+            retreating = false;
+            waypointIndex = 0;
+            return false;
+        }
+        if (!atBase && teleport != null && !teleport.IsCasting && Time.time >= nextRecallAttempt)
+        {
+            teleport.TeleportToSpawn();
+            nextRecallAttempt = Time.time + 2f;
+        }
+        currentChampion = null;
+        currentMinion = null;
+        currentStructure = null;
+        return true;
     }
 
     private void ChooseTarget()

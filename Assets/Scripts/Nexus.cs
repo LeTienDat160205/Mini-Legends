@@ -7,7 +7,7 @@ public class Nexus : MonoBehaviour
 {
     [Header("Thong tin nha chinh")]
     [SerializeField] private Team nexusTeam = Team.Blue;
-    [SerializeField, Min(1f)] private float maxHealth = 1000f;
+    [SerializeField, Min(1f)] private float maxHealth = 10000f;
     public Team NexusTeam => nexusTeam;
 
     [Header("Hieu ung no")]
@@ -31,10 +31,16 @@ public class Nexus : MonoBehaviour
     private float currentHealth;
     private bool destroyed;
     private static bool matchEnded;
+    public static bool MatchEnded => matchEnded;
 
     // Cho thanh mau (TeamMember/HealthBar) doc mau cua Nexus
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
+    public void RestoreHealth(float health)
+    {
+        currentHealth = Mathf.Clamp(health, 1f, maxHealth);
+        HealthChanged?.Invoke(currentHealth, maxHealth);
+    }
     public event System.Action<float, float> HealthChanged;
 
     [RuntimeInitializeOnLoadMethod(
@@ -101,8 +107,13 @@ public class Nexus : MonoBehaviour
             sprite.enabled = false;
 
         // Xac dinh ket qua tran dau
-        bool victory =
-            nexusTeam != ChampSelectResult.PickedTeam;
+        TeamMember playerTeam = SpawnArea.SpawnedPlayer != null
+            ? SpawnArea.SpawnedPlayer.GetComponent<TeamMember>() : null;
+        Team localTeam = playerTeam != null ? playerTeam.team : ChampSelectResult.PickedTeam;
+        bool victory = nexusTeam != localTeam;
+        ARAMMatchHistory.RecordFinishedMatch(victory,
+            SceneManager.GetActiveScene().name == "TutorialScene" ? "Tutorial" : "3v3 ARAM");
+        ARAMMatchSave.Delete();
 
         if (victory)
             MatchAnnouncerAudio.Instance?.PlayVictory();

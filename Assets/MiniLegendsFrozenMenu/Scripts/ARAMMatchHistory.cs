@@ -13,6 +13,22 @@ public static class ARAMMatchHistory
         public string champion;
         public bool victory;
         public int durationSeconds;
+        public int blueScore;
+        public int redScore;
+        public List<ChampionEntry> champions = new List<ChampionEntry>();
+    }
+
+    [Serializable]
+    public class ChampionEntry
+    {
+        public string name;
+        public string team;
+        public bool localPlayer;
+        public int gold;
+        public int level;
+        public int kills;
+        public int deaths;
+        public List<string> items = new List<string>();
     }
 
     [Serializable]
@@ -58,5 +74,92 @@ public static class ARAMMatchHistory
         {
             Debug.LogError("Cannot save match history: " + e.Message);
         }
+    }
+
+    public static void RecordFinishedMatch(bool victory, string mode)
+    {
+        ScoreManager score = ScoreManager.Instance;
+        Scoreboard board = UnityEngine.Object.FindFirstObjectByType<Scoreboard>();
+        InventoryHUD inventory = UnityEngine.Object.FindFirstObjectByType<InventoryHUD>(FindObjectsInactive.Include);
+        GameObject localPlayer = SpawnArea.SpawnedPlayer;
+        MatchEntry match = new MatchEntry
+        {
+            utcTime = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm 'UTC'"),
+            mode = mode,
+            champion = localPlayer != null ? ChampionName(localPlayer) : "Unknown",
+            victory = victory,
+            durationSeconds = Mathf.Max(0, Mathf.FloorToInt(Time.timeSinceLevelLoad)),
+            blueScore = score != null ? score.BlueScore : 0,
+            redScore = score != null ? score.RedScore : 0
+        };
+
+        foreach (TeamMember member in UnityEngine.Object.FindObjectsByType<TeamMember>(FindObjectsSortMode.None))
+        {
+            if (member.team != Team.Blue && member.team != Team.Red) continue;
+            if (!member.IsChampionUnit && member.GetComponent<PlayerMovement>() == null &&
+                member.GetComponent<EnemyMovement>() == null) continue;
+
+            Level_Gold progression = member.GetComponent<Level_Gold>();
+            int kills = 0, deaths = 0;
+            if (board != null) board.GetChampionScore(member, out kills, out deaths);
+            ChampionEntry entry = new ChampionEntry
+            {
+                name = ChampionName(member.gameObject),
+                team = member.team.ToString(),
+                localPlayer = member.gameObject == localPlayer,
+                gold = progression != null ? progression.CurrentGold : 0,
+                level = progression != null ? progression.currentLevel : 1,
+                kills = kills,
+                deaths = deaths
+            };
+            if (entry.localPlayer && inventory != null)
+            {
+                for (int i = 0; i < inventory.OwnedCount; i++)
+                {
+                    ItemData item = inventory.GetOwnedItem(i);
+                    if (item != null)
+                        entry.items.Add(item.GetDisplayName(inventory.GetOwnedItemTier(i)));
+                }
+            }
+            else
+            {
+                AIEquipment equipment = member.GetComponent<AIEquipment>();
+                if (equipment != null)
+                    for (int i = 0; i < equipment.OwnedCount; i++)
+                    {
+                        ItemData item = equipment.GetItem(i);
+                        if (item != null)
+                            entry.items.Add(item.GetDisplayName(equipment.GetTier(i)));
+                    }
+            }
+            match.champions.Add(entry);
+        }
+        match.champions.Sort((a, b) =>
+        {
+            int teamOrder = string.CompareOrdinal(a.team, b.team);
+            if (teamOrder != 0) return teamOrder;
+            if (a.localPlayer != b.localPlayer) return a.localPlayer ? -1 : 1;
+            return string.CompareOrdinal(a.name, b.name);
+        });
+
+        List<MatchEntry> records = Read();
+        records.Insert(0, match);
+        if (records.Count > 100) records.RemoveRange(100, records.Count - 100);
+        try
+        {
+            File.WriteAllText(SavePath, JsonUtility.ToJson(new MatchCollection { entries = records }, true));
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Cannot save match history: " + e.Message);
+        }
+    }
+
+    private static string ChampionName(GameObject champion)
+    {
+        if (champion.GetComponent<GoblinScout>() != null) return "Goblin Scout";
+        if (champion.GetComponent<BladeAssasin>() != null) return "Blade Assasin";
+        if (champion.GetComponent<FootSoldier>() != null) return "Foot Soldier";
+        return champion.name.Replace("(Clone)", "").Trim();
     }
 }

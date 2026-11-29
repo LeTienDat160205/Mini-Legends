@@ -12,6 +12,17 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private GameObject itemCardPrefab;
     [SerializeField] private Transform itemView;
     [SerializeField] private List<ItemData> items = new List<ItemData>();
+    public IReadOnlyList<ItemData> AvailableItems => items;
+    public void RestoreOwnedItem(ItemData item, int tier)
+    {
+        if (item == null) return;
+        ownedItems.Add(item);
+        if (tier >= item.MaxTierIndex) maxedItems.Add(item);
+        foreach (ItemCard card in cards)
+            if (card != null && card.Data == item && tier < item.MaxTierIndex)
+                card.SetTier(tier + 1);
+        RefreshBuyButton();
+    }
     [Header("Buy")]
     [SerializeField] private Button buyButton;
     [SerializeField] private TMP_Text buyButtonText;

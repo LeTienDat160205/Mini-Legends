@@ -15,14 +15,15 @@ MonoBehaviour:
   displayName: "M\u0169 kh\xF4ng gian"
   icon: {fileID: -5665782934825897239, guid: 5e3555bf08e57b94488d601248a153a8, type: 3}
   description: "Du h\xE0nh kh\xF4ng gian \u01B0? C\xF3 th\u1EC3 g\u1EB7p Doraemon kh\xF4ng ><"
+  gold: 450
   attack: 0
   attackSpeed: 0
   attackRange: 0
-  defend: 10
-  heart: 15
+  defend: 120
+  heart: 240
   speed: 0
   cooldownReduction: 0
-  canActive: 1
+  canActive: 0
   activeEffect: 2
   activeValue: 50
   activeDuration: 5
@@ -32,11 +33,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 4646954099041305994, guid: 49e84a928a8ed944d8748c9f799e9850, type: 3}
     description: 
+    gold: 350
     attack: 0
     attackSpeed: 0
     attackRange: 0
-    defend: 0
-    heart: 0
+    defend: 180
+    heart: 350
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -48,11 +50,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -2165467465327524910, guid: 413e6fa6de0a0f442a44fbe36b49b1e8, type: 3}
     description: 
+    gold: 300
     attack: 0
     attackSpeed: 0
     attackRange: 0
-    defend: 0
-    heart: 0
+    defend: 220
+    heart: 450
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -64,11 +67,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 416455089688128900, guid: 8a3a99fc82f62674caaabb01b5c0333b, type: 3}
     description: 
+    gold: 300
     attack: 0
     attackSpeed: 0
     attackRange: 0
-    defend: 0
-    heart: 0
+    defend: 280
+    heart: 600
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -80,11 +84,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -20325954396787542, guid: e8e2c475f340cac4284706b5faf45b9f, type: 3}
     description: 
+    gold: 350
     attack: 0
     attackSpeed: 0
-    attackRange: 0
-    defend: 0
-    heart: 0
+    attackRange: 0.05
+    defend: 320
+    heart: 800
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -96,11 +101,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 5056176092384510959, guid: d428a5f1ade26c746b46e99750fb8e55, type: 3}
     description: 
+    gold: 450
     attack: 0
     attackSpeed: 0
-    attackRange: 0
-    defend: 0
-    heart: 0
+    attackRange: 0.1
+    defend: 380
+    heart: 1200
     speed: 0
     cooldownReduction: 0
     canActive: 0

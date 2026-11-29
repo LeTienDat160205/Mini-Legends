@@ -15,12 +15,13 @@ MonoBehaviour:
   displayName: "Ch\xECa kho\xE1 hang b\xE1u"
   icon: {fileID: 8958001956634555937, guid: 6aa8bafa398a8db40aa273e3523f122b, type: 3}
   description: "T\xF4i t\u01B0\u1EDFng ph\u1EA3i \u0111\u1ECDc \"v\u1EEBng \u01A1i m\u1EDF ra\" ch\u1EE9 nh\u1EC9?"
-  attack: 5
-  attackSpeed: 2
-  attackRange: 5
-  defend: 5
-  heart: 10
-  speed: 5
+  gold: 300
+  attack: 15
+  attackSpeed: 0
+  attackRange: 0
+  defend: 0
+  heart: 0
+  speed: 0.05
   cooldownReduction: 0
   canActive: 0
   activeEffect: 0
@@ -32,12 +33,13 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -5706361227285899220, guid: 45a8d6cc7d867764185b14df8581752c, type: 3}
     description: 
-    attack: 0
+    gold: 200
+    attack: 25
     attackSpeed: 0
     attackRange: 0
     defend: 0
     heart: 0
-    speed: 0
+    speed: 0.07
     cooldownReduction: 0
     canActive: 0
     activeEffect: 0
@@ -48,12 +50,13 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -2674507896705936071, guid: 5ce7629defdc0e3478c35fb124a4b1a4, type: 3}
     description: 
-    attack: 0
+    gold: 250
+    attack: 35
     attackSpeed: 0
     attackRange: 0
     defend: 0
     heart: 0
-    speed: 0
+    speed: 0.1
     cooldownReduction: 0
     canActive: 0
     activeEffect: 0
@@ -64,12 +67,13 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -3875690326951901128, guid: 638820688b4b479439286743190170b1, type: 3}
     description: 
-    attack: 0
+    gold: 250
+    attack: 50
     attackSpeed: 0
     attackRange: 0
     defend: 0
     heart: 0
-    speed: 0
+    speed: 0.13
     cooldownReduction: 0
     canActive: 0
     activeEffect: 0
@@ -80,12 +84,13 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 45199594371494530, guid: 52eb3d2bca1ad414db4e1c6b87e54e36, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 300
+    attack: 60
+    attackSpeed: 0.05
     attackRange: 0
     defend: 0
     heart: 0
-    speed: 0
+    speed: 0.15
     cooldownReduction: 0
     canActive: 0
     activeEffect: 0
@@ -96,12 +101,13 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -1927498332968305191, guid: eb1b0f29d2075304fa70964fb645e89d, type: 3}
     description: 
-    attack: 0
-    attackSpeed: 0
+    gold: 300
+    attack: 80
+    attackSpeed: 0.1
     attackRange: 0
     defend: 0
     heart: 0
-    speed: 0
+    speed: 0.2
     cooldownReduction: 0
     canActive: 0
     activeEffect: 0

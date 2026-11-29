@@ -59,6 +59,16 @@ public class Scoreboard : MonoBehaviour
         public int deaths;
     }
 
+    public void GetChampionScore(TeamMember member, out int kills, out int deaths)
+    {
+        if (member != null && stats.TryGetValue(member, out Stats value))
+        {
+            kills = value.kills;
+            deaths = value.deaths;
+        }
+        else kills = deaths = 0;
+    }
+
     private class Row
     {
         public RectTransform root;
@@ -242,10 +252,11 @@ public class Scoreboard : MonoBehaviour
         row.levelText.text = gold != null ? gold.currentLevel.ToString() : "-";
         row.goldText.text = gold != null ? gold.CurrentGold.ToString() : "-";
 
-        // Chi nguoi choi moi co trang bi (tuong AI khong mua do)
+        AIEquipment aiEquipment = member.GetComponent<AIEquipment>();
         for (int i = 0; i < ItemSlots; i++)
         {
-            Sprite icon = isLocal ? GetLocalItemIcon(i) : null;
+            Sprite icon = isLocal ? GetLocalItemIcon(i) :
+                aiEquipment != null ? aiEquipment.GetIcon(i) : null;
             row.itemIcons[i].sprite = icon;
             row.itemIcons[i].enabled = icon != null;
         }

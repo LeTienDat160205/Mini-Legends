@@ -14,6 +14,8 @@ public class LoadingScreen : MonoBehaviour
 
     void Start()
     {
+        // A paused menu or previous match must not suspend loading.
+        Time.timeScale = 1f;
         ShowPickedChampion();
         StartCoroutine(LoadMatchAsync());
     }
@@ -57,7 +59,19 @@ public class LoadingScreen : MonoBehaviour
 
     IEnumerator LoadMatchAsync()
     {
+        if (!Application.CanStreamedLevelBeLoaded(gameSceneName))
+        {
+            Debug.LogError($"LoadingScreen: Scene '{gameSceneName}' is missing from the Scene List.", this);
+            if (progressText != null) progressText.text = "Không tìm thấy màn chơi";
+            yield break;
+        }
         AsyncOperation operation = SceneManager.LoadSceneAsync(gameSceneName);
+        if (operation == null)
+        {
+            Debug.LogError($"LoadingScreen: Could not start loading '{gameSceneName}'.", this);
+            if (progressText != null) progressText.text = "Không thể tải màn chơi";
+            yield break;
+        }
         operation.allowSceneActivation = false;
 
         while (!operation.isDone)
@@ -75,7 +89,7 @@ public class LoadingScreen : MonoBehaviour
                 if (progressBar != null) progressBar.value = 1f;
                 if (progressText != null) progressText.text = "100%";
 
-                yield return new WaitForSeconds(0.5f);
+                yield return new WaitForSecondsRealtime(0.5f);
                 operation.allowSceneActivation = true;
             }
 

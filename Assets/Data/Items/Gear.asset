@@ -15,17 +15,103 @@ MonoBehaviour:
   displayName: "B\xE1nh r\u0103ng nguy\u1EC1n r\u1EE7a"
   icon: {fileID: 6714307783928611684, guid: 31d907c19f484a741ab1b0faa74586b4, type: 3}
   description: "Tr\xF4ng nh\u01B0 m\u1ED9t b\xE1nh r\u0103ng b\xECnh th\u01B0\u1EDDng nh\u01B0ng l\u1EA1i \u1EA9n ch\u1EE9a s\u1EE9c m\u1EA1nh h\u1EAFc \xE1m kh\u1ED5ng l\u1ED3"
-  attack: 70
-  attackSpeed: 0
+  gold: 300
+  attack: 0
+  attackSpeed: 0.05
   attackRange: 0
-  defend: 0
+  defend: 30
   heart: 0
   speed: 0
   cooldownReduction: 200
-  canActive: 1
+  canActive: 0
   activeEffect: 0
   activeValue: 70
   activeDuration: 1
   activeCooldown: 200
   activeDescription: "g\xE2y 100 s\xE1t th\u01B0\u01A1ng cho k\u1EBB \u0111\u1ECBch g\u1EA7n nh\u1EA5t "
-  upgradeTiers: []
+  upgradeTiers:
+  - nameOverride: 
+    icon: {fileID: 0}
+    description: 
+    gold: 200
+    attack: 0
+    attackSpeed: 0.08
+    attackRange: 0
+    defend: 45
+    heart: 0
+    speed: 0
+    cooldownReduction: 0
+    canActive: 0
+    activeEffect: 0
+    activeValue: 0
+    activeDuration: 0
+    activeCooldown: 0
+    activeDescription: 
+  - nameOverride: 
+    icon: {fileID: 0}
+    description: 
+    gold: 200
+    attack: 0
+    attackSpeed: 0.1
+    attackRange: 0
+    defend: 60
+    heart: 0
+    speed: 0
+    cooldownReduction: 0
+    canActive: 0
+    activeEffect: 0
+    activeValue: 0
+    activeDuration: 0
+    activeCooldown: 0
+    activeDescription: 
+  - nameOverride: 
+    icon: {fileID: 0}
+    description: 
+    gold: 300
+    attack: 0
+    attackSpeed: 0.13
+    attackRange: 0
+    defend: 80
+    heart: 0
+    speed: 0
+    cooldownReduction: 0
+    canActive: 0
+    activeEffect: 0
+    activeValue: 0
+    activeDuration: 0
+    activeCooldown: 0
+    activeDescription: 
+  - nameOverride: 
+    icon: {fileID: 0}
+    description: 
+    gold: 300
+    attack: 0
+    attackSpeed: 0.15
+    attackRange: 0
+    defend: 110
+    heart: 0
+    speed: 0.05
+    cooldownReduction: 0
+    canActive: 0
+    activeEffect: 0
+    activeValue: 0
+    activeDuration: 0
+    activeCooldown: 0
+    activeDescription: 
+  - nameOverride: 
+    icon: {fileID: 0}
+    description: 
+    gold: 350
+    attack: 0
+    attackSpeed: 0.2
+    attackRange: 0
+    defend: 180
+    heart: 0
+    speed: 0.1
+    cooldownReduction: 0
+    canActive: 0
+    activeEffect: 0
+    activeValue: 0
+    activeDuration: 0
+    activeCooldown: 0
+    activeDescription: 

@@ -61,6 +61,25 @@ public class InventoryHUD : MonoBehaviour
 
     // Số món đồ đang có
     public int OwnedCount => ownedOrder.Count;
+    public void RestoreItem(ItemData item, int tier)
+    {
+        if (item == null || tier < 0 || tier >= item.TierCount || ownedOrder.Count >= views.Count) return;
+        if (!ownedTier.ContainsKey(item)) ownedOrder.Add(item);
+        ownedTier[item] = tier;
+        Refresh();
+        Changed?.Invoke();
+    }
+
+    public ItemData GetOwnedItem(int index)
+    {
+        return index >= 0 && index < ownedOrder.Count ? ownedOrder[index] : null;
+    }
+
+    public int GetOwnedItemTier(int index)
+    {
+        ItemData item = GetOwnedItem(index);
+        return item != null ? GetOwnedTier(item) : -1;
+    }
 
     // Icon của món thứ "index" theo thứ tự ô (null nếu ô đó trống). Scoreboard dùng để hiện trang bị.
     public Sprite GetOwnedIcon(int index)

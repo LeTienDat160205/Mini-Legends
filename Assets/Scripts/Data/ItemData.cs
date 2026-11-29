@@ -15,7 +15,7 @@ public class ItemData : ScriptableObject
     [TextArea] public string description;
     [Min(0)] public int gold;
     [Min(0f)] public float attack;
-    [Min(0f)] public float attackSpeed;
+    public float attackSpeed;
     [Min(0f)] public float attackRange;
     [Min(0f)] public float defend;
     [Min(0f)] public float heart;
@@ -79,12 +79,12 @@ public class ItemData : ScriptableObject
             icon = t.icon != null ? t.icon : baseTier.icon,
             description = string.IsNullOrWhiteSpace(t.description) ? baseTier.description : t.description,
             gold = t.gold > 0 ? t.gold : baseTier.gold,
-            attack = t.attack > 0f ? t.attack : baseTier.attack,
-            attackSpeed = t.attackSpeed > 0f ? t.attackSpeed : baseTier.attackSpeed,
-            attackRange = t.attackRange > 0f ? t.attackRange : baseTier.attackRange,
-            defend = t.defend > 0f ? t.defend : baseTier.defend,
-            heart = t.heart > 0f ? t.heart : baseTier.heart,
-            speed = t.speed > 0f ? t.speed : baseTier.speed,
+            attack = t.attack,
+            attackSpeed = t.attackSpeed,
+            attackRange = t.attackRange,
+            defend = t.defend,
+            heart = t.heart,
+            speed = t.speed,
             cooldownReduction = t.cooldownReduction > 0f ? t.cooldownReduction : baseTier.cooldownReduction,
 
             // Phẩm gốc có kích hoạt thì các phẩm sau mặc định cũng có.
@@ -122,7 +122,7 @@ public class ItemTier
     [Min(0)] public int gold;
 
     [Min(0f)] public float attack;
-    [Min(0f)] public float attackSpeed;
+    public float attackSpeed;
     [Min(0f)] public float attackRange;
     [Min(0f)] public float defend;
     [Min(0f)] public float heart;

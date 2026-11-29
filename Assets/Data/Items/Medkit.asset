@@ -15,14 +15,15 @@ MonoBehaviour:
   displayName: "H\u1ED9p y t\u1EBF"
   icon: {fileID: -1649853181135544234, guid: 7a2c7d844f224f04da3e6bdb0e9cdb98, type: 3}
   description: "\u0110\u1EEBng \u0111\xE1nh!! t\xF4i ch\u1EC9 l\xE0 m\u1ED9t y t\xE1 @_@ "
+  gold: 300
   attack: 0
   attackSpeed: 0
   attackRange: 0
-  defend: 0
-  heart: 3
-  speed: 2
+  defend: 30
+  heart: 250
+  speed: 0
   cooldownReduction: 120
-  canActive: 1
+  canActive: 0
   activeEffect: 1
   activeValue: 60
   activeDuration: 0
@@ -32,11 +33,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 5889388966059638578, guid: b2f20f6a7afec044fa8730e7e294ff34, type: 3}
     description: 
+    gold: 150
     attack: 0
     attackSpeed: 0
     attackRange: 0
-    defend: 0
-    heart: 0
+    defend: 45
+    heart: 300
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -48,11 +50,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 8903686056190455658, guid: 993d58d25730d3047a129374a94c1289, type: 3}
     description: 
+    gold: 200
     attack: 0
     attackSpeed: 0
     attackRange: 0
-    defend: 0
-    heart: 0
+    defend: 65
+    heart: 500
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -64,11 +67,12 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: 4466356364639392903, guid: 2ad573ef8f194f04c91b32abda7d39d0, type: 3}
     description: 
+    gold: 300
     attack: 0
     attackSpeed: 0
     attackRange: 0
-    defend: 0
-    heart: 0
+    defend: 80
+    heart: 600
     speed: 0
     cooldownReduction: 0
     canActive: 0
@@ -80,12 +84,13 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -493396139376454058, guid: 9cab88d11f89ccd4fbf9cd30948fdf91, type: 3}
     description: 
+    gold: 300
     attack: 0
     attackSpeed: 0
     attackRange: 0
-    defend: 0
-    heart: 0
-    speed: 0
+    defend: 100
+    heart: 650
+    speed: 0.05
     cooldownReduction: 0
     canActive: 0
     activeEffect: 0
@@ -96,12 +101,13 @@ MonoBehaviour:
   - nameOverride: 
     icon: {fileID: -4351534280819603, guid: 4839fdf46fb7ec140a16702693d51c93, type: 3}
     description: 
+    gold: 350
     attack: 0
     attackSpeed: 0
     attackRange: 0
-    defend: 0
-    heart: 0
-    speed: 0
+    defend: 150
+    heart: 800
+    speed: 0.1
     cooldownReduction: 0
     canActive: 0
     activeEffect: 0
