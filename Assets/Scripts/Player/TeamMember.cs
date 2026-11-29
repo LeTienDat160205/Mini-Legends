@@ -10,6 +10,10 @@ public enum Team
 public class TeamMember : MonoBehaviour
 {
     public event System.Action<float> Damaged;
+
+    // Báo khi một TƯỚNG chết: (người chết, vật gây sát thương cuối cùng - có thể null). Scoreboard dùng để đếm hạ gục / bị hạ gục.
+    public static event System.Action<TeamMember, GameObject> Died;
+
     private Stat stat;
     private float currentHeart;
     private HealthBar healthBar;
@@ -159,6 +163,8 @@ public class TeamMember : MonoBehaviour
             if (enemyMovement == null) enemyMovement = GetComponent<EnemyMovement>();
             if (playerMovement != null || enemyMovement != null)
             {
+                Died?.Invoke(this, attacker);
+
                 if (!aiControlled && playerMovement != null && playerMovement.enabled)
                     MatchAnnouncerAudio.Instance?.PlayPlayerDeath();
                 if (playerMovement != null) playerMovement.enabled = false;

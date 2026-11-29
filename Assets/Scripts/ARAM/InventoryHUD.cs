@@ -12,7 +12,8 @@ public class InventoryHUD : MonoBehaviour
     [SerializeField] private RectTransform[] slots;
 
     [Header("Hiển thị")]
-    [SerializeField] private Vector2 iconPadding = new Vector2(6f, 6f);
+    [Tooltip("Thu nhỏ icon vào trong ô (pixel). 0 = icon phủ kín cả ô, viền của icon trở thành viền của ô")]
+    [SerializeField, Min(0f)] private float iconInset = 0f;
 
     private class SlotView
     {
@@ -56,6 +57,17 @@ public class InventoryHUD : MonoBehaviour
     public bool HasRoomFor(ItemData item)
     {
         return ownedTier.ContainsKey(item) || ownedOrder.Count < views.Count;
+    }
+
+    // Số món đồ đang có
+    public int OwnedCount => ownedOrder.Count;
+
+    // Icon của món thứ "index" theo thứ tự ô (null nếu ô đó trống). Scoreboard dùng để hiện trang bị.
+    public Sprite GetOwnedIcon(int index)
+    {
+        if (index < 0 || index >= ownedOrder.Count) return null;
+        ItemData item = ownedOrder[index];
+        return item.GetTier(ownedTier[item]).icon;
     }
 
     private void OnItemPurchased(ItemData item, int boughtTier)
@@ -136,8 +148,8 @@ public class InventoryHUD : MonoBehaviour
             RectTransform rect = (RectTransform)go.transform;
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
-            rect.offsetMin = iconPadding;
-            rect.offsetMax = -iconPadding;
+            rect.offsetMin = new Vector2(iconInset, iconInset);
+            rect.offsetMax = new Vector2(-iconInset, -iconInset);
             view.icon = go.GetComponent<Image>();
         }
         view.icon.raycastTarget = false;
