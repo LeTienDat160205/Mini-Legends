@@ -268,7 +268,7 @@ public class BladeAssasin : MonoBehaviour
         {
             if (hit == null) continue;
             ARAMCombatStructure hitStructure = hit.GetComponentInParent<ARAMCombatStructure>();
-            if (hitStructure != null && hit != hitStructure.BodyCollider) continue;
+            if (hitStructure != null && (hit != hitStructure.BodyCollider || hitStructure.isInvulnerable)) continue;
             Vector2 closest = hit.ClosestPoint(center) - center;
             if (closest.x * closest.x / (radii.x * radii.x) +
                 closest.y * closest.y / (radii.y * radii.y) > 1f) continue;
@@ -725,6 +725,8 @@ public class BladeAssasin : MonoBehaviour
     private void DamageEnemy(TeamMember enemy, float damage)
     {
         if (enemy == null) return;
+        ARAMCombatStructure structure = enemy.GetComponent<ARAMCombatStructure>();
+        if (structure != null && structure.isInvulnerable) return;
         enemy.TakeDamage(damage, gameObject);
         DamagePopup.Create(enemy.transform.position + damagePopupOffset, damage);
     }

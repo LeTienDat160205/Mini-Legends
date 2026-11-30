@@ -27,6 +27,33 @@ public class Inhibitor : MonoBehaviour
         if (firePoint == null) firePoint = transform.Find("FirePoint");
         if (shotAreaVisual == null)
             shotAreaVisual = transform.Find("ShotArea/ShotAreaVisual")?.GetComponent<SpriteRenderer>();
+        if (shotAreaVisual == null)
+        {
+            foreach (SpriteRenderer renderer in GetComponentsInChildren<SpriteRenderer>(true))
+                if (renderer.name == "ShotAreaVisual") { shotAreaVisual = renderer; break; }
+        }
+        if (shotAreaVisual == null)
+        {
+            foreach (CombatDrone turret in FindObjectsByType<CombatDrone>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                foreach (SpriteRenderer renderer in turret.GetComponentsInChildren<SpriteRenderer>(true))
+                {
+                    if (renderer.name != "ShotAreaVisual" || renderer.sprite == null) continue;
+                    GameObject ring = new GameObject("ShotAreaVisual");
+                    ring.transform.SetParent(transform, false);
+                    shotAreaVisual = ring.AddComponent<SpriteRenderer>();
+                    shotAreaVisual.sprite = renderer.sprite;
+                    shotAreaVisual.color = renderer.color;
+                    shotAreaVisual.sortingLayerID = renderer.sortingLayerID;
+                    shotAreaVisual.sortingOrder = renderer.sortingOrder;
+                    float spriteRadius = renderer.sprite.bounds.extents.x;
+                    if (spriteRadius > 0f && Mathf.Abs(transform.lossyScale.x) > 0.001f)
+                        ring.transform.localScale = Vector3.one * (shotRadius / (spriteRadius * Mathf.Abs(transform.lossyScale.x)));
+                    break;
+                }
+                if (shotAreaVisual != null) break;
+            }
+        }
         if (shotAreaVisual != null) shotAreaVisual.enabled = false;
     }
 

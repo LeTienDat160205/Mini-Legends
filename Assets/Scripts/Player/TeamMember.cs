@@ -146,6 +146,9 @@ public class TeamMember : MonoBehaviour
 
     public void TakeDamage(float damage, GameObject attacker)
     {
+        // Turret health lives here, so direct hits must honor structure protection.
+        if (structure != null && structure.structureType == ARAMCombatStructure.StructureType.Turret &&
+            structure.isInvulnerable) return;
         // Nexus / Inhibitor: chuyển hết sang ARAMCombatStructure
         // (tự xử lý bất tử, trừ máu, và gọi màn hình EndGame với Nexus).
         if (forwardsToStructure)

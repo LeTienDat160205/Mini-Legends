@@ -843,6 +843,8 @@ public class GoblinScout : MonoBehaviour
         TeamMember enemy = targetObject.GetComponentInParent<TeamMember>();
         if (enemy == null || enemy == teamMember || !enemy.isActiveAndEnabled || enemy.CurrentHeart <= 0f)
             return;
+        ARAMCombatStructure enemyStructure = enemy.GetComponent<ARAMCombatStructure>();
+        if (enemyStructure != null && enemyStructure.isInvulnerable) return;
 
         if (teamMember.IsEnemy(enemy) && hitEnemies.Add(enemy))
         {

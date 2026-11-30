@@ -4,6 +4,17 @@ using UnityEngine.SceneManagement;
 
 public class SettingsMenuActions : MonoBehaviour
 {
+    public void ExitGame()
+    {
+        Time.timeScale = 1f;
+        PlayerPrefs.Save();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
     public void ExitMatch()
     {
         // Dat lai toc do game binh thuong

@@ -51,6 +51,7 @@ public class FrozenMenuUI : MonoBehaviour
     [Range(0f, 1f)] public float videoDarkening = .48f;
     [Header("Generated UI")]
     [SerializeField, HideInInspector] private RectTransform root;
+    [SerializeField] private Sprite settingsIcon;
     [SerializeField, HideInInspector] private RawImage videoImage;
     [SerializeField, HideInInspector] private Image stillImage;
     [SerializeField, HideInInspector] private Image dimmer;
@@ -59,6 +60,7 @@ public class FrozenMenuUI : MonoBehaviour
     [SerializeField, HideInInspector] private Image[] navHighlights = new Image[4];
     [SerializeField, HideInInspector] private CanvasGroup[] panes = new CanvasGroup[4];
     private int tab;
+    private GameObject menuSettingsPanel;
     private readonly List<GameObject> generated = new List<GameObject>();
     private VideoPlayer videoPlayer;
     private CanvasGroup fadeIn;
@@ -179,6 +181,7 @@ public class FrozenMenuUI : MonoBehaviour
         }
         if (root == null) BuildUI();
         Bind();
+        BindMenuSettings();
         EnsurePageEmblems();
         EnsurePlayExtras();
         SetupVideo();
@@ -320,6 +323,70 @@ public class FrozenMenuUI : MonoBehaviour
         {
             Button b = tutorialButton.GetComponent<Button>();
             if (b != null) { b.onClick.RemoveAllListeners(); b.onClick.AddListener(OpenTutorial); }
+        }
+    }
+
+    private void BindMenuSettings()
+    {
+        if (root == null) return;
+        Transform panel = root.Find("SettingsPanel");
+        Transform trigger = root.Find("SettingsButton");
+        if (panel == null) return;
+        menuSettingsPanel = panel.gameObject;
+        if (trigger != null) trigger.gameObject.SetActive(false);
+        Transform gear = root.Find("MenuGearButton");
+        if (gear == null)
+        {
+            GameObject go = new GameObject("MenuGearButton", typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(root, false);
+            RectTransform rect = go.GetComponent<RectTransform>();
+            rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one;
+            rect.anchoredPosition = new Vector2(-45f, -45f);
+            rect.sizeDelta = new Vector2(68f, 68f);
+            Image image = go.GetComponent<Image>();
+            image.sprite = settingsIcon != null ? settingsIcon : trigger?.GetComponent<Image>()?.sprite;
+            image.color = Color.white;
+            image.preserveAspect = true;
+            go.GetComponent<Button>().targetGraphic = image;
+            gear = go.transform;
+        }
+        gear.gameObject.SetActive(true);
+        gear.SetAsLastSibling();
+        Button open = gear.GetComponent<Button>();
+        foreach (Slider slider in panel.GetComponentsInChildren<Slider>(true))
+        {
+            string key = slider.name == "MasterVolumeSlider" ? "MasterVolume" :
+                slider.name == "MusicVolumeSlider" ? "MusicVolume" :
+                slider.name == "SFXVolumeSlider" ? "SFXVolume" : null;
+            if (key == null) continue;
+            slider.SetValueWithoutNotify(PlayerPrefs.GetFloat(key, 1f));
+            slider.onValueChanged.RemoveAllListeners();
+            string setting = key;
+            slider.onValueChanged.AddListener(value =>
+            {
+                PlayerPrefs.SetFloat(setting, value);
+                if (setting == "MasterVolume") AudioListener.volume = value;
+                if (setting == "MusicVolume")
+                    foreach (AudioSource source in GetComponents<AudioSource>()) source.volume = value;
+            });
+        }
+        AudioListener.volume = PlayerPrefs.GetFloat("MasterVolume", 1f);
+        foreach (AudioSource source in GetComponents<AudioSource>())
+            source.volume = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        if (open != null)
+        {
+            open.onClick.RemoveAllListeners();
+            open.onClick.AddListener(() => menuSettingsPanel.SetActive(!menuSettingsPanel.activeSelf));
+        }
+        Button quit = panel.Find("ExitGameButton")?.GetComponent<Button>();
+        if (quit != null)
+        {
+            quit.onClick.RemoveAllListeners();
+            SettingsMenuActions actions = quit.GetComponent<SettingsMenuActions>();
+            if (actions != null && quit.onClick.GetPersistentEventCount() == 0)
+                quit.onClick.AddListener(actions.ExitGame);
+            TextMeshProUGUI caption = quit.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (caption != null) caption.text = "THOÁT GAME";
         }
     }
 

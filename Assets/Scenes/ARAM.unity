@@ -1322,19 +1322,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
---- !u!114 &47880219
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 47880214}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e6e45fa902e4c40bc778e331fd70124, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  settingsPanel: {fileID: 25647777}
 --- !u!114 &47880217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1373,6 +1360,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 47880214}
   m_CullTransparentMesh: 1
+--- !u!114 &47880219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47880214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6e45fa902e4c40bc778e331fd70124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  settingsPanel: {fileID: 25647777}
 --- !u!1 &56262358
 GameObject:
   m_ObjectHideFlags: 0
@@ -4228,7 +4228,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 520842348, guid: 8f0c88d88151f714d8054128e016052a, type: 3}
+  m_Sprite: {fileID: 8434731216789179762, guid: cc924da20daa86f48bfd9292adbb0519, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

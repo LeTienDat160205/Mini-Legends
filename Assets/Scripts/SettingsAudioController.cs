@@ -20,9 +20,9 @@ public class SettingsAudioController : MonoBehaviour
         float sfx = PlayerPrefs.GetFloat("SFXVolume", 1f);
 
         // Lay gia tri da luu
-        masterSlider.SetValueWithoutNotify(master);
-        musicSlider.SetValueWithoutNotify(music);
-        sfxSlider.SetValueWithoutNotify(sfx);
+        if (masterSlider != null) masterSlider.SetValueWithoutNotify(master);
+        if (musicSlider != null) musicSlider.SetValueWithoutNotify(music);
+        if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(sfx);
 
         // Ap dung am luong
         SetMasterVolume(master);
@@ -30,9 +30,9 @@ public class SettingsAudioController : MonoBehaviour
         SetSFXVolume(sfx);
 
         // Lang nghe khi keo thanh
-        masterSlider.onValueChanged.AddListener(SetMasterVolume);
-        musicSlider.onValueChanged.AddListener(SetMusicVolume);
-        sfxSlider.onValueChanged.AddListener(SetSFXVolume);
+        if (masterSlider != null) masterSlider.onValueChanged.AddListener(SetMasterVolume);
+        if (musicSlider != null) musicSlider.onValueChanged.AddListener(SetMusicVolume);
+        if (sfxSlider != null) sfxSlider.onValueChanged.AddListener(SetSFXVolume);
     }
 
     public void SetMasterVolume(float value)
@@ -51,7 +51,7 @@ public class SettingsAudioController : MonoBehaviour
 
     public void SetSFXVolume(float value)
     {
-        foreach (AudioSource source in sfxSources)
+        foreach (AudioSource source in sfxSources ?? System.Array.Empty<AudioSource>())
         {
             if (source != null)
                 source.volume = value;
