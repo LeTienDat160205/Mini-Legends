@@ -29656,6 +29656,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 758ce3294345f9e46955d72aa557d376, type: 2}
   - {fileID: 11400000, guid: 71df0109da00b0449bda449a7542761a, type: 2}
   - {fileID: 11400000, guid: afd35745df29e7c41b2fb70a1e5a4e99, type: 2}
+  - {fileID: 11400000, guid: 5a01046006371794488c2b84b37f6960, type: 2}
   buyButton: {fileID: 1503940630}
   buyButtonText: {fileID: 0}
   buyLabel: Mua

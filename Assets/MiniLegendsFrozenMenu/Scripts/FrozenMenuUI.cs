@@ -32,6 +32,10 @@ public class FrozenMenuUI : MonoBehaviour
     [Tooltip("Drag sprites in the same order as Database > Champions. Each sprite is used for that character's PortraitSprite.")]
     [SerializeField] private List<Sprite> championPortraits = new List<Sprite>();
 
+    [Header("Match history result font")]
+    [Tooltip("Gán TMP Font Asset đậm kiểu serif (VD: Cinzel Bold, Trajan Bold). Để trống sẽ dùng phông mặc định.")]
+    [SerializeField] private TMP_FontAsset resultFont;
+
     private Sprite GetChampionPortrait(int index, ChampionData champion)
     {
         if (index >= 0 && index < championPortraits.Count && championPortraits[index] != null)
@@ -102,9 +106,11 @@ public class FrozenMenuUI : MonoBehaviour
         public Vector2 cardIconSize = new Vector2(265f, 245f);
         public Vector2 leftCardOffset = Vector2.zero;
         public Vector2 rightCardOffset = Vector2.zero;
-        [TextArea(2, 5)] public string aramHoverDescription =
+        [TextArea(2, 5)]
+        public string aramHoverDescription =
             "3v3 ARAM • Một đường giao tranh\n1 người chơi và 5 AI. Phá hủy Nexus địch để giành chiến thắng.";
-        [TextArea(2, 5)] public string tutorialHoverDescription =
+        [TextArea(2, 5)]
+        public string tutorialHoverDescription =
             "Khám phá cách di chuyển, đánh thường và sử dụng kỹ năng Q/E\ntrước khi bước vào chiến trường ARAM.";
         [Range(1f, 15f)] public float hoverFadeSpeed = 7f;
 
@@ -143,7 +149,8 @@ public class FrozenMenuUI : MonoBehaviour
 
     [Header("Equipment tier rarity (Inspector)")]
     [Tooltip("Index 0 = phẩm 0, index 1 = phẩm 1, ...")]
-    [SerializeField] private RarityRank[] rarityByTier = {
+    [SerializeField]
+    private RarityRank[] rarityByTier = {
         RarityRank.Common, RarityRank.Uncommon, RarityRank.Rare,
         RarityRank.Epic, RarityRank.Legendary, RarityRank.Mythic, RarityRank.Mythic
     };
@@ -158,7 +165,7 @@ public class FrozenMenuUI : MonoBehaviour
     [Header("Champion portrait border removal")]
     [Tooltip("Viền bạc nằm trong Sprite chân dung gốc. Bật để crop bốn cạnh, không thay đổi file Sprite.")]
     [SerializeField] private bool cropPortraitFrame = true;
-    [Range(0f, .24f)] [SerializeField] private float portraitCrop = .14f;
+    [Range(0f, .24f)][SerializeField] private float portraitCrop = .14f;
 
     private bool pagesBound;
     private bool page1Ready;
@@ -170,11 +177,13 @@ public class FrozenMenuUI : MonoBehaviour
     {
         if (!Application.isEditor && !PlayerPrefs.HasKey("MiniLegends.FirstLaunch.v1"))
         {
-            if (Application.CanStreamedLevelBeLoaded(tutorialScene))
+            if (Application.CanStreamedLevelBeLoaded(tutorialScene) &&
+                Application.CanStreamedLevelBeLoaded(championSelectScene))
             {
                 PlayerPrefs.SetInt("MiniLegends.FirstLaunch.v1", 1);
                 PlayerPrefs.Save();
-                SceneManager.LoadScene(tutorialScene);
+                // Lần đầu mở game: cũng đi qua màn chọn tướng rồi mới vào Tutorial
+                GameModeSession.StartTutorial(championSelectScene, tutorialScene);
                 return;
             }
             Debug.LogError("TutorialScene is missing from the build Scene List.");
@@ -530,8 +539,13 @@ public class FrozenMenuUI : MonoBehaviour
                 "'. Add the scene to File > Build Profiles > Scene List and enable its checkbox.", this);
             return;
         }
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(target);
+        if (!Application.CanStreamedLevelBeLoaded(championSelectScene))
+        {
+            Debug.LogError("FrozenMenu: Add scene '" + championSelectScene + "' to Build Profiles > Scene List.", this);
+            return;
+        }
+        // Hướng dẫn: Menu -> chọn tướng (SelectionSceneAuto) -> TutorialScene
+        GameModeSession.StartTutorial(championSelectScene, target);
     }
 
     private void ShowTab(int index)
@@ -1219,6 +1233,40 @@ public class FrozenMenuUI : MonoBehaviour
     }
     private static void AddStat(List<string> target, string key, float value) { if (Mathf.Abs(value) > .0001f) target.Add($"{key}: +{value:0.##}"); }
 
+    // ------------------------------------------------------------------
+    // Lịch sử đấu: mỗi trận thu gọn chỉ hiện dòng của người chơi,
+    // nhấn vào để mở bảng chi tiết đủ 2 đội.
+    // ------------------------------------------------------------------
+    private readonly HashSet<int> expandedMatches = new HashSet<int>();
+    private static Sprite circleSprite;
+
+    // Bảng màu mới: nền xanh đen, vàng ấm làm điểm nhấn, màu đội giảm độ bão hòa.
+    private static readonly Color HistBlueRow = new Color(.17f, .29f, .56f, .85f);
+    private static readonly Color HistRedRow = new Color(.55f, .18f, .26f, .85f);
+    private static readonly Color HistBlueAccent = new Color(.31f, .55f, 1f, 1f);   // #4F8CFF
+    private static readonly Color HistRedAccent = new Color(.94f, .34f, .42f, 1f);  // #F0566A
+    private static readonly Color HistSlot = new Color(.06f, .09f, .16f, .85f);
+    private static readonly Color HistYou = new Color(.49f, .91f, .72f, 1f);        // mint #7EE8B8
+    private static readonly Color HistGold = new Color(.91f, .76f, .42f, 1f);       // #E8C26A
+    private static readonly Color HistHeader = new Color(.52f, .58f, .68f, 1f);     // #8593AB
+    private static readonly Color HistStat = new Color(.78f, .81f, .87f, 1f);
+    private static readonly Color HistModeText = new Color(.50f, .71f, .85f, 1f);   // #7FB4D8
+    private static readonly Color HistCardBg = new Color(.047f, .075f, .133f, .92f);// #0C1322
+    private static Sprite rowGradientSprite;
+
+    // Màu viền + chữ kết quả
+    private static readonly Color HistWinStart = new Color(.91f, .76f, .42f, 1f);   // vàng ấm
+    private static readonly Color HistWinEnd = new Color(.72f, .57f, .29f, 1f);     // vàng đồng
+    private static readonly Color HistLoseRed = new Color(.94f, .34f, .42f, 1f);  // đỏ
+    private static readonly Color HistLoseGray = new Color(.52f, .57f, .67f, 1f); // xám xanh
+
+    private static Sprite winBorderSprite, loseBorderSprite, cardFillSprite;
+
+    // Cột (toạ độ x trong thẻ trận rộng 1330)
+    private const float ColPortrait = 18f, ColName = 96f, ColLevel = 470f, ColKills = 585f,
+        ColDeaths = 715f, ColGold = 850f, ColItems = 1000f;
+    private const float HistRowH = 76f, HistRowGap = 6f, HistHeaderH = 34f, HistTopH = 38f;
+
     private void PopulateHistory()
     {
         ClearDynamic(3);
@@ -1229,7 +1277,9 @@ public class FrozenMenuUI : MonoBehaviour
         RefreshMatchHistory();
     }
 
-    private void RefreshMatchHistory()
+    private void RefreshMatchHistory() => RefreshMatchHistory(false);
+
+    private void RefreshMatchHistory(bool keepScroll)
     {
         if (panes[3] == null) return;
         Transform rows = panes[3].transform.Find("HistoryRows");
@@ -1255,6 +1305,7 @@ public class FrozenMenuUI : MonoBehaviour
         }
         else content = viewport.Find("Content") as RectTransform;
         if (content == null) return;
+        float oldScrollY = content.anchoredPosition.y;
         for (int i = content.childCount - 1; i >= 0; i--)
             SafeDestroy(content.GetChild(i).gameObject);
 
@@ -1265,45 +1316,408 @@ public class FrozenMenuUI : MonoBehaviour
                 29, White, 24, 25, 1290, 100);
             return;
         }
-        const float cardHeight = 265f;
-        const float gap = 12f;
-        content.sizeDelta = new Vector2(1355f, Mathf.Max(750f, history.Count * (cardHeight + gap)));
+
+        const float gap = 14f;
+        float y = 0f;
         for (int i = 0; i < history.Count; i++)
+            y += BuildMatchCard(content, history[i], i, y) + gap;
+        content.sizeDelta = new Vector2(1355f, Mathf.Max(750f, y));
+
+        ScrollRect historyScroll = rows.GetComponent<ScrollRect>();
+        if (keepScroll)
         {
-            ARAMMatchHistory.MatchEntry e = history[i];
-            float y = i * (cardHeight + gap);
-            Panel(content, 0, y, 1330, cardHeight, .85f);
-            string result = e.victory ? "CHIẾN THẮNG" : "THẤT BẠI";
-            string score = e.champions != null && e.champions.Count > 0
-                ? $"    Tỷ số: {e.blueScore} - {e.redScore}" : "";
-            Label("Result_" + i, content,
-                $"{result}    {e.mode}    {e.utcTime}    {e.durationSeconds / 60}p {e.durationSeconds % 60}s{score}",
-                23, e.victory ? Ice : Gold, 18, y + 10, 1290, 42, TextAlignmentOptions.Left, FontStyles.Bold);
-            if (e.champions == null || e.champions.Count == 0)
+            float maxY = Mathf.Max(0f, content.sizeDelta.y - viewport.rect.height);
+            content.anchoredPosition = new Vector2(content.anchoredPosition.x, Mathf.Clamp(oldScrollY, 0f, maxY));
+        }
+        else if (historyScroll != null) historyScroll.verticalNormalizedPosition = 1f;
+    }
+
+    // Sprite bo góc 9-slice, gradient ngang được nướng sẵn vào texture.
+    // ring = true: chỉ vẽ viền (rỗng giữa); ring = false: tô đặc (dùng làm nền thẻ).
+    private static Sprite MakeRoundedSprite(Color left, Color right, bool ring)
+    {
+        const int w = 256, h = 64, radius = 14, thick = 3;
+        Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Bilinear;
+        Color32[] px = new Color32[w * h];
+        Vector2 half = new Vector2(w * .5f, h * .5f);
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
             {
-                Label("Legacy_" + i, content, e.champion, 20, White, 22, y + 70, 1260, 45);
-                continue;
+                Vector2 p = new Vector2(x + .5f, y + .5f) - half;
+                Vector2 q = new Vector2(Mathf.Abs(p.x), Mathf.Abs(p.y)) - (half - new Vector2(radius, radius));
+                float dist = new Vector2(Mathf.Max(q.x, 0f), Mathf.Max(q.y, 0f)).magnitude
+                           + Mathf.Min(Mathf.Max(q.x, q.y), 0f) - radius;
+                float a = Mathf.Clamp01(.5f - dist);
+                if (ring) a *= Mathf.Clamp01(dist + thick + .5f);
+                Color c = ring ? Color.Lerp(left, right, x / (float)(w - 1)) : Color.white;
+                px[y * w + x] = new Color32((byte)(c.r * 255f), (byte)(c.g * 255f), (byte)(c.b * 255f), (byte)(a * 255f));
             }
-            Label("Blue_" + i, content, "ĐỘI XANH", 19, Ice, 22, y + 52, 620, 32);
-            Label("Red_" + i, content, "ĐỘI ĐỎ", 19, Gold, 675, y + 52, 620, 32);
-            int blue = 0, red = 0;
-            foreach (ARAMMatchHistory.ChampionEntry champion in e.champions)
+        tex.SetPixels32(px);
+        tex.Apply();
+        return Sprite.Create(tex, new UnityEngine.Rect(0, 0, w, h), new Vector2(.5f, .5f), 100f,
+            0, SpriteMeshType.FullRect, new Vector4(radius, radius, radius, radius));
+    }
+
+    private static Sprite GetBorderSprite(bool victory)
+    {
+        if (victory)
+        {
+            if (winBorderSprite == null) winBorderSprite = MakeRoundedSprite(HistWinStart, HistWinEnd, true);
+            return winBorderSprite;
+        }
+        if (loseBorderSprite == null) loseBorderSprite = MakeRoundedSprite(HistLoseRed, HistLoseGray, true);
+        return loseBorderSprite;
+    }
+
+    // Gradient ngang: đặc ở trái, mờ dần sang phải (nhân với màu của Image).
+    private static Sprite GetRowGradientSprite()
+    {
+        if (rowGradientSprite != null) return rowGradientSprite;
+        const int w = 128, h = 4;
+        Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Bilinear;
+        Color32[] px = new Color32[w * h];
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+                px[y * w + x] = new Color32(255, 255, 255, (byte)(Mathf.Lerp(1f, .3f, x / (float)(w - 1)) * 255f));
+        tex.SetPixels32(px);
+        tex.Apply();
+        rowGradientSprite = Sprite.Create(tex, new UnityEngine.Rect(0, 0, w, h), new Vector2(.5f, .5f), 100f);
+        return rowGradientSprite;
+    }
+
+    private static Sprite GetCardFillSprite()
+    {
+        if (cardFillSprite == null) cardFillSprite = MakeRoundedSprite(Color.white, Color.white, false);
+        return cardFillSprite;
+    }
+
+    // Viền bo góc phủ lên thẻ trận (không chặn click).
+    // Thắng: vàng gold -> cam. Thua: đỏ -> xám.
+    private void BuildMatchBorder(RectTransform card, bool victory, bool expanded)
+    {
+        Image border = Rect("Border", card, 0, 0, 1330, 10).gameObject.AddComponent<Image>();
+        Stretch(border.rectTransform);
+        border.sprite = GetBorderSprite(victory);
+        border.type = Image.Type.Sliced;
+        border.color = new Color(1f, 1f, 1f, expanded ? 1f : .9f);
+        border.raycastTarget = false;
+    }
+
+    // Chữ kết quả: phông đậm, màu chạy theo viền, có viền tối.
+    private TextMeshProUGUI BuildResultTitle(RectTransform card, bool victory)
+    {
+        TextMeshProUGUI t = Label("ResultTitle", card, victory ? "CHIẾN THẮNG" : "THẤT BẠI",
+            27, Color.white, 18, 3, 280, 36, TextAlignmentOptions.Left, FontStyles.Bold);
+        t.overflowMode = TextOverflowModes.Overflow;
+        t.textWrappingMode = TextWrappingModes.NoWrap;
+        if (resultFont != null) t.font = resultFont;
+
+        Color a = victory ? HistWinStart : HistLoseRed;
+        Color b = victory ? HistWinEnd : HistLoseGray;
+        t.enableVertexGradient = true;
+        t.colorGradient = new VertexGradient(a, b, a, b);   // trái -> phải giống viền
+
+        t.outlineWidth = .22f;
+        t.outlineColor = new Color32(40, 22, 6, 255);
+        return t;
+    }
+
+    // Dựng một thẻ trận, trả về chiều cao của thẻ.
+    private float BuildMatchCard(RectTransform content, ARAMMatchHistory.MatchEntry e, int index, float y)
+    {
+        bool hasDetail = e.champions != null && e.champions.Count > 0;
+        bool expanded = hasDetail && expandedMatches.Contains(index);
+
+        // Thứ tự: đội xanh (người chơi lên đầu) rồi đội đỏ.
+        List<ARAMMatchHistory.ChampionEntry> blue = new List<ARAMMatchHistory.ChampionEntry>();
+        List<ARAMMatchHistory.ChampionEntry> red = new List<ARAMMatchHistory.ChampionEntry>();
+        ARAMMatchHistory.ChampionEntry me = null;
+        if (hasDetail)
+        {
+            foreach (ARAMMatchHistory.ChampionEntry c in e.champions)
             {
-                if (champion == null) continue;
-                bool isBlue = champion.team == "Blue";
-                int row = isBlue ? blue++ : red++;
-                if (row >= 3) continue;
-                string equipment = champion.items != null && champion.items.Count > 0
-                    ? string.Join(", ", champion.items) : "Chưa có trang bị";
-                string title = $"{champion.name}{(champion.localPlayer ? " (Bạn)" : "")}  Lv.{champion.level}  Vàng: {champion.gold}  K/D: {champion.kills}/{champion.deaths}";
-                float x = isBlue ? 22f : 675f;
-                float rowY = y + 84f + row * 59f;
-                Label("Champion_" + i + "_" + (isBlue ? "B" : "R") + row, content,
-                    title + "\nTrang bị: " + equipment, 17, White, x, rowY, 625, 56);
+                if (c == null) continue;
+                if (c.localPlayer && me == null) me = c;
+                if (c.team == "Blue") { if (c.localPlayer) blue.Insert(0, c); else blue.Add(c); }
+                else red.Add(c);
+            }
+            if (me == null && blue.Count > 0) me = blue[0];
+        }
+
+        List<ARAMMatchHistory.ChampionEntry> shown = new List<ARAMMatchHistory.ChampionEntry>();
+        if (expanded) { shown.AddRange(blue); shown.AddRange(red); }
+        else if (me != null) shown.Add(me);
+
+        float height = hasDetail
+            ? HistTopH + HistHeaderH + shown.Count * (HistRowH + HistRowGap) + 8f
+            : HistTopH + 60f;
+
+        RectTransform card = Rect("Match_" + index, content, 0, y, 1330, height);
+        Image bg = card.gameObject.AddComponent<Image>();
+        bg.sprite = GetCardFillSprite();
+        bg.type = Image.Type.Sliced;
+        bg.color = HistCardBg;
+
+        // Viền bo góc: thắng vàng -> cam, thua đỏ -> xám
+        BuildMatchBorder(card, e.victory, expanded);
+
+        // Dòng trên cùng: chữ kết quả (phông riêng) + chế độ, thời gian
+        BuildResultTitle(card, e.victory);
+        string score = hasDetail ? $"   •   {e.blueScore} - {e.redScore}" : "";
+        Label("Result", card,
+            $"{e.mode}   •   {e.utcTime}   •   {e.durationSeconds / 60}p {e.durationSeconds % 60}s{score}",
+            19, e.victory ? HistModeText : HistGold, 270, 8, 790, 30, TextAlignmentOptions.Left, FontStyles.Bold);
+
+        if (!hasDetail)
+        {
+            Label("Legacy", card, e.champion, 20, White, 22, HistTopH + 8, 1260, 45);
+            return height;
+        }
+
+        Label("Toggle", card, expanded ? "Thu gọn" : "Xem chi tiết", 17, HistHeader,
+            1080, 8, 232, 28, TextAlignmentOptions.Right, FontStyles.Italic);
+
+        // Hàng tiêu đề cột
+        float hy = HistTopH;
+        Label("H_Champ", card, "CHAMPION", 20, HistHeader, ColName - 10, hy, 300, HistHeaderH, TextAlignmentOptions.Left, FontStyles.Bold);
+        Label("H_Level", card, "LEVEL", 20, HistHeader, ColLevel, hy, 110, HistHeaderH, TextAlignmentOptions.Center, FontStyles.Bold);
+        Label("H_Kills", card, "KILLS", 20, HistHeader, ColKills, hy, 120, HistHeaderH, TextAlignmentOptions.Center, FontStyles.Bold);
+        Label("H_Deaths", card, "DEATHS", 20, HistHeader, ColDeaths, hy, 130, HistHeaderH, TextAlignmentOptions.Center, FontStyles.Bold);
+        Label("H_Gold", card, "GOLD", 20, HistHeader, ColGold, hy, 120, HistHeaderH, TextAlignmentOptions.Center, FontStyles.Bold);
+        Label("H_Items", card, "ITEMS", 20, HistHeader, ColItems + 4, hy, 200, HistHeaderH, TextAlignmentOptions.Left, FontStyles.Bold);
+
+        float rowY = HistTopH + HistHeaderH;
+        for (int r = 0; r < shown.Count; r++)
+        {
+            BuildHistoryRow(card, shown[r], r, rowY);
+            rowY += HistRowH + HistRowGap;
+        }
+
+        // Nhấn vào thẻ để mở / thu gọn chi tiết
+        Button toggle = card.gameObject.AddComponent<Button>();
+        toggle.targetGraphic = bg;
+        ColorBlock cb = toggle.colors;
+        cb.normalColor = Color.white; cb.highlightedColor = new Color(1.15f, 1.15f, 1.25f, 1f);
+        cb.pressedColor = new Color(.85f, .9f, 1f, 1f); cb.selectedColor = Color.white; cb.fadeDuration = .1f;
+        toggle.colors = cb;
+        toggle.onClick.AddListener(() =>
+        {
+            if (!expandedMatches.Remove(index)) expandedMatches.Add(index);
+            RefreshMatchHistory(true);
+        });
+        return height;
+    }
+
+    private void BuildHistoryRow(RectTransform card, ARAMMatchHistory.ChampionEntry c, int r, float y)
+    {
+        bool isBlue = c.team == "Blue";
+        RectTransform row = Rect("Row_" + r, card, 10, y, 1310, HistRowH);
+        Image rowBg = row.gameObject.AddComponent<Image>();
+        rowBg.sprite = GetRowGradientSprite();
+        rowBg.color = isBlue ? HistBlueRow : HistRedRow;
+        rowBg.raycastTarget = false;
+
+        // Vạch màu đội ở mép trái
+        Image accent = Rect("Accent", row, 0, 6, 4, HistRowH - 12).gameObject.AddComponent<Image>();
+        accent.color = isBlue ? HistBlueAccent : HistRedAccent; accent.raycastTarget = false;
+
+        // Hàng của người chơi: viền mint
+        if (c.localPlayer)
+        {
+            Outline you = row.gameObject.AddComponent<Outline>();
+            you.effectColor = new Color(HistYou.r, HistYou.g, HistYou.b, .9f);
+            you.effectDistance = new Vector2(1.5f, -1.5f);
+        }
+
+        // Ảnh tướng tròn có viền vàng
+        Image ring = Rect("Ring", row, ColPortrait - 10, 6, 64, 64).gameObject.AddComponent<Image>();
+        ring.sprite = GetCircleSprite(); ring.color = HistGold; ring.raycastTarget = false;
+        Image mask = Rect("Mask", ring.transform, 4, 4, 56, 56).gameObject.AddComponent<Image>();
+        mask.sprite = GetCircleSprite(); mask.raycastTarget = false;
+        mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+        Image portrait = Rect("Portrait", mask.transform, 0, 0, 56, 56).gameObject.AddComponent<Image>();
+        Stretch(portrait.rectTransform);
+        portrait.sprite = FindChampionPortrait(c.name);
+        portrait.color = portrait.sprite != null ? Color.white : new Color(.2f, .25f, .35f, 1f);
+        portrait.preserveAspect = false; portrait.raycastTarget = false;
+
+        string name = c.localPlayer ? $"{c.name} (You)" : c.name;
+        Label("Name", row, name, 24, c.localPlayer ? HistYou : White, ColName - 10, 0, 360, HistRowH,
+            TextAlignmentOptions.Left, FontStyles.Bold);
+        Label("Level", row, c.level.ToString(), 24, White, ColLevel - 10, 0, 110, HistRowH, TextAlignmentOptions.Center, FontStyles.Bold);
+        Label("Kills", row, c.kills.ToString(), 26, White, ColKills - 10, 0, 120, HistRowH, TextAlignmentOptions.Center, FontStyles.Bold);
+        Label("Deaths", row, c.deaths.ToString(), 26, HistStat, ColDeaths - 10, 0, 130, HistRowH, TextAlignmentOptions.Center, FontStyles.Bold);
+        Label("Gold", row, c.gold.ToString(), 24, HistGold, ColGold - 10, 0, 120, HistRowH, TextAlignmentOptions.Center, FontStyles.Bold);
+
+        // 4 ô trang bị
+        const int slots = 4;
+        const float slotSize = 58f, slotGap = 8f;
+        for (int s = 0; s < slots; s++)
+        {
+            float sx = ColItems - 10 + s * (slotSize + slotGap);
+            Image slot = Rect("Slot" + s, row, sx, (HistRowH - slotSize) * .5f, slotSize, slotSize).gameObject.AddComponent<Image>();
+            slot.color = HistSlot; slot.raycastTarget = false;
+
+            string itemName = c.items != null && s < c.items.Count ? c.items[s] : null;
+            if (string.IsNullOrEmpty(itemName)) continue;
+
+            Image tile = Rect("Tile", slot.transform, 3, 3, slotSize - 6, slotSize - 6).gameObject.AddComponent<Image>();
+            tile.color = new Color(.10f, .14f, .24f, 1f); tile.raycastTarget = false;
+            Outline o = tile.gameObject.AddComponent<Outline>();
+            o.effectColor = new Color(.36f, .42f, .59f, .9f); o.effectDistance = new Vector2(1.5f, -1.5f);
+
+            Sprite icon = FindItemIcon(itemName);
+            if (icon != null) Icon(tile.transform, icon, 5, 5, slotSize - 16, slotSize - 16);
+            else
+            {
+                TextMeshProUGUI t = Label("ItemName", tile.transform, itemName, 11, White, 2, 2, slotSize - 10, slotSize - 10,
+                    TextAlignmentOptions.Center);
+                t.enableAutoSizing = true; t.fontSizeMin = 8f; t.fontSizeMax = 12f;
             }
         }
-        ScrollRect historyScroll = rows.GetComponent<ScrollRect>();
-        if (historyScroll != null) historyScroll.verticalNormalizedPosition = 1f;
+    }
+
+    private Sprite FindChampionPortrait(string championName)
+    {
+        if (string.IsNullOrEmpty(championName) || database == null || database.champions == null) return null;
+        string key = championName.Trim();
+        for (int i = 0; i < database.champions.Count; i++)
+        {
+            FrozenMenuData.ChampionEntry entry = database.champions[i];
+            if (entry == null || entry.champion == null) continue;
+            if (string.Equals(entry.champion.displayName, key, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(entry.champion.name, key, StringComparison.OrdinalIgnoreCase))
+                return GetChampionPortrait(i, entry.champion);
+        }
+        return null;
+    }
+
+    // Chuẩn hóa tên để so khớp: Unicode NFC, bỏ hậu tố "(...)", không phân biệt hoa thường.
+    private static string NormItemName(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return "";
+        s = s.Normalize(System.Text.NormalizationForm.FormC).Trim();
+        int p = s.IndexOf('(');
+        if (p > 0) s = s.Substring(0, p).Trim();
+        return s.ToLowerInvariant();
+    }
+
+    // Đọc số phẩm từ tên lưu, ví dụ "Rìu (Phẩm 2)" -> 2. Không có -> -1.
+    private static int ParseTierFromName(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return -1;
+        System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(
+            s, @"(?:phẩm|phâm|tier)\s*(\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        return m.Success && int.TryParse(m.Groups[1].Value, out int v) ? v : -1;
+    }
+
+    // Icon của phẩm: ưu tiên tier.icon, không có mới dùng icon gốc.
+    private static Sprite ItemAnyIcon(ItemData item, int tierIndex)
+    {
+        if (item == null) return null;
+        int count = item.TierCount;
+        if (count > 0)
+        {
+            int t = Mathf.Clamp(tierIndex, 0, count - 1);
+            Sprite s = item.GetTier(t).icon;
+            if (s != null) return s;
+            s = item.GetTier(0).icon;
+            if (s != null) return s;
+        }
+        if (item.icon != null) return item.icon;
+        for (int t = 0; t < count; t++)
+        {
+            Sprite s = item.GetTier(t).icon;
+            if (s != null) return s;
+        }
+        return null;
+    }
+
+    private Sprite FindItemIcon(string itemName)
+    {
+        if (string.IsNullOrEmpty(itemName) || database == null || database.items == null) return null;
+        string full = itemName.Normalize(System.Text.NormalizationForm.FormC).Trim();
+        string key = NormItemName(itemName);
+        int parsedTier = Mathf.Max(0, ParseTierFromName(itemName));
+
+        // 1) Khớp chính xác tên theo phẩm -> icon đúng phẩm đó.
+        foreach (ItemData item in database.items)
+        {
+            if (item == null) continue;
+            for (int t = 0; t < item.TierCount; t++)
+            {
+                string tierName = item.GetDisplayName(t);
+                if (!string.IsNullOrEmpty(tierName) &&
+                    string.Equals(tierName.Normalize(System.Text.NormalizationForm.FormC).Trim(),
+                        full, StringComparison.OrdinalIgnoreCase))
+                {
+                    Sprite s = ItemAnyIcon(item, t);
+                    if (s != null) return s;
+                }
+            }
+        }
+
+        // 2) Khớp theo tên gốc, lấy icon theo số phẩm đọc được (mặc định phẩm 0).
+        foreach (ItemData item in database.items)
+        {
+            if (item == null) continue;
+            if (NormItemName(item.DisplayName) == key || NormItemName(item.name) == key)
+            {
+                Sprite s = ItemAnyIcon(item, parsedTier);
+                if (s != null) return s;
+            }
+            for (int t = 0; t < item.TierCount; t++)
+                if (NormItemName(item.GetDisplayName(t)) == key)
+                {
+                    Sprite s = ItemAnyIcon(item, t);
+                    if (s != null) return s;
+                }
+        }
+
+        // 3) Tên lưu chứa tên vật phẩm (hoặc ngược lại).
+        foreach (ItemData item in database.items)
+        {
+            if (item == null) continue;
+            string n = NormItemName(item.DisplayName);
+            if (n.Length == 0) continue;
+            if (key.Contains(n) || n.Contains(key))
+            {
+                Sprite s = ItemAnyIcon(item, parsedTier);
+                if (s != null) return s;
+            }
+        }
+
+        Debug.LogWarning("FrozenMenu: không tìm thấy icon cho vật phẩm '" + itemName + "'", this);
+        return null;
+    }
+
+    // Sprite hình tròn tạo bằng code (dùng làm viền và mask cho ảnh tướng).
+    private static Sprite GetCircleSprite()
+    {
+        if (circleSprite != null) return circleSprite;
+        const int size = 128;
+        Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        tex.filterMode = FilterMode.Bilinear;
+        float radius = size * .5f - 1f;
+        Vector2 center = new Vector2(size * .5f - .5f, size * .5f - .5f);
+        Color32[] pixels = new Color32[size * size];
+        for (int py = 0; py < size; py++)
+            for (int px = 0; px < size; px++)
+            {
+                float d = Vector2.Distance(new Vector2(px, py), center);
+                byte a = (byte)(Mathf.Clamp01(radius - d + .5f) * 255f);
+                pixels[py * size + px] = new Color32(255, 255, 255, a);
+            }
+        tex.SetPixels32(pixels);
+        tex.Apply();
+        circleSprite = Sprite.Create(tex, new UnityEngine.Rect(0, 0, size, size), new Vector2(.5f, .5f), 100f);
+        circleSprite.name = "HistoryCircle";
+        return circleSprite;
     }
 
     private void StartMatch()
@@ -1312,8 +1726,8 @@ public class FrozenMenuUI : MonoBehaviour
         {
             Debug.LogError("FrozenMenu: Add scene '" + championSelectScene + "' to Build Profiles > Scene List."); return;
         }
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(championSelectScene);
+        // ARAM: Menu -> chọn tướng -> LoadingScene -> ARAM (luồng cũ)
+        GameModeSession.StartAram(championSelectScene);
     }
 
     private Image CroppedPortrait(string name, Transform parent, Sprite sprite,
@@ -1368,7 +1782,7 @@ public class FrozenMenuUI : MonoBehaviour
     {
         Image a = Rect("GlassPanel", parent, x, y, w, h).gameObject.AddComponent<Image>();
         a.color = new Color(.018f, .072f, .13f, alpha); a.raycastTarget = false;
-        Outline o = a.gameObject.AddComponent<Outline>(); o.effectColor = new Color(.33f, .77f, 1f, .46f); o.effectDistance = new Vector2(2,-2);
+        Outline o = a.gameObject.AddComponent<Outline>(); o.effectColor = new Color(.33f, .77f, 1f, .46f); o.effectDistance = new Vector2(2, -2);
         return a;
     }
     private static TextMeshProUGUI Label(string name, Transform parent, string value, float size, Color color,
@@ -1387,7 +1801,7 @@ public class FrozenMenuUI : MonoBehaviour
         Outline outline = go.AddComponent<Outline>(); outline.effectColor = Gold; outline.effectDistance = new Vector2(2, -2);
         Button b = go.AddComponent<Button>(); b.targetGraphic = image;
         ColorBlock cb = b.colors; cb.normalColor = Color.white; cb.highlightedColor = new Color(.6f, .95f, 1f); cb.pressedColor = Ice; cb.selectedColor = Color.white; cb.fadeDuration = .14f; b.colors = cb;
-        Label("Text", go.transform, label, size, White, 8, 3, w-16, h-6, TextAlignmentOptions.Center, FontStyles.Bold);
+        Label("Text", go.transform, label, size, White, 8, 3, w - 16, h - 6, TextAlignmentOptions.Center, FontStyles.Bold);
         return b;
     }
     private static Image Icon(Transform parent, Sprite sprite, float x, float y, float w, float h)

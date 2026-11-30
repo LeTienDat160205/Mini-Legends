@@ -486,11 +486,26 @@ public class FootSoldier : MonoBehaviour
         if (teamMember == null) return null;
 
         Vector2 mouseWorld = GetMouseWorld();
+
+        // Ưu tiên collider như cũ (minion, champion, trụ có ShotArea...).
         Collider2D[] hits = Physics2D.OverlapPointAll(mouseWorld, layers);
         foreach (Collider2D hit in hits)
         {
             Transform enemy = GetEnemyRoot(hit);
             if (enemy != null) return enemy;
+        }
+
+        // Dự phòng: structure có collider rỗng (Outlines) như Inhibitor -> kiểm tra theo sprite.
+        foreach (ARAMCombatStructure s in FindObjectsByType<ARAMCombatStructure>(FindObjectsSortMode.None))
+        {
+            if (s.isDestroyed || s.isInvulnerable) continue;
+
+            SpriteRenderer sr = s.GetComponent<SpriteRenderer>();
+            if (sr == null || !sr.enabled) continue;
+            if (!sr.bounds.Contains(new Vector3(mouseWorld.x, mouseWorld.y, sr.bounds.center.z))) continue;
+
+            TeamMember tm = s.GetComponent<TeamMember>();
+            if (tm != null && teamMember.IsEnemy(tm)) return s.transform;
         }
         return null;
     }

@@ -92,7 +92,12 @@ public class ChampSelectManager : MonoBehaviour
         ChampSelectResult.SetRoster(allies.ToArray(), enemies.ToArray());
         foreach (PlayerSlot ally in allySlots)
             if (ally != null) ally.SetStatus("Locked in");
-        SceneManager.LoadScene(gameSceneName);
+
+        // Chế độ Hướng dẫn: vào thẳng TutorialScene. ARAM: giữ luồng cũ (LoadingScene -> ARAM).
+        string target = GameModeSession.Current == GameModeSession.Mode.Tutorial
+            ? GameModeSession.TutorialScene
+            : gameSceneName;
+        SceneManager.LoadScene(target);
     }
 
     private ChampionData[] GetRemainingChampions(ChampionData picked)

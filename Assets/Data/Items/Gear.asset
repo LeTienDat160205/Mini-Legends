@@ -31,7 +31,7 @@ MonoBehaviour:
   activeDescription: "g\xE2y 100 s\xE1t th\u01B0\u01A1ng cho k\u1EBB \u0111\u1ECBch g\u1EA7n nh\u1EA5t "
   upgradeTiers:
   - nameOverride: 
-    icon: {fileID: 0}
+    icon: {fileID: -7580756079033874001, guid: a6510572a195c824eb90156e89623968, type: 3}
     description: 
     gold: 200
     attack: 0
@@ -48,7 +48,7 @@ MonoBehaviour:
     activeCooldown: 0
     activeDescription: 
   - nameOverride: 
-    icon: {fileID: 0}
+    icon: {fileID: 1554208257814903086, guid: 902da361ba007e84b952ed2e5421c577, type: 3}
     description: 
     gold: 200
     attack: 0
@@ -65,7 +65,7 @@ MonoBehaviour:
     activeCooldown: 0
     activeDescription: 
   - nameOverride: 
-    icon: {fileID: 0}
+    icon: {fileID: 65654721679265987, guid: 130572379024f3c4080b683260f2d779, type: 3}
     description: 
     gold: 300
     attack: 0
@@ -82,7 +82,7 @@ MonoBehaviour:
     activeCooldown: 0
     activeDescription: 
   - nameOverride: 
-    icon: {fileID: 0}
+    icon: {fileID: -8245134843949667930, guid: 2faec9e7ebc44924585f7e1295a21513, type: 3}
     description: 
     gold: 300
     attack: 0
@@ -99,7 +99,7 @@ MonoBehaviour:
     activeCooldown: 0
     activeDescription: 
   - nameOverride: 
-    icon: {fileID: 0}
+    icon: {fileID: -1282686333423626890, guid: 7b5db9ef5d3e69e48b4b8d3a97d068ea, type: 3}
     description: 
     gold: 350
     attack: 0
