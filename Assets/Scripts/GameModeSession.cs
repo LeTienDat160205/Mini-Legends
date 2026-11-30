@@ -33,6 +33,14 @@ public static class GameModeSession
         SceneManager.LoadScene(SelectionScene);
     }
 
+    public static void StartFirstTutorial(string tutorialScene)
+    {
+        if (!string.IsNullOrEmpty(tutorialScene)) TutorialScene = tutorialScene;
+        Current = Mode.Tutorial;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(TutorialScene);
+    }
+
     public static void StartAram(string selectionScene)
     {
         if (!string.IsNullOrEmpty(selectionScene)) SelectionScene = selectionScene;

@@ -55,6 +55,7 @@ Thumbs.db
 Desktop.ini
 
 # Build outputs
+GameData/
 *.apk
 *.aab
 *.ipa

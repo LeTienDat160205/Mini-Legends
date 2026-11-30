@@ -17,6 +17,10 @@ public class SettingsMenuActions : MonoBehaviour
 
     public void ExitMatch()
     {
+        string scene = SceneManager.GetActiveScene().name;
+        if ((scene == "ARAM" || scene == "TutorialScene") && !Nexus.MatchEnded)
+            ARAMMatchHistory.RecordAbandonedMatch(scene == "ARAM" ? "3v3 ARAM" : "Tutorial");
+        ARAMMatchSave.Delete();
         // Dat lai toc do game binh thuong
         Time.timeScale = 1f;
 

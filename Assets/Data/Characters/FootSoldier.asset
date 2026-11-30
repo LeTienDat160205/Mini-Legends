@@ -18,8 +18,8 @@ MonoBehaviour:
   defend: 153
   heart: 3585
   speed: 1.5
-  cooldownE: 1
-  cooldownQ: 5
+  cooldownE: 8
+  cooldownQ: 45
   atkPerLevel: 13
   atkSpdPerLevel: 0
   defPerLevel: 18

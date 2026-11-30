@@ -12,6 +12,7 @@ public static class ARAMMatchHistory
         public string mode;
         public string champion;
         public bool victory;
+        public bool abandoned;
         public int durationSeconds;
         public int blueScore;
         public int redScore;
@@ -37,12 +38,30 @@ public static class ARAMMatchHistory
         public List<MatchEntry> entries = new List<MatchEntry>();
     }
 
-    private static string SavePath => Path.Combine(Application.persistentDataPath, "aram_match_history.json");
+    // In the Editor this is the project folder; in a build it is beside the game executable.
+    private static string SaveDirectory => Path.Combine(Directory.GetParent(Application.dataPath).FullName, "GameData");
+    private static string SavePath => Path.Combine(SaveDirectory, "aram_match_history.json");
+
+    private static void MigrateOldHistory()
+    {
+        if (File.Exists(SavePath)) return;
+        string oldPath = Path.Combine(Application.persistentDataPath, "aram_match_history.json");
+        if (!File.Exists(oldPath)) return;
+        Directory.CreateDirectory(SaveDirectory);
+        File.Copy(oldPath, SavePath);
+    }
+
+    private static void WriteRecords(List<MatchEntry> records)
+    {
+        Directory.CreateDirectory(SaveDirectory);
+        File.WriteAllText(SavePath, JsonUtility.ToJson(new MatchCollection { entries = records }, true));
+    }
 
     public static List<MatchEntry> Read()
     {
         try
         {
+            MigrateOldHistory();
             if (!File.Exists(SavePath)) return new List<MatchEntry>();
             MatchCollection data = JsonUtility.FromJson<MatchCollection>(File.ReadAllText(SavePath));
             return data != null && data.entries != null ? data.entries : new List<MatchEntry>();
@@ -68,7 +87,7 @@ public static class ARAMMatchHistory
         if (records.Count > 100) records.RemoveRange(100, records.Count - 100);
         try
         {
-            File.WriteAllText(SavePath, JsonUtility.ToJson(new MatchCollection { entries = records }, true));
+            WriteRecords(records);
         }
         catch (Exception e)
         {
@@ -76,7 +95,9 @@ public static class ARAMMatchHistory
         }
     }
 
-    public static void RecordFinishedMatch(bool victory, string mode)
+    public static void RecordAbandonedMatch(string mode) => RecordFinishedMatch(false, mode, true);
+
+    public static void RecordFinishedMatch(bool victory, string mode, bool abandoned = false)
     {
         ScoreManager score = ScoreManager.Instance;
         Scoreboard board = UnityEngine.Object.FindFirstObjectByType<Scoreboard>();
@@ -88,6 +109,7 @@ public static class ARAMMatchHistory
             mode = mode,
             champion = localPlayer != null ? ChampionName(localPlayer) : "Unknown",
             victory = victory,
+            abandoned = abandoned,
             durationSeconds = Mathf.Max(0, Mathf.FloorToInt(Time.timeSinceLevelLoad)),
             blueScore = score != null ? score.BlueScore : 0,
             redScore = score != null ? score.RedScore : 0
@@ -147,7 +169,7 @@ public static class ARAMMatchHistory
         if (records.Count > 100) records.RemoveRange(100, records.Count - 100);
         try
         {
-            File.WriteAllText(SavePath, JsonUtility.ToJson(new MatchCollection { entries = records }, true));
+            WriteRecords(records);
         }
         catch (Exception e)
         {

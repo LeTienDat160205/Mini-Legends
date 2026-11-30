@@ -177,13 +177,24 @@ public class FrozenMenuUI : MonoBehaviour
     {
         if (!Application.isEditor && !PlayerPrefs.HasKey("MiniLegends.FirstLaunch.v1"))
         {
-            if (Application.CanStreamedLevelBeLoaded(tutorialScene) &&
-                Application.CanStreamedLevelBeLoaded(championSelectScene))
+            if (Application.CanStreamedLevelBeLoaded(tutorialScene))
             {
+                ChampionData blade = null;
+                if (database != null && database.champions != null)
+                    foreach (FrozenMenuData.ChampionEntry entry in database.champions)
+                        if (entry != null && entry.champion != null && entry.champion.playerPrefab != null &&
+                            entry.champion.playerPrefab.GetComponent<BladeAssasin>() != null)
+                        {
+                            blade = entry.champion;
+                            break;
+                        }
+                // TutorialScene's blue SpawnArea also has BladeAssasin as fallback.
+                ChampSelectResult.SetPicked(blade, Team.Blue, 1);
+                ChampSelectResult.BlueTeam = null;
+                ChampSelectResult.RedTeam = null;
                 PlayerPrefs.SetInt("MiniLegends.FirstLaunch.v1", 1);
                 PlayerPrefs.Save();
-                // Lần đầu mở game: cũng đi qua màn chọn tướng rồi mới vào Tutorial
-                GameModeSession.StartTutorial(championSelectScene, tutorialScene);
+                GameModeSession.StartFirstTutorial(tutorialScene);
                 return;
             }
             Debug.LogError("TutorialScene is missing from the build Scene List.");
@@ -192,7 +203,10 @@ public class FrozenMenuUI : MonoBehaviour
         Bind();
         BindMenuSettings();
         EnsurePageEmblems();
-        EnsurePlayExtras();
+        // Keep the editable Page0 saved in the scene when entering Play Mode.
+        if (root.Find("MainContent/Page0/ARAMModeCard") == null)
+            EnsurePlayExtras();
+        BindPlayButtons();
         SetupVideo();
         BindEditablePages();
         ShowTab(0);
@@ -335,6 +349,22 @@ public class FrozenMenuUI : MonoBehaviour
         }
     }
 
+    private void BindPlayButtons()
+    {
+        if (root == null) return;
+        BindPlayButton("MainContent/Page0/ARAMModeCard/BeginButton", StartMatch);
+        BindPlayButton("MainContent/Page0/TutorialModeCard/TutorialButton", OpenTutorial);
+
+    }
+
+    private void BindPlayButton(string path, UnityEngine.Events.UnityAction action)
+    {
+        Button button = root.Find(path)?.GetComponent<Button>();
+        if (button == null) return;
+        button.onClick.RemoveAllListeners();
+        button.onClick.AddListener(action);
+    }
+
     private void BindMenuSettings()
     {
         if (root == null) return;
@@ -433,19 +463,7 @@ public class FrozenMenuUI : MonoBehaviour
             765f + cfg.rightCardOffset.x, 100f + cfg.rightCardOffset.y,
             tutorialNormal, tutorialHover, cfg.tutorialHoverDescription, cfg.cardIconSize,
             cfg.hoverFadeSpeed, OpenTutorial);
-        if (ARAMMatchSave.HasSave)
-        {
-            Button resume = MakeButton("ResumeMatchButton", parent, "TIẾP TỤC TRẬN", 26,
-                400f, 813f, 355f, 58f);
-            resume.onClick.AddListener(ResumeMatch);
-        }
-    }
 
-    private void ResumeMatch()
-    {
-        if (!ARAMMatchSave.PrepareResume(database)) return;
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("ARAM");
     }
 
     private void BuildModeCard(Transform parent, string cardName, string modeName,
@@ -1408,16 +1426,16 @@ public class FrozenMenuUI : MonoBehaviour
     }
 
     // Chữ kết quả: phông đậm, màu chạy theo viền, có viền tối.
-    private TextMeshProUGUI BuildResultTitle(RectTransform card, bool victory)
+    private TextMeshProUGUI BuildResultTitle(RectTransform card, bool victory, bool abandoned)
     {
-        TextMeshProUGUI t = Label("ResultTitle", card, victory ? "CHIẾN THẮNG" : "THẤT BẠI",
+        TextMeshProUGUI t = Label("ResultTitle", card, abandoned ? "RỜI TRẬN" : victory ? "CHIẾN THẮNG" : "THẤT BẠI",
             27, Color.white, 18, 3, 280, 36, TextAlignmentOptions.Left, FontStyles.Bold);
         t.overflowMode = TextOverflowModes.Overflow;
         t.textWrappingMode = TextWrappingModes.NoWrap;
         if (resultFont != null) t.font = resultFont;
 
-        Color a = victory ? HistWinStart : HistLoseRed;
-        Color b = victory ? HistWinEnd : HistLoseGray;
+        Color a = abandoned ? HistLoseGray : victory ? HistWinStart : HistLoseRed;
+        Color b = abandoned ? HistLoseGray : victory ? HistWinEnd : HistLoseGray;
         t.enableVertexGradient = true;
         t.colorGradient = new VertexGradient(a, b, a, b);   // trái -> phải giống viền
 
@@ -1466,7 +1484,7 @@ public class FrozenMenuUI : MonoBehaviour
         BuildMatchBorder(card, e.victory, expanded);
 
         // Dòng trên cùng: chữ kết quả (phông riêng) + chế độ, thời gian
-        BuildResultTitle(card, e.victory);
+        BuildResultTitle(card, e.victory, e.abandoned);
         string score = hasDetail ? $"   •   {e.blueScore} - {e.redScore}" : "";
         Label("Result", card,
             $"{e.mode}   •   {e.utcTime}   •   {e.durationSeconds / 60}p {e.durationSeconds % 60}s{score}",
