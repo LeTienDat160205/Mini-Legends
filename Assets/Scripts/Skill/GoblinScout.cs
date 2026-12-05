@@ -245,14 +245,14 @@ public class GoblinScout : MonoBehaviour
             return;
         }
 
-        bool aimingAttack = Input.GetMouseButton(0);
+        bool aimingAttack = Input.GetMouseButton(0) && !SkillMouseBridge.PointerOverUI();
 
         if (rangeIndicator != null)
             rangeIndicator.SetActive(aimingAttack);
 
         UpdateRangeIndicator();
 
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && !SkillMouseBridge.BlockNormalAttack())
             Attack();
     }
 
@@ -374,7 +374,7 @@ public class GoblinScout : MonoBehaviour
     private void HandleSkillInput()
     {
         // 1. Nhấn phím E để bắt đầu ngắm
-        if (HotkeysSettings.Pressed(HotkeysSettings.SkillE) &&
+        if ((HotkeysSettings.Pressed(HotkeysSettings.SkillE) || SkillMouseBridge.Pressed(SkillSlot.SkillType.E)) &&
             !aimingE && !aimingQ && !castingE && !castingQ)
         {
             if (cooldownE > 0f)
@@ -390,7 +390,7 @@ public class GoblinScout : MonoBehaviour
         }
 
         // 2. Nhấn phím Q để bắt đầu ngắm
-        if (HotkeysSettings.Pressed(HotkeysSettings.SkillQ) &&
+        if ((HotkeysSettings.Pressed(HotkeysSettings.SkillQ) || SkillMouseBridge.Pressed(SkillSlot.SkillType.Q)) &&
             !aimingE && !aimingQ && !castingE && !castingQ)
         {
             if (cooldownQ > 0f)
@@ -408,8 +408,14 @@ public class GoblinScout : MonoBehaviour
             }
         }
 
-        // 3. Click chuột trái khi đang giữ ngắm E hoặc Q -> HỦY CHIÊU (Không bị đánh thường)
-        if (Input.GetMouseButtonDown(0))
+        if (aimingE && SkillMouseBridge.Cancelled(SkillSlot.SkillType.E)) { CancelE(); return; }
+        if (aimingQ && SkillMouseBridge.Cancelled(SkillSlot.SkillType.Q)) { CancelQ(); return; }
+
+        // With keyboard-held skills, left-click still cancels the aim.
+        // With a skill selected on the HUD, left-click the world to cast it.
+        if (Input.GetMouseButtonDown(0) &&
+            !SkillMouseBridge.IsTargeting(SkillSlot.SkillType.E) &&
+            !SkillMouseBridge.IsTargeting(SkillSlot.SkillType.Q))
         {
             if (aimingE)
             {
@@ -425,10 +431,10 @@ public class GoblinScout : MonoBehaviour
         }
 
         // 4. Thả phím E hoặc Q -> THỰC HIỆN CHIÊU
-        if (HotkeysSettings.Released(HotkeysSettings.SkillE) && aimingE)
+        if ((HotkeysSettings.Released(HotkeysSettings.SkillE) || SkillMouseBridge.Released(SkillSlot.SkillType.E)) && aimingE)
             PerformE();
 
-        if (HotkeysSettings.Released(HotkeysSettings.SkillQ) && aimingQ)
+        if ((HotkeysSettings.Released(HotkeysSettings.SkillQ) || SkillMouseBridge.Released(SkillSlot.SkillType.Q)) && aimingQ)
             PerformQ();
     }
 

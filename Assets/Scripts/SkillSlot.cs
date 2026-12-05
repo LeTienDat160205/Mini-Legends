@@ -1,8 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using TMPro;
 
-public class SkillSlot : MonoBehaviour
+public class SkillSlot : MonoBehaviour, IPointerClickHandler
 {
     public enum SkillType { Q, E }
 
@@ -119,6 +120,15 @@ public class SkillSlot : MonoBehaviour
                 }
             }
         }
+    }
+
+    // Click the existing skill icon (SkillQ or SkillE) to enter aim mode.
+    // Then left click a point on the battlefield to cast that skill.
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+        if (isCooldown || HotkeysSettings.IsMenuOpen) return;
+        SkillMouseBridge.Select(skillType);
     }
 
     // Hàm công khai để script nhân vật gọi NGAY KHI tung chiêu thành công
