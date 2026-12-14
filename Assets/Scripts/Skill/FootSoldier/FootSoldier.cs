@@ -190,12 +190,12 @@ public class FootSoldier : MonoBehaviour
         }
 
         // Giữ chuột -> hiện tầm đánh.
-        bool holding = Input.GetMouseButton(0);
+        bool holding = Input.GetMouseButton(0) && !SkillMouseBridge.PointerOverUI();
         if (rangeIndicator != null) rangeIndicator.SetActive(holding);
         UpdateRangeIndicator();
 
         // Click vào mục tiêu trong tầm.
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && !SkillMouseBridge.BlockNormalAttack())
             Attack();
     }
 
@@ -275,7 +275,7 @@ public class FootSoldier : MonoBehaviour
         if (eBusy || qBusy || aimingQ) return;
 
         // Giữ E -> hiện E_HitBox.
-        if (!aimingE && HotkeysSettings.Pressed(HotkeysSettings.SkillE))
+        if (!aimingE && (HotkeysSettings.Pressed(HotkeysSettings.SkillE) || SkillMouseBridge.Pressed(SkillSlot.SkillType.E)))
         {
             if (cooldownE > 0f) { PlaySound(skillUnavailableSound); return; }
             aimingE = true;
@@ -287,8 +287,9 @@ public class FootSoldier : MonoBehaviour
 
         UpdateEAim();
 
-        // Click khi giữ E -> huỷ chiêu.
-        if (Input.GetMouseButtonDown(0))
+        if (SkillMouseBridge.Cancelled(SkillSlot.SkillType.E)) { CancelEAim(); return; }
+        // Keyboard aim: left click cancels. UI aim: left click casts.
+        if (Input.GetMouseButtonDown(0) && !SkillMouseBridge.IsTargeting(SkillSlot.SkillType.E))
         {
             CancelEAim();
             ignoreAttackFrame = Time.frameCount;
@@ -296,7 +297,7 @@ public class FootSoldier : MonoBehaviour
         }
 
         // Thả E -> bắn.
-        if (HotkeysSettings.Released(HotkeysSettings.SkillE))
+        if (HotkeysSettings.Released(HotkeysSettings.SkillE) || SkillMouseBridge.Released(SkillSlot.SkillType.E))
         {
             Vector2 direction = GetMouseDirection();
             if (direction.sqrMagnitude < 0.001f) direction = Vector2.right;
@@ -360,7 +361,7 @@ public class FootSoldier : MonoBehaviour
         if (eBusy || qBusy || aimingE) return;
 
         // Giữ Q -> hiện Q_HitBox.
-        if (!aimingQ && HotkeysSettings.Pressed(HotkeysSettings.SkillQ))
+        if (!aimingQ && (HotkeysSettings.Pressed(HotkeysSettings.SkillQ) || SkillMouseBridge.Pressed(SkillSlot.SkillType.Q)))
         {
             if (cooldownQ > 0f) { PlaySound(skillUnavailableSound); return; }
             aimingQ = true;
@@ -372,8 +373,8 @@ public class FootSoldier : MonoBehaviour
 
         UpdateQAim();
 
-        // Click khi giữ Q -> huỷ chiêu.
-        if (Input.GetMouseButtonDown(0))
+        if (SkillMouseBridge.Cancelled(SkillSlot.SkillType.Q)) { CancelQAim(); return; }
+        if (Input.GetMouseButtonDown(0) && !SkillMouseBridge.IsTargeting(SkillSlot.SkillType.Q))
         {
             CancelQAim();
             ignoreAttackFrame = Time.frameCount;
@@ -383,7 +384,7 @@ public class FootSoldier : MonoBehaviour
         // Thả Q -> bắn đạn to.
         // Tự aim vào kẻ địch gần nhất trong tầm qRange, đạn đuổi theo mục tiêu đó.
         // Không có kẻ địch nào trong tầm -> đạn bay thẳng theo hướng chuột.
-        if (HotkeysSettings.Released(HotkeysSettings.SkillQ))
+        if (HotkeysSettings.Released(HotkeysSettings.SkillQ) || SkillMouseBridge.Released(SkillSlot.SkillType.Q))
         {
             Transform target = FindNearestEnemy(qRange, qTargetLayers);
 

@@ -192,13 +192,13 @@ public class BladeAssasin : MonoBehaviour
             return;
         }
 
-        bool aiming = Input.GetMouseButton(0);
+        bool aiming = Input.GetMouseButton(0) && !SkillMouseBridge.PointerOverUI();
         if (rangeIndicator != null) rangeIndicator.SetActive(aiming);
 
         UpdateRangeIndicator();
 
 
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && !SkillMouseBridge.BlockNormalAttack())
             Attack();
     }
 
@@ -331,7 +331,7 @@ public class BladeAssasin : MonoBehaviour
     {
         if (dashBusy) return;
 
-        if (!aimingE && HotkeysSettings.Pressed(HotkeysSettings.SkillE))
+        if (!aimingE && (HotkeysSettings.Pressed(HotkeysSettings.SkillE) || SkillMouseBridge.Pressed(SkillSlot.SkillType.E)))
         {
             if (cooldownE > 0f) { PlaySound(skillUnavailableSound); return; }
             aimingE = true;
@@ -344,15 +344,16 @@ public class BladeAssasin : MonoBehaviour
 
         UpdateDashAim();
 
-        // A left click while E is held cancels the skill instead of attacking.
-        if (Input.GetMouseButtonDown(0))
+        // Right-click cancels a UI-selected skill; normal keyboard aim keeps its old controls.
+        if (SkillMouseBridge.Cancelled(SkillSlot.SkillType.E)) { CancelDashAim(); return; }
+        if (Input.GetMouseButtonDown(0) && !SkillMouseBridge.IsTargeting(SkillSlot.SkillType.E))
         {
             CancelDashAim();
             return;
         }
 
         // Releasing E commits the dash.
-        if (HotkeysSettings.Released(HotkeysSettings.SkillE))
+        if (HotkeysSettings.Released(HotkeysSettings.SkillE) || SkillMouseBridge.Released(SkillSlot.SkillType.E))
         {
             dashDirection = GetMouseDirection();
             if (dashDirection.sqrMagnitude < 0.001f)
@@ -369,7 +370,7 @@ public class BladeAssasin : MonoBehaviour
     {
         if (dashBusy || qBusy) return;
 
-        if (!aimingQ && HotkeysSettings.Pressed(HotkeysSettings.SkillQ))
+        if (!aimingQ && (HotkeysSettings.Pressed(HotkeysSettings.SkillQ) || SkillMouseBridge.Pressed(SkillSlot.SkillType.Q)))
         {
             if (cooldownQ > 0f) { PlaySound(skillUnavailableSound); return; }
             aimingQ = true;
@@ -382,15 +383,16 @@ public class BladeAssasin : MonoBehaviour
 
         UpdateQAim();
 
-        // Clicking while Q is held cancels the skill.
-        if (Input.GetMouseButtonDown(0))
+        if (SkillMouseBridge.Cancelled(SkillSlot.SkillType.Q)) { CancelQAim(); return; }
+        // For keyboard-held Q, left click still cancels. For UI-selected Q, it casts.
+        if (Input.GetMouseButtonDown(0) && !SkillMouseBridge.IsTargeting(SkillSlot.SkillType.Q))
         {
             CancelQAim();
             return;
         }
 
         // Releasing Q creates the damaging area.
-        if (HotkeysSettings.Released(HotkeysSettings.SkillQ))
+        if (HotkeysSettings.Released(HotkeysSettings.SkillQ) || SkillMouseBridge.Released(SkillSlot.SkillType.Q))
         {
             Vector2 direction = GetMouseDirection();
             if (direction.sqrMagnitude < 0.001f) direction = Vector2.right;

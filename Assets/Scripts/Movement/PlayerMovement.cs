@@ -1,54 +1,112 @@
+
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class PlayerMovement : MonoBehaviour
 {
+    [Header("Movement")]
     [SerializeField] private float speed = 1.5f;
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Animator animator;
     [SerializeField] private Collider2D bodyCollider;
 
+    [Header("Right Click Movement")]
+    [SerializeField] private float stopDistance = 0.1f;
+
     private Vector2 moveInput;
     private Vector2 lastMoveDirection = Vector2.down;
+
+    private Vector2 targetPosition;
+    private bool isMovingToTarget = false;
+    private float blockedTime = 0f;
+
     private BladeAssasin bladeAssasin;
 
-    private static readonly int MoveX = Animator.StringToHash("MoveX");
-    private static readonly int MoveY = Animator.StringToHash("MoveY");
-    private static readonly int MoveMagnitude = Animator.StringToHash("MoveMagnitude");
-    private static readonly int LastMoveX = Animator.StringToHash("LastMoveX");
-    private static readonly int LastMoveY = Animator.StringToHash("LastMoveY");
+    private static readonly int MoveX =
+        Animator.StringToHash("MoveX");
+
+    private static readonly int MoveY =
+        Animator.StringToHash("MoveY");
+
+    private static readonly int MoveMagnitude =
+        Animator.StringToHash("MoveMagnitude");
+
+    private static readonly int LastMoveX =
+        Animator.StringToHash("LastMoveX");
+
+    private static readonly int LastMoveY =
+        Animator.StringToHash("LastMoveY");
 
     private void Awake()
     {
-        if (rb == null) rb = GetComponent<Rigidbody2D>();
-        if (rb != null) rb.bodyType = RigidbodyType2D.Kinematic;
-        if (bodyCollider == null)
-            foreach (Collider2D candidate in GetComponents<Collider2D>())
-                if (!candidate.isTrigger) { bodyCollider = candidate; break; }
+        if (rb == null)
+            rb = GetComponent<Rigidbody2D>();
+
+        if (rb != null)
+            rb.bodyType = RigidbodyType2D.Kinematic;
+
+        if (bodyCollider != null &&
+            (!bodyCollider.enabled || bodyCollider.isTrigger))
+            bodyCollider = null;
+
         if (bodyCollider == null)
         {
-            // Keep the full-height trigger for combat. Only the feet should
-            // collide with buildings, so the head can pass behind their art.
-            CapsuleCollider2D trigger = GetComponent<CapsuleCollider2D>();
+            foreach (Collider2D col in GetComponents<Collider2D>())
+            {
+                if (col.enabled && !col.isTrigger)
+                {
+                    bodyCollider = col;
+                    break;
+                }
+            }
+        }
+
+        // Tao collider chan neu chi co collider Trigger
+        if (bodyCollider == null)
+        {
+            CapsuleCollider2D trigger =
+                GetComponent<CapsuleCollider2D>();
+
             if (trigger != null)
             {
-                CapsuleCollider2D solid = gameObject.AddComponent<CapsuleCollider2D>();
-                float footHeight = Mathf.Min(trigger.size.y * 0.28f, 0.35f);
-                solid.size = new Vector2(trigger.size.x * 0.65f, footHeight);
-                solid.offset = trigger.offset +
-                    new Vector2(0f, (footHeight - trigger.size.y) * 0.5f);
+                CapsuleCollider2D solid =
+                    gameObject.AddComponent<CapsuleCollider2D>();
+
+                float footHeight = Mathf.Max(
+                    0.08f,
+                    Mathf.Min(trigger.size.y * 0.28f, 0.35f)
+                );
+
                 solid.direction = trigger.direction;
+                solid.size = new Vector2(
+                    Mathf.Max(0.08f, trigger.size.x * 0.65f),
+                    footHeight
+                );
+
+                solid.offset = trigger.offset +
+                    new Vector2(
+                        0f,
+                        (footHeight - trigger.size.y) * 0.5f
+                    );
+
                 solid.isTrigger = false;
                 bodyCollider = solid;
             }
         }
+
         if (bodyCollider == null)
-            Debug.LogError("Player cần collider thân với Is Trigger tắt để bị tường chặn.", this);
-        if (animator == null) animator = GetComponent<Animator>();
-        if (animator == null) animator = GetComponentInChildren<Animator>();
+            Debug.LogError("Player thieu Body Collider!", this);
+
+        if (animator == null)
+            animator = GetComponent<Animator>();
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
         bladeAssasin = GetComponent<BladeAssasin>();
 
-        // The controller has 8 directional clips and no (0,0) idle clip.
-        // Initialize the parameters before the Animator evaluates its first frame.
         SetAnimationParameters(Vector2.zero, Vector2.down);
     }
 
@@ -60,40 +118,196 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (rb == null) return;
-        if (bladeAssasin != null && bladeAssasin.IsDashing) return;
+        if (rb == null || bodyCollider == null)
+            return;
+
+        if (!bodyCollider.enabled || bodyCollider.isTrigger)
+            return;
+
+        if (bladeAssasin != null && bladeAssasin.IsDashing)
+            return;
+
         rb.linearVelocity = Vector2.zero;
-        Vector2 step = MovementCollision2D.AllowedStep(bodyCollider, moveInput * speed * Time.fixedDeltaTime);
+
+        Vector2 requested =
+            moveInput * speed * Time.fixedDeltaTime;
+
+        // Khong di qua diem dich
+        if (isMovingToTarget)
+        {
+            float distance = Vector2.Distance(
+                rb.position, targetPosition
+            );
+
+            if (distance <= stopDistance)
+            {
+                StopMoving();
+                requested = Vector2.zero;
+            }
+            else
+            {
+                requested = Vector2.ClampMagnitude(
+                    requested,
+                    Mathf.Max(0f, distance - stopDistance)
+                );
+            }
+        }
+
+        // Kiem tra va cham
+        Vector2 step = MovementCollision2D.AllowedStep(
+            bodyCollider,
+            requested
+        );
+
         rb.MovePosition(rb.position + step);
+
+        // Neu bi tuong chan thi dung
+        if (isMovingToTarget &&
+            requested.sqrMagnitude > 0.000001f)
+        {
+            if (step.sqrMagnitude < 0.000001f)
+                blockedTime += Time.fixedDeltaTime;
+            else
+                blockedTime = 0f;
+
+            if (blockedTime >= 0.4f)
+                StopMoving();
+        }
     }
 
     private void ReadInput()
     {
+        // CHUOT PHAI: CHON VI TRI DEN
+        if (Input.GetMouseButtonDown(1) &&
+            !HotkeysSettings.IsMenuOpen &&
+            !PointerOverInteractiveUI() &&
+            Camera.main != null)
+        {
+            Vector3 mouseWorld =
+                Camera.main.ScreenToWorldPoint(
+                    Input.mousePosition
+                );
+
+            targetPosition = new Vector2(
+                mouseWorld.x, mouseWorld.y
+            );
+
+            isMovingToTarget = true;
+            blockedTime = 0f;
+        }
+
+        // DOC WASD
         Vector2 raw = new Vector2(
             Input.GetAxisRaw("Horizontal"),
-            Input.GetAxisRaw("Vertical"));
+            Input.GetAxisRaw("Vertical")
+        );
 
-        // Normalize diagonal input so all 8 directions have the same speed.
-        moveInput = raw.sqrMagnitude > 1f ? raw.normalized : raw;
+        if (raw.sqrMagnitude > 0.001f)
+        {
+            // WASD huy diem di chuyen bang chuot
+            isMovingToTarget = false;
+
+            moveInput = raw.sqrMagnitude > 1f
+                ? raw.normalized
+                : raw;
+        }
+        else if (isMovingToTarget)
+        {
+            Vector2 position = rb != null
+                ? rb.position
+                : (Vector2)transform.position;
+
+            Vector2 direction =
+                targetPosition - position;
+
+            if (direction.magnitude <= stopDistance)
+            {
+                StopMoving();
+            }
+            else
+            {
+                moveInput = direction.normalized;
+            }
+        }
+        else
+        {
+            moveInput = Vector2.zero;
+        }
 
         if (moveInput.sqrMagnitude > 0.001f)
             lastMoveDirection = moveInput.normalized;
     }
 
-    private void UpdateAnimation()
+    private void StopMoving()
     {
-        if (animator == null) return;
-
-        SetAnimationParameters(moveInput, lastMoveDirection);
+        isMovingToTarget = false;
+        moveInput = Vector2.zero;
+        blockedTime = 0f;
     }
 
-    private void SetAnimationParameters(Vector2 movement, Vector2 facing)
+    public void CancelClickMove()
     {
-        if (animator == null) return;
+        StopMoving();
+    }
+
+
+    // Chi chan click tren nut UI tuong tac
+    private bool PointerOverInteractiveUI()
+    {
+        if (EventSystem.current == null)
+            return false;
+
+        PointerEventData pointer =
+            new PointerEventData(EventSystem.current);
+
+        pointer.position = Input.mousePosition;
+
+        List<RaycastResult> hits =
+            new List<RaycastResult>();
+
+        EventSystem.current.RaycastAll(pointer, hits);
+
+        foreach (RaycastResult hit in hits)
+        {
+            if (hit.gameObject.GetComponentInParent<Selectable>() != null)
+                return true;
+
+            if (ExecuteEvents.GetEventHandler<IPointerClickHandler>(
+                hit.gameObject) != null)
+                return true;
+        }
+
+        return false;
+    }
+
+    private void UpdateAnimation()
+    {
+        if (animator == null)
+            return;
+
+        // Dang di: animation chay
+        // Dung lai: animation dung yen
+        SetAnimationParameters(
+            moveInput,
+            lastMoveDirection
+        );
+    }
+
+    private void SetAnimationParameters(
+        Vector2 movement,
+        Vector2 facing)
+    {
+        if (animator == null)
+            return;
 
         animator.SetFloat(MoveX, movement.x);
         animator.SetFloat(MoveY, movement.y);
-        animator.SetFloat(MoveMagnitude, movement.magnitude);
+
+        animator.SetFloat(
+            MoveMagnitude,
+            movement.magnitude
+        );
+
         animator.SetFloat(LastMoveX, facing.x);
         animator.SetFloat(LastMoveY, facing.y);
     }
