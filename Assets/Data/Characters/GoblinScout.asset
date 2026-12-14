@@ -17,7 +17,7 @@ MonoBehaviour:
   attackRange: 2
   defend: 170
   heart: 3856
-  speed: 1.5
+  speed: 1.8
   cooldownE: 5
   cooldownQ: 35
   atkPerLevel: 12

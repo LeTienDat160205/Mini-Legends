@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a4b6c8d0e1f23456789abcdef012345, type: 3}
   m_Name: SpectralWolf
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStatData
-  attack: 600
+  attack: 150
   attackSpeed: 1
   attackRange: 1.2
   defend: 30
-  heart: 5400
+  heart: 3000
   speed: 1.5
   cooldownE: 0
   cooldownQ: 0
