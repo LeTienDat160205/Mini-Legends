@@ -174,8 +174,8 @@ public class TeamMember : MonoBehaviour
             }
         }
 
-        // Only temporary armor modifies damage, preserving existing combat balance.
-        if (stat != null) damage *= 100f / (100f + stat.ActiveArmor);
+        // Giáp (gốc + cấp + trang bị + buff) giảm sát thương theo phần trăm: giáp 300 = giảm 50%.
+        if (stat != null) damage *= 300f / (300f + stat.Defend);
         Damaged?.Invoke(damage);
         currentHeart = Mathf.Max(0f, currentHeart - damage);
         RefreshHealthBar();

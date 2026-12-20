@@ -28,7 +28,6 @@ public class Stat : MonoBehaviour
     private float armorBonus, attackSpeedPercent;
     public float AllStatsFactor { get; private set; } = 1f;
     private float BaseDefense => (data != null ? data.defend + data.defPerLevel * LevelsGained : 0f) + bDef;
-    public float ActiveArmor => Mathf.Max(0f, Defend - BaseDefense);
     public float Defend => (BaseDefense + armorBonus) * AllStatsFactor;
 
     public void SetItemBuff(ItemActiveEffect effect, float value)
