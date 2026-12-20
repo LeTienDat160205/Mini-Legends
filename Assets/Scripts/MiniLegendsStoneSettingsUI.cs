@@ -125,13 +125,15 @@ public class MiniLegendsStoneSettingsUI : MonoBehaviour
         PlayerPrefs.DeleteKey("Hotkey_E");
         PlayerPrefs.DeleteKey("Hotkey_P");
         PlayerPrefs.DeleteKey("Hotkey_B");
+        HotkeysSettings.ResetItemKeys();
+        HotkeysSettings.ResetMovementMode();
         PlayerPrefs.Save();
         if (hotkeys != null)
         {
             hotkeys.enabled = false;
             hotkeys.enabled = true;
         }
-        ShowStatus("Đã đặt lại Q / E / P / B mặc định.");
+        ShowStatus("Đã đặt lại phím tắt và cách di chuyển WASD.");
     }
 
     public void ToggleFullscreen()

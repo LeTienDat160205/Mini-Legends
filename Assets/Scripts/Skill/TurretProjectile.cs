@@ -7,6 +7,10 @@ public class TurretProjectile : MonoBehaviour
     [SerializeField] private float lifeTime = 3f;
     [SerializeField] private float hitDistance = 0.2f;
 
+    [Header("Projectile Animation")]
+    [SerializeField] private RuntimeAnimatorController blueAnimation;
+    [SerializeField] private RuntimeAnimatorController redAnimation;
+
     private Team ownerTeam;
     private Component target;
     private float damage;
@@ -16,6 +20,24 @@ public class TurretProjectile : MonoBehaviour
         ownerTeam = team;
         target = enemy;
         damage = amount;
+
+        // Both turrets and inhibitors pass the firing structure's actual team.
+        RuntimeAnimatorController controller = ownerTeam == Team.Red
+            ? redAnimation : blueAnimation;
+        if (controller != null && TryGetComponent(out Animator animator))
+        {
+            animator.runtimeAnimatorController = controller;
+            animator.Rebind();
+            animator.Update(0f);
+        }
+
+        // The supplied sprites face right. Orient the very first frame as well.
+        if (target != null)
+        {
+            Vector2 direction = GetAimPoint(target.transform) - (Vector2)transform.position;
+            if (direction.sqrMagnitude > 0.001f)
+                transform.right = direction.normalized;
+        }
 
         Destroy(gameObject, lifeTime);
     }

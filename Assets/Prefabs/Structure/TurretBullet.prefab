@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6974017875318132869}
   - component: {fileID: 4185842145630447521}
   - component: {fileID: 3957885554455605832}
+  - component: {fileID: 6348721652300112481}
   m_Layer: 0
   m_Name: TurretBullet
   m_TagString: Untagged
@@ -80,12 +81,12 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -667899289
-  m_SortingLayer: 3
-  m_SortingOrder: 20
+  m_SortingLayerID: -1746720717
+  m_SortingLayer: 5
+  m_SortingOrder: 10000
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 0.6, b: 0, a: 1}
+  m_Sprite: {fileID: 5544883432973879396, guid: 0a782da6ae5fa864db0f16178a9c4a73, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -173,3 +174,27 @@ MonoBehaviour:
   speed: 10
   lifeTime: 3
   hitDistance: 0.2
+  blueAnimation: {fileID: 9100000, guid: 728ce4e3fca3a714d8e25a3c6aac86a3, type: 2}
+  redAnimation: {fileID: 9100000, guid: 7b3b8f27d749ed84e83afa196550d685, type: 2}
+--- !u!95 &6348721652300112481
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5020916281682791168}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 728ce4e3fca3a714d8e25a3c6aac86a3, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

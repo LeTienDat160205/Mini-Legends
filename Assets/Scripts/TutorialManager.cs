@@ -411,8 +411,8 @@ public class TutorialManager : MonoBehaviour
         {
             new Step {
                 title = "Di chuyển",
-                body = "Chào mừng đến với đấu trường! Bạn điều khiển " + g.name + ".\n\nDùng các phím W A S D để di chuyển nhân vật. Hãy thử đi một đoạn nhé.",
-                hint = "Di chuyển bằng W A S D.",
+                body = "Chào mừng đến với đấu trường! Bạn điều khiển " + g.name + ".\n\nMặc định dùng W A S D để di chuyển. Có thể chọn chuột phải trong Settings, tab Phím tắt. Hãy thử đi một đoạn nhé.",
+                hint = "Di chuyển theo cách đã chọn trong Settings.",
                 done = () => {
                     Vector2 p = player != null ? (Vector2)player.transform.position : Vector2.zero;
                     if (lastPosSet) { float d = Vector2.Distance(p, lastPos); if (d < 2f) moved += d; }

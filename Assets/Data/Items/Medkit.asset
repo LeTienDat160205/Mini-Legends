@@ -23,12 +23,12 @@ MonoBehaviour:
   heart: 250
   speed: 0
   cooldownReduction: 120
-  canActive: 0
+  canActive: 1
   activeEffect: 1
-  activeValue: 60
+  activeValue: 200
   activeDuration: 0
-  activeCooldown: 120
-  activeDescription: "H\u1ED3i ph\u1EE5c: 60hp.\nTh\xF2i gian h\u1ED3i: 120s"
+  activeCooldown: 60
+  activeDescription: "H\u1ed3i ngay 200 m\u00e1u cho b\u1ea3n th\u00e2n. H\u1ed3i: 60 gi\u00e2y."
   upgradeTiers:
   - nameOverride: 
     icon: {fileID: 5889388966059638578, guid: b2f20f6a7afec044fa8730e7e294ff34, type: 3}
@@ -41,12 +41,12 @@ MonoBehaviour:
     heart: 300
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
+    canActive: 1
+    activeEffect: 1
+    activeValue: 400
     activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    activeCooldown: 60
+    activeDescription: "H\u1ed3i ngay 400 m\u00e1u cho b\u1ea3n th\u00e2n. H\u1ed3i: 60 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: 8903686056190455658, guid: 993d58d25730d3047a129374a94c1289, type: 3}
     description: 
@@ -58,12 +58,12 @@ MonoBehaviour:
     heart: 500
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
+    canActive: 1
+    activeEffect: 1
+    activeValue: 600
     activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    activeCooldown: 60
+    activeDescription: "H\u1ed3i ngay 600 m\u00e1u cho b\u1ea3n th\u00e2n. H\u1ed3i: 60 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: 4466356364639392903, guid: 2ad573ef8f194f04c91b32abda7d39d0, type: 3}
     description: 
@@ -75,12 +75,12 @@ MonoBehaviour:
     heart: 600
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
+    canActive: 1
+    activeEffect: 1
+    activeValue: 800
     activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    activeCooldown: 60
+    activeDescription: "H\u1ed3i ngay 800 m\u00e1u cho b\u1ea3n th\u00e2n. H\u1ed3i: 60 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: -493396139376454058, guid: 9cab88d11f89ccd4fbf9cd30948fdf91, type: 3}
     description: 
@@ -92,12 +92,12 @@ MonoBehaviour:
     heart: 650
     speed: 0.05
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
+    canActive: 1
+    activeEffect: 1
+    activeValue: 1000
     activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    activeCooldown: 60
+    activeDescription: "H\u1ed3i ngay 1000 m\u00e1u cho b\u1ea3n th\u00e2n. H\u1ed3i: 60 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: -4351534280819603, guid: 4839fdf46fb7ec140a16702693d51c93, type: 3}
     description: 
@@ -109,9 +109,9 @@ MonoBehaviour:
     heart: 800
     speed: 0.1
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
+    canActive: 1
+    activeEffect: 1
+    activeValue: 1500
     activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    activeCooldown: 60
+    activeDescription: "H\u1ed3i ngay 1500 m\u00e1u cho b\u1ea3n th\u00e2n. H\u1ed3i: 60 gi\u00e2y."

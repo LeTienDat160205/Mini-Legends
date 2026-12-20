@@ -25,10 +25,26 @@ public class Stat : MonoBehaviour
         Changed?.Invoke();
     }
 
-    public float Attack => (data != null ? data.attack + data.atkPerLevel * LevelsGained : 0f) + bAtk;
-    public float AttackSpeed => (data != null ? data.attackSpeed + data.atkSpdPerLevel * LevelsGained : 0f) + bAtkSpd;
-    public float AttackRange => (data != null ? data.attackRange : 0f) + bRange;
-    public float Defend => (data != null ? data.defend + data.defPerLevel * LevelsGained : 0f) + bDef;
-    public float Heart => (data != null ? data.heart + data.hpPerLevel * LevelsGained : 0f) + bHeart;
-    public float Speed => (data != null ? data.speed : 0f) + bSpd;
+    private float armorBonus, attackSpeedPercent;
+    public float AllStatsFactor { get; private set; } = 1f;
+    private float BaseDefense => (data != null ? data.defend + data.defPerLevel * LevelsGained : 0f) + bDef;
+    public float ActiveArmor => Mathf.Max(0f, Defend - BaseDefense);
+    public float Defend => (BaseDefense + armorBonus) * AllStatsFactor;
+
+    public void SetItemBuff(ItemActiveEffect effect, float value)
+    {
+        switch (effect)
+        {
+            case ItemActiveEffect.ArmorBoost: armorBonus = value; break;
+            case ItemActiveEffect.AttackSpeedBoost: attackSpeedPercent = value; break;
+            case ItemActiveEffect.AllStatsBoost: AllStatsFactor = 1f + value / 100f; break;
+        }
+        Changed?.Invoke();
+    }
+
+    public float Attack => ((data != null ? data.attack + data.atkPerLevel * LevelsGained : 0f) + bAtk) * AllStatsFactor;
+    public float AttackSpeed => ((data != null ? data.attackSpeed + data.atkSpdPerLevel * LevelsGained : 0f) + bAtkSpd) * AllStatsFactor * (1f + attackSpeedPercent / 100f);
+    public float AttackRange => ((data != null ? data.attackRange : 0f) + bRange) * AllStatsFactor;
+    public float Heart => ((data != null ? data.heart + data.hpPerLevel * LevelsGained : 0f) + bHeart) * AllStatsFactor;
+    public float Speed => ((data != null ? data.speed : 0f) + bSpd) * AllStatsFactor;
 }

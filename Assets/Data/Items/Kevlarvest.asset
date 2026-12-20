@@ -23,12 +23,12 @@ MonoBehaviour:
   heart: 150
   speed: 0
   cooldownReduction: 0
-  canActive: 0
-  activeEffect: 0
-  activeValue: 0
-  activeDuration: 0
-  activeCooldown: 0
-  activeDescription: 
+  canActive: 1
+  activeEffect: 5
+  activeValue: 100
+  activeDuration: 5
+  activeCooldown: 30
+  activeDescription: "T\u0103ng 100 gi\u00e1p trong 5 gi\u00e2y. H\u1ed3i: 30 gi\u00e2y."
   upgradeTiers:
   - nameOverride: 
     icon: {fileID: 7879377106031083960, guid: 18ea307f08fc02849a95b40282799007, type: 3}
@@ -41,12 +41,12 @@ MonoBehaviour:
     heart: 300
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    canActive: 1
+    activeEffect: 5
+    activeValue: 150
+    activeDuration: 5
+    activeCooldown: 30
+    activeDescription: "T\u0103ng 150 gi\u00e1p trong 5 gi\u00e2y. H\u1ed3i: 30 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: 8403543323070240029, guid: 59e841037a4f94544b785fc930ef8e4f, type: 3}
     description: 
@@ -58,12 +58,12 @@ MonoBehaviour:
     heart: 450
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    canActive: 1
+    activeEffect: 5
+    activeValue: 200
+    activeDuration: 5
+    activeCooldown: 30
+    activeDescription: "T\u0103ng 200 gi\u00e1p trong 5 gi\u00e2y. H\u1ed3i: 30 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: 7011798834997677832, guid: 8921861c3ed19ab4a8d13ee633e54d05, type: 3}
     description: 
@@ -75,12 +75,12 @@ MonoBehaviour:
     heart: 550
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    canActive: 1
+    activeEffect: 5
+    activeValue: 250
+    activeDuration: 5
+    activeCooldown: 30
+    activeDescription: "T\u0103ng 250 gi\u00e1p trong 5 gi\u00e2y. H\u1ed3i: 30 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: -3431247812935820069, guid: 3224b612bc488eb4ca164e0abda717c6, type: 3}
     description: 
@@ -92,12 +92,12 @@ MonoBehaviour:
     heart: 650
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    canActive: 1
+    activeEffect: 5
+    activeValue: 300
+    activeDuration: 5
+    activeCooldown: 30
+    activeDescription: "T\u0103ng 300 gi\u00e1p trong 5 gi\u00e2y. H\u1ed3i: 30 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: -8967780014157087532, guid: 4567521800891ab4ca4c24f49bd7b3b9, type: 3}
     description: 
@@ -109,9 +109,9 @@ MonoBehaviour:
     heart: 750
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    canActive: 1
+    activeEffect: 5
+    activeValue: 500
+    activeDuration: 5
+    activeCooldown: 30
+    activeDescription: "T\u0103ng 500 gi\u00e1p trong 5 gi\u00e2y. H\u1ed3i: 30 gi\u00e2y."

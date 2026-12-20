@@ -22,6 +22,7 @@ public class PlayerMovement : MonoBehaviour
     private bool isMovingToTarget = false;
     private float blockedTime = 0f;
 
+    private Stat movementStat;
     private BladeAssasin bladeAssasin;
 
     private static readonly int MoveX =
@@ -41,6 +42,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Awake()
     {
+        movementStat = GetComponent<Stat>();
         if (rb == null)
             rb = GetComponent<Rigidbody2D>();
 
@@ -118,6 +120,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (HotkeysSettings.IsMenuOpen)
+        {
+            StopMoving();
+            if (rb != null) rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         if (rb == null || bodyCollider == null)
             return;
 
@@ -130,7 +139,7 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
 
         Vector2 requested =
-            moveInput * speed * Time.fixedDeltaTime;
+            moveInput * speed * (movementStat != null ? movementStat.AllStatsFactor : 1f) * Time.fixedDeltaTime;
 
         // Khong di qua diem dich
         if (isMovingToTarget)
@@ -177,9 +186,26 @@ public class PlayerMovement : MonoBehaviour
 
     private void ReadInput()
     {
+        // Cancel pending movement while changing settings, including an old click target.
+        if (HotkeysSettings.IsMenuOpen)
+        {
+            StopMoving();
+            return;
+        }
+
+        if (!HotkeysSettings.UseMouseMovement)
+        {
+            // WASD mode never reads a mouse movement command.
+            StopMoving();
+            moveInput = Vector2.ClampMagnitude(ReadWasdInput(), 1f);
+            if (moveInput.sqrMagnitude > 0.001f)
+                lastMoveDirection = moveInput.normalized;
+            return;
+        }
+
+        // Mouse mode never reads WASD.
         // CHUOT PHAI: CHON VI TRI DEN
         if (Input.GetMouseButtonDown(1) &&
-            !HotkeysSettings.IsMenuOpen &&
             !PointerOverInteractiveUI() &&
             Camera.main != null)
         {
@@ -196,22 +222,7 @@ public class PlayerMovement : MonoBehaviour
             blockedTime = 0f;
         }
 
-        // DOC WASD
-        Vector2 raw = new Vector2(
-            Input.GetAxisRaw("Horizontal"),
-            Input.GetAxisRaw("Vertical")
-        );
-
-        if (raw.sqrMagnitude > 0.001f)
-        {
-            // WASD huy diem di chuyen bang chuot
-            isMovingToTarget = false;
-
-            moveInput = raw.sqrMagnitude > 1f
-                ? raw.normalized
-                : raw;
-        }
-        else if (isMovingToTarget)
+        if (isMovingToTarget)
         {
             Vector2 position = rb != null
                 ? rb.position
@@ -236,6 +247,13 @@ public class PlayerMovement : MonoBehaviour
 
         if (moveInput.sqrMagnitude > 0.001f)
             lastMoveDirection = moveInput.normalized;
+    }
+
+    public static Vector2 ReadWasdInput()
+    {
+        return new Vector2(
+            (Input.GetKey(KeyCode.D) ? 1f : 0f) - (Input.GetKey(KeyCode.A) ? 1f : 0f),
+            (Input.GetKey(KeyCode.W) ? 1f : 0f) - (Input.GetKey(KeyCode.S) ? 1f : 0f));
     }
 
     private void StopMoving()

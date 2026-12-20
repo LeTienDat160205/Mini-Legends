@@ -332,8 +332,8 @@ public class ShopManager : MonoBehaviour
             switch (field.name)
             {
                 case "ItemName": field.text = item.GetDisplayName(tierIndex); break;
-                case "ItemEffect": field.text = tier.description + (tier.canActive ? $"\nKích hoạt: {tier.activeDescription}" : ""); break;
-                case "ActiveEffect": field.text = tier.canActive ? $"{tier.activeEffect}: {tier.activeDescription}\nGiá trị: {tier.activeValue}, thời gian: {tier.activeDuration}s, hồi: {tier.activeCooldown}s" : "Không có kích hoạt"; break;
+                case "ItemEffect": field.text = tier.DisplayDescription; break;
+                case "ActiveEffect": field.text = tier.canActive ? tier.activeDescription : "Không có kích hoạt"; break;
             }
         }
     }

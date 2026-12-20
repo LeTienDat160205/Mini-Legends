@@ -39,8 +39,8 @@ public class Teleport : MonoBehaviour
     private void Update()
     {
         bool isPlayer = SpawnArea.SpawnedPlayer == gameObject;
-        if (castRoutine != null && ((isPlayer &&
-            (Input.GetAxisRaw("Horizontal") != 0f || Input.GetAxisRaw("Vertical") != 0f)) ||
+        if (castRoutine != null && ((isPlayer && !HotkeysSettings.UseMouseMovement &&
+            !HotkeysSettings.IsMenuOpen && PlayerMovement.ReadWasdInput().sqrMagnitude > 0f) ||
             (transform.position - castStartPosition).sqrMagnitude > 0.0001f))
             CancelTeleport();
 

@@ -115,6 +115,8 @@ public class ItemData : ScriptableObject
 [Serializable]
 public class ItemTier
 {
+    public string DisplayDescription => canActive && activeEffect != ItemActiveEffect.None &&
+        !string.IsNullOrWhiteSpace(activeDescription) ? (activeEffect == ItemActiveEffect.Revive ? "" : "Kích hoạt: ") + activeDescription : description;
     [Tooltip("Để trống = dùng tên gốc của món")]
     public string nameOverride;
     public Sprite icon;
@@ -145,5 +147,9 @@ public enum ItemActiveEffect
     Heal,
     Shield,
     SpeedBoost,
-    Damage
+    Damage,
+    ArmorBoost,
+    AttackSpeedBoost,
+    Revive,
+    AllStatsBoost
 }

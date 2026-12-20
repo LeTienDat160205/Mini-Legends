@@ -23,12 +23,12 @@ MonoBehaviour:
   heart: 300
   speed: 0
   cooldownReduction: 0
-  canActive: 0
-  activeEffect: 1
-  activeValue: 20
-  activeDuration: 0
-  activeCooldown: 60
-  activeDescription: "H\u1ED3i ph\u1EE5c: 20hp.\nTh\xF2i gian h\u1ED3i: 60s"
+  canActive: 1
+  activeEffect: 7
+  activeValue: 0
+  activeDuration: 1
+  activeCooldown: 180
+  activeDescription: "T\u1ef1 \u0111\u1ed9ng h\u1ed3i sinh t\u1ea1i ch\u1ed7 v\u1edbi \u0111\u1ea7y m\u00e1u sau khi ch\u1ebft 1 gi\u00e2y. H\u1ed3i: 180 gi\u00e2y."
   upgradeTiers:
   - nameOverride: 
     icon: {fileID: -277880591526562636, guid: 9f2d1f99e05308841b75a8bfb8f265d1, type: 3}
@@ -41,12 +41,12 @@ MonoBehaviour:
     heart: 550
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
+    canActive: 1
+    activeEffect: 7
     activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    activeDuration: 1
+    activeCooldown: 180
+    activeDescription: "T\u1ef1 \u0111\u1ed9ng h\u1ed3i sinh t\u1ea1i ch\u1ed7 v\u1edbi \u0111\u1ea7y m\u00e1u sau khi ch\u1ebft 1 gi\u00e2y. H\u1ed3i: 180 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: -4452485434174756043, guid: de8f4e11a3cbcef46a53032aa3cba5ee, type: 3}
     description: 
@@ -58,12 +58,12 @@ MonoBehaviour:
     heart: 800
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
+    canActive: 1
+    activeEffect: 7
     activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    activeDuration: 1
+    activeCooldown: 180
+    activeDescription: "T\u1ef1 \u0111\u1ed9ng h\u1ed3i sinh t\u1ea1i ch\u1ed7 v\u1edbi \u0111\u1ea7y m\u00e1u sau khi ch\u1ebft 1 gi\u00e2y. H\u1ed3i: 180 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: -4011796747950079271, guid: 9bf55edb4004195468e4516dc64d0076, type: 3}
     description: 
@@ -75,12 +75,12 @@ MonoBehaviour:
     heart: 1200
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
+    canActive: 1
+    activeEffect: 7
     activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    activeDuration: 1
+    activeCooldown: 180
+    activeDescription: "T\u1ef1 \u0111\u1ed9ng h\u1ed3i sinh t\u1ea1i ch\u1ed7 v\u1edbi \u0111\u1ea7y m\u00e1u sau khi ch\u1ebft 1 gi\u00e2y. H\u1ed3i: 180 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: -6396655293732159959, guid: ceb2feafb9f1a5a4aa65943aa996f389, type: 3}
     description: 
@@ -92,12 +92,12 @@ MonoBehaviour:
     heart: 1500
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
+    canActive: 1
+    activeEffect: 7
     activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    activeDuration: 1
+    activeCooldown: 180
+    activeDescription: "T\u1ef1 \u0111\u1ed9ng h\u1ed3i sinh t\u1ea1i ch\u1ed7 v\u1edbi \u0111\u1ea7y m\u00e1u sau khi ch\u1ebft 1 gi\u00e2y. H\u1ed3i: 180 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: 5710825900261352081, guid: d73db8d4d5027e646987eba29821ac49, type: 3}
     description: 
@@ -109,9 +109,9 @@ MonoBehaviour:
     heart: 2000
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
+    canActive: 1
+    activeEffect: 7
     activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    activeDuration: 1
+    activeCooldown: 180
+    activeDescription: "T\u1ef1 \u0111\u1ed9ng h\u1ed3i sinh t\u1ea1i ch\u1ed7 v\u1edbi \u0111\u1ea7y m\u00e1u sau khi ch\u1ebft 1 gi\u00e2y. H\u1ed3i: 180 gi\u00e2y."

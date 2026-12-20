@@ -23,12 +23,12 @@ MonoBehaviour:
   heart: 0
   speed: 0
   cooldownReduction: 0
-  canActive: 0
-  activeEffect: 0
-  activeValue: 0
-  activeDuration: 0
-  activeCooldown: 0
-  activeDescription: 
+  canActive: 1
+  activeEffect: 6
+  activeValue: 10
+  activeDuration: 5
+  activeCooldown: 40
+  activeDescription: "T\u0103ng 10% t\u1ed1c \u0111\u1ed9 \u0111\u00e1nh trong 5 gi\u00e2y. H\u1ed3i: 40 gi\u00e2y."
   upgradeTiers:
   - nameOverride: 
     icon: {fileID: 2879970864651500892, guid: cc8180dc435acf34199b0c1f3914f4c6, type: 3}
@@ -41,12 +41,12 @@ MonoBehaviour:
     heart: 0
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    canActive: 1
+    activeEffect: 6
+    activeValue: 15
+    activeDuration: 5
+    activeCooldown: 40
+    activeDescription: "T\u0103ng 15% t\u1ed1c \u0111\u1ed9 \u0111\u00e1nh trong 5 gi\u00e2y. H\u1ed3i: 40 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: 7508316207517688833, guid: 494af12ce3518074fa1e0fbae422d198, type: 3}
     description: 
@@ -58,12 +58,12 @@ MonoBehaviour:
     heart: 0
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    canActive: 1
+    activeEffect: 6
+    activeValue: 20
+    activeDuration: 5
+    activeCooldown: 40
+    activeDescription: "T\u0103ng 20% t\u1ed1c \u0111\u1ed9 \u0111\u00e1nh trong 5 gi\u00e2y. H\u1ed3i: 40 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: -8355377843855540766, guid: b8ce6a8fe5bee4f4e852925ac9019bf8, type: 3}
     description: 
@@ -75,12 +75,12 @@ MonoBehaviour:
     heart: 0
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    canActive: 1
+    activeEffect: 6
+    activeValue: 25
+    activeDuration: 5
+    activeCooldown: 40
+    activeDescription: "T\u0103ng 25% t\u1ed1c \u0111\u1ed9 \u0111\u00e1nh trong 5 gi\u00e2y. H\u1ed3i: 40 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: 7197244886883667049, guid: afcc528690ebcd246b6922bfbfef3da5, type: 3}
     description: 
@@ -92,12 +92,12 @@ MonoBehaviour:
     heart: 120
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    canActive: 1
+    activeEffect: 6
+    activeValue: 30
+    activeDuration: 5
+    activeCooldown: 40
+    activeDescription: "T\u0103ng 30% t\u1ed1c \u0111\u1ed9 \u0111\u00e1nh trong 5 gi\u00e2y. H\u1ed3i: 40 gi\u00e2y."
   - nameOverride: 
     icon: {fileID: -8602186437654511881, guid: 248059ab6b435674eb8194b76a042956, type: 3}
     description: 
@@ -109,9 +109,9 @@ MonoBehaviour:
     heart: 300
     speed: 0
     cooldownReduction: 0
-    canActive: 0
-    activeEffect: 0
-    activeValue: 0
-    activeDuration: 0
-    activeCooldown: 0
-    activeDescription: 
+    canActive: 1
+    activeEffect: 6
+    activeValue: 50
+    activeDuration: 5
+    activeCooldown: 40
+    activeDescription: "T\u0103ng 50% t\u1ed1c \u0111\u1ed9 \u0111\u00e1nh trong 5 gi\u00e2y. H\u1ed3i: 40 gi\u00e2y."

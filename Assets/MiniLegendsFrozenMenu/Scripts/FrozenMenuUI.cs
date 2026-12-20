@@ -392,40 +392,10 @@ public class FrozenMenuUI : MonoBehaviour
         gear.gameObject.SetActive(true);
         gear.SetAsLastSibling();
         Button open = gear.GetComponent<Button>();
-        foreach (Slider slider in panel.GetComponentsInChildren<Slider>(true))
-        {
-            string key = slider.name == "MasterVolumeSlider" ? "MasterVolume" :
-                slider.name == "MusicVolumeSlider" ? "MusicVolume" :
-                slider.name == "SFXVolumeSlider" ? "SFXVolume" : null;
-            if (key == null) continue;
-            slider.SetValueWithoutNotify(PlayerPrefs.GetFloat(key, 1f));
-            slider.onValueChanged.RemoveAllListeners();
-            string setting = key;
-            slider.onValueChanged.AddListener(value =>
-            {
-                PlayerPrefs.SetFloat(setting, value);
-                if (setting == "MasterVolume") AudioListener.volume = value;
-                if (setting == "MusicVolume")
-                    foreach (AudioSource source in GetComponents<AudioSource>()) source.volume = value;
-            });
-        }
-        AudioListener.volume = PlayerPrefs.GetFloat("MasterVolume", 1f);
-        foreach (AudioSource source in GetComponents<AudioSource>())
-            source.volume = PlayerPrefs.GetFloat("MusicVolume", 1f);
         if (open != null)
         {
             open.onClick.RemoveAllListeners();
             open.onClick.AddListener(() => menuSettingsPanel.SetActive(!menuSettingsPanel.activeSelf));
-        }
-        Button quit = panel.Find("ExitGameButton")?.GetComponent<Button>();
-        if (quit != null)
-        {
-            quit.onClick.RemoveAllListeners();
-            SettingsMenuActions actions = quit.GetComponent<SettingsMenuActions>();
-            if (actions != null && quit.onClick.GetPersistentEventCount() == 0)
-                quit.onClick.AddListener(actions.ExitGame);
-            TextMeshProUGUI caption = quit.GetComponentInChildren<TextMeshProUGUI>(true);
-            if (caption != null) caption.text = "THOÁT GAME";
         }
     }
 
@@ -995,11 +965,20 @@ public class FrozenMenuUI : MonoBehaviour
             previewImage.enabled = previewImage.sprite != null;
             ApplyPortraitCrop(previewImage.rectTransform, hasCustomPortrait || !hasFrames);
         }
+        var prefab = hero.champion?.playerPrefab;
+        var data = prefab != null ? prefab.GetComponent<Stat>()?.Data : null;
+        if (type == 3 && data != null)
+        {
+            desc.text = "Chọn đòn đánh thường hoặc kỹ năng E, Q để xem hoạt ảnh và sát thương.";
+            stats.text = $"Chỉ số cơ bản  •  Máu: {data.heart}  •  Công: {data.attack}  •  Thủ: {data.defend}\n" +
+                         $"Tốc độ đánh: {data.attackSpeed}  •  Tốc độ di chuyển: {data.speed}";
+            return;
+        }
         string body = type == 0 ? hero.basicAttack : type == 1 ? hero.skillE : type == 2 ? hero.skillQ : hero.overview;
         desc.text = string.IsNullOrWhiteSpace(body) ? "Chưa có mô tả kỹ năng." : body;
         stats.text = type == 0 ? $"Đánh thường  •  Hệ số: {hero.basicAttackMultiplier:0.##}x" :
-            type == 1 ? $"Kỹ năng E  •  Hệ số: {hero.eMultiplier:0.##}x  •  Hồi chiêu: {hero.eCooldown:0.#}s" :
-            type == 2 ? $"Kỹ năng Q  •  Hệ số: {hero.qMultiplier:0.##}x  •  Hồi chiêu: {hero.qCooldown:0.#}s" : "Chọn Đánh thường, Q hoặc E để xem trước animation";
+            type == 1 ? $"Kỹ năng E  •  Hệ số: {hero.eMultiplier:0.##}x  •  Hồi chiêu: {data?.cooldownE ?? hero.eCooldown:0.#}s" :
+            type == 2 ? $"Kỹ năng Q  •  Hệ số: {hero.qMultiplier:0.##}x  •  Hồi chiêu: {data?.cooldownQ ?? hero.qCooldown:0.#}s" : "Chọn Đánh thường, Q hoặc E để xem trước animation";
     }
 
     // Item browser layout (1920x1080 reference resolution):
@@ -1223,10 +1202,8 @@ public class FrozenMenuUI : MonoBehaviour
         AddStat(lines, "Giáp", tier.defend);
         AddStat(lines, "Tốc độ", tier.speed);
         AddStat(lines, "Giảm hồi chiêu", tier.cooldownReduction);
-        if (tier.canActive)
-            lines.Add($"Kích hoạt: {tier.activeEffect} (+{tier.activeValue:0.##})  |  {tier.activeDuration:0.#}s  |  CD {tier.activeCooldown:0.#}s\n{tier.activeDescription}");
         stats.text = lines.Count > 0 ? string.Join("\n", lines) : "Không có chỉ số cộng thêm.";
-        lore.text = string.IsNullOrWhiteSpace(tier.description) ? "Chưa có mô tả." : tier.description;
+        lore.text = tier.DisplayDescription;
 
         // Reuse tier objects in the Scene: no Destroy(), no reordering of UI hierarchy.
         SetupSingleRowTierGrid(tierBar, item.TierCount);

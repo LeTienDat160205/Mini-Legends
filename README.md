@@ -10,7 +10,8 @@ Mini Legends là game MOBA 2D chơi offline. Người chơi chọn một trong b
 
 ## Điều khiển mặc định
 
-- Chuột phải: di chuyển; chuột trái: tấn công.
+- **WASD**: di chuyển mặc định; chuột trái: tấn công.
+- Có thể chuyển sang di chuyển bằng chuột phải trong Settings → Phím tắt. Chỉ một cách di chuyển được bật tại một thời điểm.
 - **Q**, **E**: kỹ năng; **B**: biến về; **P**: cửa hàng.
 - Có thể đổi các phím này trong menu cài đặt.
 

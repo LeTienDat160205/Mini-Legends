@@ -174,6 +174,8 @@ public class TeamMember : MonoBehaviour
             }
         }
 
+        // Only temporary armor modifies damage, preserving existing combat balance.
+        if (stat != null) damage *= 100f / (100f + stat.ActiveArmor);
         Damaged?.Invoke(damage);
         currentHeart = Mathf.Max(0f, currentHeart - damage);
         RefreshHealthBar();
@@ -216,7 +218,11 @@ public class TeamMember : MonoBehaviour
                     animator.SetBool("IsDead", true);
                     animator.Play("Base Layer.Dead", 0, 0f);
                 }
-                StartCoroutine(RespawnAfterDelay());
+                var inventory = SpawnArea.SpawnedPlayer == gameObject
+                    ? FindFirstObjectByType<InventoryHUD>(FindObjectsInactive.Include) : null;
+                float reviveDelay = 0f;
+                bool revive = inventory != null && inventory.TryConsumeRevive(out reviveDelay);
+                respawnRoutine = StartCoroutine(RespawnAfterDelay(revive ? reviveDelay : respawnDelay, revive));
             }
             else
             {
@@ -227,17 +233,81 @@ public class TeamMember : MonoBehaviour
         }
     }
 
-    private System.Collections.IEnumerator RespawnAfterDelay()
+    private Coroutine respawnRoutine;
+
+    public bool TryActivate(ItemTier tier)
     {
-        yield return new WaitForSeconds(respawnDelay);
-        Respawn();
+        if (!tier.canActive || !stat || !isActiveAndEnabled) return false;
+        if (currentHeart <= 0 || tier.activeValue <= 0) return false;
+        switch (tier.activeEffect)
+        {
+            case ItemActiveEffect.Heal:
+                if (currentHeart >= stat.Heart) return false;
+                Heal(tier.activeValue);
+                return true;
+            case ItemActiveEffect.ArmorBoost:
+            case ItemActiveEffect.AttackSpeedBoost:
+            case ItemActiveEffect.AllStatsBoost:
+                StartCoroutine(TemporaryBuff(tier));
+                return true;
+            default: return false;
+        }
+    }
+
+    private System.Collections.IEnumerator TemporaryBuff(ItemTier tier)
+    {
+        SetBuff(tier.activeEffect, tier.activeValue);
+        yield return new WaitForSeconds(tier.activeDuration);
+        SetBuff(tier.activeEffect, 0f);
+    }
+
+    private void SetBuff(ItemActiveEffect effect, float value)
+    {
+        float previous = stat.Heart;
+        stat.SetItemBuff(effect, value);
+        if (effect == ItemActiveEffect.AllStatsBoost && previous > 0)
+        {
+            currentHeart = Mathf.Min(stat.Heart, currentHeart * (stat.Heart / previous));
+            RefreshHealthBar();
+        }
+    }
+
+    private System.Collections.IEnumerator RespawnAfterDelay(float delay, bool inPlace)
+    {
+        yield return new WaitForSeconds(delay);
+        respawnRoutine = null;
+        FinishRespawn(inPlace);
     }
 
     public void Respawn()
     {
+        if (respawnRoutine != null) StopCoroutine(respawnRoutine);
+        respawnRoutine = null;
+        FinishRespawn(false);
+    }
+
+    private System.Collections.IEnumerator Appear()
+    {
+        var sprite = GetComponent<SpriteRenderer>();
+        if (!sprite) yield break;
+        Color normal = sprite.color;
+        for (float t = 0; t < 0.4f; t += Time.deltaTime)
+        {
+            sprite.color = Color.Lerp(new Color(0.5f, 1f, 1f, 0.15f), normal, t / 0.4f);
+            yield return null;
+        }
+        sprite.color = normal;
+    }
+
+    private void FinishRespawn(bool inPlace)
+    {
         if (playerMovement == null) playerMovement = GetComponent<PlayerMovement>();
-        SpawnArea spawn = SpawnArea.FindFor(team);
-        if (spawn != null) spawn.PlaceFeet(transform);
+        if (!inPlace)
+        {
+            SpawnArea spawn = SpawnArea.FindFor(team);
+            if (spawn != null) spawn.PlaceFeet(transform);
+        }
+        else StartCoroutine(Appear());
         currentHeart = stat != null ? stat.Heart : 0f;
         if (animator != null)
         {

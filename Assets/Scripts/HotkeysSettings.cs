@@ -11,6 +11,128 @@ public class HotkeysSettings : MonoBehaviour
     public Button eKeyButton;
     public Button pKeyButton;
     public Button bKeyButton;
+    public const int ItemCount = 4;
+    private const string MovementModeKey = "MovementMode";
+    public static bool UseMouseMovement => PlayerPrefs.GetInt(MovementModeKey, 0) == 1;
+    private Button wasdMovementButton;
+    private Button mouseMovementButton;
+
+    public static void ResetMovementMode()
+    {
+        PlayerPrefs.DeleteKey(MovementModeKey);
+    }
+    public static int KeyVersion { get; private set; }
+    public static void ResetItemKeys()
+    {
+        for (int i = 1; i <= ItemCount; i++)
+            PlayerPrefs.DeleteKey("Hotkey_Item" + i);
+        KeyVersion++;
+    }
+    private readonly Button[] itemButtons = new Button[ItemCount];
+    public static KeyCode ItemKey(int index) =>
+        GetKey("Item" + (index + 1), KeyCode.Alpha1 + index);
+
+    // Build two columns from the existing stone cards in all three settings panels.
+    private void Awake()
+    {
+        if (!qKeyButton || qKeyButton.name != "KeyButton_Q") return;
+        Transform page = qKeyButton.transform.parent;
+        Button[] keys = { qKeyButton, eKeyButton, pKeyButton, bKeyButton };
+        for (int i = 0; i < ItemCount; i++)
+        {
+            int slot = i;
+            var card = (RectTransform)page.Find("KeyCard_" + i);
+            var key = (RectTransform)keys[i].transform;
+            var title = (RectTransform)page.GetChild(key.GetSiblingIndex() - 1);
+            Resize(card, 306, 376);
+            Resize(title, 362, 185);
+            Resize(key, 550, 120);
+            var text = key.GetComponentInChildren<TMP_Text>(true);
+            Resize(text.rectTransform, 10, 104);
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 12;
+            text.fontSizeMax = 22;
+            Instantiate(card, page).anchoredPosition += Vector2.right * 392;
+            var label = Instantiate(title, page);
+            Resize(label, 718, 200);
+            label.GetComponent<TMP_Text>().text = "TRANG BỊ " + (i + 1);
+            var button = Instantiate(keys[i], page);
+            button.name = "KeyButton_Item" + (i + 1);
+            ((RectTransform)button.transform).anchoredPosition += Vector2.right * 392;
+            button.onClick = new Button.ButtonClickedEvent();
+            button.onClick.AddListener(() => StartChange("Item" + (slot + 1)));
+            itemButtons[i] = button;
+        }
+        var reset = page.Find("ResetKeys");
+        if (reset)
+        {
+            reset.GetComponentInChildren<TMP_Text>(true).text = "ĐẶT LẠI PHÍM";
+            BuildMovementControls(page, reset.GetComponent<Button>());
+        }
+    }
+
+    private void BuildMovementControls(Transform page, Button template)
+    {
+        if (template == null) return;
+
+        var heading = Instantiate(template.GetComponentInChildren<TMP_Text>(true), page);
+        heading.name = "MovementModeLabel";
+        heading.text = "CÁCH DI CHUYỂN";
+        heading.alignment = TextAlignmentOptions.MidlineLeft;
+        heading.rectTransform.anchoredPosition = new Vector2(650, -531);
+        heading.rectTransform.sizeDelta = new Vector2(424, 24);
+        heading.raycastTarget = false;
+
+        wasdMovementButton = CreateMovementButton(template, page, "MovementWASD", 650, 180, false);
+        mouseMovementButton = CreateMovementButton(template, page, "MovementMouse", 840, 234, true);
+        RefreshMovementButtons();
+    }
+
+    private Button CreateMovementButton(Button template, Transform page, string objectName,
+        float x, float width, bool mouse)
+    {
+        var button = Instantiate(template, page);
+        button.name = objectName;
+        var rect = (RectTransform)button.transform;
+        rect.anchoredPosition = new Vector2(x, -558);
+        rect.sizeDelta = new Vector2(width, 49);
+        var label = button.GetComponentInChildren<TMP_Text>(true);
+        label.rectTransform.sizeDelta = new Vector2(width - 23, 44);
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 12;
+        label.fontSizeMax = 17;
+        button.onClick = new Button.ButtonClickedEvent();
+        button.onClick.AddListener(() =>
+        {
+            PlayerPrefs.SetInt(MovementModeKey, mouse ? 1 : 0);
+            PlayerPrefs.Save();
+            waiting = null;
+            RefreshButtons();
+        });
+        return button;
+    }
+
+    private void RefreshMovementButtons()
+    {
+        bool mouse = UseMouseMovement;
+        PaintMovementButton(wasdMovementButton, "WASD", !mouse);
+        PaintMovementButton(mouseMovementButton, "CHUỘT PHẢI", mouse);
+    }
+
+    private static void PaintMovementButton(Button button, string caption, bool selected)
+    {
+        if (button == null) return;
+        button.targetGraphic.color = selected
+            ? new Color(0.14f, 0.39f, 0.43f, 1f)
+            : new Color(0.0588f, 0.1608f, 0.2f, 1f);
+        button.GetComponentInChildren<TMP_Text>(true).text = caption + (selected ? " (BẬT)" : "");
+    }
+
+    private static void Resize(RectTransform rect, float x, float width)
+    {
+        rect.anchoredPosition = new Vector2(x, rect.anchoredPosition.y);
+        rect.sizeDelta = new Vector2(width, rect.sizeDelta.y);
+    }
 
     private string waiting = null;
     private int clickFrame;
@@ -140,6 +262,8 @@ public class HotkeysSettings : MonoBehaviour
             (waiting != "P" && key == Shop) ||
             (waiting != "B" && key == Recall);
 
+        for (int i = 0; i < ItemCount; i++)
+            duplicate |= waiting != "Item" + (i + 1) && key == ItemKey(i);
         if (duplicate)
         {
             ShowMessage("TRUNG PHIM");
@@ -152,6 +276,7 @@ public class HotkeysSettings : MonoBehaviour
         );
 
         PlayerPrefs.Save();
+        KeyVersion++;
 
         Debug.Log("Doi phim " + waiting + " thanh " + key);
 
@@ -175,6 +300,8 @@ public class HotkeysSettings : MonoBehaviour
 
     Button GetWaitingButton()
     {
+        for (int i = 0; i < ItemCount; i++)
+            if (waiting == "Item" + (i + 1)) return itemButtons[i];
         switch (waiting)
         {
             case "Q": return qKeyButton;
@@ -188,10 +315,13 @@ public class HotkeysSettings : MonoBehaviour
 
     void RefreshButtons()
     {
+        RefreshMovementButtons();
         UpdateButton(qKeyButton, "Q", SkillQ);
         UpdateButton(eKeyButton, "E", SkillE);
         UpdateButton(pKeyButton, "P", Shop);
         UpdateButton(bKeyButton, "B", Recall);
+        for (int i = 0; i < ItemCount; i++)
+            UpdateButton(itemButtons[i], "Item" + (i + 1), ItemKey(i));
     }
 
     void UpdateButton(Button button, string id, KeyCode key)
