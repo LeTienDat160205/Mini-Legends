@@ -617,6 +617,12 @@ MonoBehaviour:
   structureLayer:
     serializedVersion: 2
     m_Bits: 512
+  skillEFxPrefab: {fileID: 8256577960869722485, guid: f2926668b438e37419a0b540a4f961ea, type: 3}
+  skillEFxDistance: 1.2
+  skillEFxAngleOffset: 35
+  skillQFxPrefab: {fileID: 1062517099511338050, guid: 7ee1b2879360d4d418794cb894deb47b, type: 3}
+  skillQFxScale: 7
+  skillFxFootOffsetY: -0.8
 --- !u!114 &8539836033766417859
 MonoBehaviour:
   m_ObjectHideFlags: 0

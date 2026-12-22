@@ -95,6 +95,14 @@ public class GoblinScout : MonoBehaviour
     [Header("Q Collision")]
     [SerializeField] private LayerMask structureLayer;
 
+    [Header("Skill FX")]
+    [SerializeField] private GameObject skillEFxPrefab;
+    [SerializeField] private float skillEFxDistance = 1.2f;
+    [SerializeField] private float skillEFxAngleOffset = 35f; // chỉnh cho vệt chém thẳng hướng chuột
+    [SerializeField] private GameObject skillQFxPrefab;
+    [SerializeField] private float skillQFxScale = 3f;
+    [SerializeField] private float skillFxFootOffsetY = -0.8f; // khớp với offset -0.8 của AttackE
+
     private static readonly int AttackX = Animator.StringToHash("AttackX");
     private static readonly int AttackY = Animator.StringToHash("AttackY");
     private static readonly int AttackE = Animator.StringToHash("AttackE");
@@ -469,6 +477,13 @@ public class GoblinScout : MonoBehaviour
         animator?.SetTrigger(AttackE);
         PlaySound(skillESound);
 
+        // Hiệu ứng vệt chém của chiêu E
+        float fxAngle = Mathf.Atan2(eDirection.y, eDirection.x) * Mathf.Rad2Deg + skillEFxAngleOffset;
+        Vector2 fxPos = (Vector2)transform.position
+                      + Vector2.up * skillFxFootOffsetY
+                      + eDirection * skillEFxDistance;
+        SpawnFx(skillEFxPrefab, fxPos, fxAngle);
+
         // FIX: KHÔNG tắt AttackE nữa (nếu E_DamageHitBox là con của AttackE thì hitbox
         // sẽ không hoạt động). Chỉ ẩn hình ảnh vòng ngắm, giữ object active.
         HideEAimVisual();
@@ -809,6 +824,11 @@ public class GoblinScout : MonoBehaviour
 
     private void ApplyQLandingDamage()
     {
+        // Hiệu ứng gai bùng khi tiếp đất của chiêu Q
+        SpawnFx(skillQFxPrefab,
+                qTargetPosition + Vector2.up * skillFxFootOffsetY,
+                0f, skillQFxScale);
+
         SetActiveIfAssigned(qDamageHitBox, true);
         hitEnemies.Clear();
         hitMinions.Clear();
@@ -961,6 +981,16 @@ public class GoblinScout : MonoBehaviour
     private void PlaySound(AudioClip clip)
     {
         if (sfxSource != null && clip != null) sfxSource.PlayOneShot(clip);
+    }
+
+    // Tạo hiệu ứng skill tại vị trí world, xoay theo góc Z và phóng to theo scale
+    private void SpawnFx(GameObject prefab, Vector2 position, float angleZ = 0f, float scale = 1f)
+    {
+        if (prefab == null) return;
+        GameObject fx = Instantiate(prefab,
+            new Vector3(position.x, position.y, transform.position.z),
+            Quaternion.Euler(0f, 0f, angleZ));
+        fx.transform.localScale *= scale;
     }
 
     private float GetAnimationLengthOrDefault(string stateName, float defaultLength)
